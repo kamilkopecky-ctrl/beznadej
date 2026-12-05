@@ -1071,16 +1071,13 @@ window.GAME_DATA = {
       "description": "Stojíš před budovou knihovny, centra poznání. Teda spíš jejími troskami... Moment – co to sakra je?! Na hromadě suti vlevo se krčí obří mravenec a pohupuje tykadly, jako by větřil. Snad si tě ještě nevšiml.",
       "objects": [
         {
-          "kind": "text",
           "id": "napisKnihovna",
-          "text": "AI nás nakrmí?<br>Ne. Roj nás sežere.",
-          "className": "graffiti g-white",
-          "x": 920,
-          "y": 470,
-          "w": 240,
-          "rotate": -2,
-          "hint": "AI NÁS NAKRMÍ? NE. ROJ NÁS SEŽERE. Někdo přepsal starý vládní slogan. Jaký roj?",
-          "fs": 1.15
+          "kind": "hotspot",
+          "x": 530,
+          "y": 335,
+          "w": 335,
+          "h": 180,
+          "hint": "AI NÁS NENAKRMÍ! ROJ NÁS SEŽERE! Někdo to napsal přes celé průčelí knihovny. Jaký roj?"
         },
         {
           "kind": "decor",
