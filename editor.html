@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beznaděj – editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Zilla+Slab:wght@400;600&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">BEZNADĚJ <span>editor</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="rooms" class="active">🏚️ Místnosti</button>
+    <button data-tab="map">🗺️ Mapa</button>
+    <button data-tab="items">🎒 Předměty</button>
+    <button data-tab="diary">📖 Deník</button>
+    <button data-tab="check">✅ Kontrola <b id="issueCount" class="badge"></b></button>
+    <button data-tab="settings">⚙️ Nastavení</button>
+  </nav>
+  <div class="actions">
+    <button id="undoBtn" title="Zpět (Ctrl+Z)">↶</button>
+    <button id="redoBtn" title="Znovu (Ctrl+Y)">↷</button>
+    <button id="playBtn" title="Spustit hru od začátku (s neuloženými změnami)">▶ Hrát</button>
+    <span id="status" class="status"></span>
+    <button id="folderBtn" class="ghost" title="Vyber složku new/ – editor do ní bude ukládat a uvidí nové obrázky a zvuky">📁 Složka projektu</button>
+    <button id="saveBtn" class="primary" title="Uložit do data/game.js (Ctrl+S)">💾 Uložit</button>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main id="main">
+  <!-- MÍSTNOSTI -->
+  <section class="view" id="view-rooms">
+    <aside class="sidebar">
+      <div class="side-head">
+        <input type="search" id="roomSearch" placeholder="Hledat místnost…">
+        <button id="addRoomBtn" class="primary small" title="Založit novou místnost">＋ Nová místnost</button>
+      </div>
+      <ul class="list" id="roomList"></ul>
+    </aside>
+
+    <div class="center" id="roomCenter">
+      <div class="room-head">
+        <div class="room-title">
+          <span class="room-id" id="roomIdLabel"></span>
+          <input id="roomName" class="title-input" placeholder="Název místnosti">
+        </div>
+        <div class="room-tools">
+          <button id="testRoomBtn" title="Spustí hru přímo v této místnosti (Ctrl+Enter)">▶ Vyzkoušet místnost</button>
+          <button id="roomMoreBtn" title="Další akce">⋯</button>
+        </div>
+      </div>
+
+      <div class="stage-toolbar">
+        <span class="lbl">Přidat do scény:</span>
+        <button data-add="item" title="Předmět, který hráč může sebrat do inventáře">🔑 Předmět</button>
+        <button data-add="decor" title="Obrázek, animace nebo postava">🖼️ Obrázek</button>
+        <button data-add="hotspot" title="Neviditelná oblast – po najetí myší ukáže popisek">⭕ Oblast s popiskem</button>
+        <button data-add="text" title="Textový panel">🔤 Text</button>
+        <button data-add="terminal" title="Terminál pro chat s AI (např. Erebus)">🖥️ Terminál AI</button>
+        <button data-add="light" title="Světlo lampy – kužel a záře, kreslené jako efekt">💡 Světlo</button>
+        <span class="spacer"></span>
+        <label class="chk"><input type="checkbox" id="showHidden" checked> ukázat skryté</label>
+        <span class="coords" id="coords">x –, y –</span>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage" id="stage"><img class="bg" id="stageBg" alt=""><canvas class="fx" id="stageFx"></canvas><div class="drop-hint">Pusť obrázek sem – vloží se do scény</div></div>
+      </div>
+      <p class="help">Klikni na objekt a táhni ho myší. Velikost měníš za modrý roh. Šipky = posun o 1 px (se Shiftem o 10 px), Delete = smazat, Ctrl+D = duplikovat.</p>
+
+      <div class="room-form" id="roomForm"></div>
+    </div>
+
+    <aside class="inspector" id="inspector"></aside>
+  </section>
+
+  <!-- MAPA -->
+  <section class="view" id="view-map" hidden>
+    <div class="map-toolbar">
+      <button id="mapNewRoom" class="primary" onclick="ED.newRoom()">＋ Nová místnost</button>
+      <button id="mapFit">⤢ Zobrazit vše</button>
+      <button id="mapLayout" title="Rozmístí místnosti automaticky podle propojení">✨ Automaticky uspořádat</button>
+      <label class="chk"><input type="checkbox" id="mapThumbs" checked> náhledy</label>
+      <span class="legend">
+        <i class="lg normal"></i> cesta
+        <i class="lg hidden"></i> skrytá cesta (odemyká se)
+        <i class="lg death"></i> smrt
+        <i class="lg jump"></i> přesun akcí
+      </span>
+      <span class="spacer"></span>
+      <span class="help">Táhni místnosti myší · kolečko = přiblížení · táhni pozadí = posun · dvojklik = otevřít místnost</span>
+    </div>
+    <div class="map" id="map"><svg id="mapSvg"></svg></div>
+    <div class="map-info" id="mapInfo"></div>
+  </section>
+
+  <!-- PŘEDMĚTY -->
+  <section class="view" id="view-items" hidden>
+    <aside class="sidebar">
+      <div class="side-head">
+        <input type="search" id="itemSearch" placeholder="Hledat předmět…">
+        <button id="addItemBtn" class="primary small" title="Nový předmět">＋</button>
+      </div>
+      <ul class="list" id="itemList"></ul>
+    </aside>
+    <div class="center scroll" id="itemForm"></div>
+  </section>
+
+  <!-- DENÍK -->
+  <section class="view" id="view-diary" hidden>
+    <aside class="sidebar">
+      <div class="side-head"><b>Stránky deníku</b><button id="addPageBtn" class="primary small" title="Nová stránka">＋</button></div>
+      <ul class="list" id="pageList"></ul>
+    </aside>
+    <div class="center scroll" id="pageForm"></div>
+  </section>
+
+  <!-- KONTROLA -->
+  <section class="view" id="view-check" hidden>
+    <div class="center scroll"><div id="checkList"></div></div>
+  </section>
+
+  <!-- NASTAVENÍ -->
+  <section class="view" id="view-settings" hidden>
+    <div class="center scroll"><div id="settingsForm"></div></div>
+  </section>
+</main>
+
+<!-- výběr obrázku / zvuku -->
+<dialog id="picker">
+  <div class="picker-head">
+    <b id="pickerTitle">Vyber obrázek</b>
+    <input type="search" id="pickerSearch" placeholder="Hledat…">
+    <button id="pickerUpload" title="Zkopíruje soubor z počítače do složky projektu">⬆ Nahrát z počítače</button>
+    <button id="pickerClose">✕</button>
+  </div>
+  <div class="picker-grid" id="pickerGrid"></div>
+</dialog>
+
+<dialog id="confirmDlg">
+  <p id="confirmText"></p>
+  <div class="dlg-actions"><button id="confirmNo">Zrušit</button><button id="confirmYes" class="danger">Ano</button></div>
+</dialog>
+
+<div id="toast" class="toast"></div>
+
+<script src="data/game.js"></script>
+<script src="data/assets.js"></script>
+<script src="js/common.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/editor-ui.js"></script>
+<script src="js/editor-voice.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/editor-map.js"></script>
+</body>
+</html>

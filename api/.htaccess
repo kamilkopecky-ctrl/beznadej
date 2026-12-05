@@ -1,0 +1,4 @@
+# Zakázat přímý přístup ke konfiguraci a logu
+<FilesMatch "^(config\.php|config\.example\.php|.*\.txt)$">
+  Require all denied
+</FilesMatch>

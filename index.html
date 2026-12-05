@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>+ BEZNADĚJ + (interaktivní webová hra)</title>
+<meta name="description" content="Vydej se do apokalypsou zpustošeného světa a pokus se zachránit civilizaci...">
+<meta property="og:title" content="Beznaděj - interaktivní webová hra">
+<meta property="og:description" content="Vydej se do apokalypsou zpustošeného světa a pokus se zachránit civilizaci...">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/images/01.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Zilla+Slab:wght@400;600&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body class="not-started">
+
+<div id="app">
+  <div id="scene">
+    <div class="stage" id="stage"><img class="bg" id="bg" alt=""><canvas class="fx" id="fx"></canvas></div>
+    <div id="desc"></div>
+    <nav id="exits"></nav>
+  </div>
+</div>
+
+<div id="inventory" aria-label="Inventář"></div>
+
+<div class="hud-left">
+  <button class="icon-btn" id="diaryBtn" title="Deník (D)" style="width:64px;display:none"><img src="assets/images/diaryicon.png" width="64" alt="Deník"></button>
+</div>
+<div class="hud-right">
+  <button class="hud-btn" id="musicBtn" title="Hudba zap/vyp (M)">♪ Hudba</button>
+  <input type="range" id="volume" min="0" max="1" step="0.05" value="0.4" title="Hlasitost">
+  <button class="hud-btn" id="menuBtn" title="Menu (Esc)">Menu</button>
+</div>
+<div class="about-link" id="aboutLink">O HŘE (v <span id="ver"></span>)<span id="visits"></span></div>
+
+<div id="tooltip"><div class="tt-text" id="ttText"></div><img class="tt-corner" src="assets/images/spodniroh.png" alt=""></div>
+<div id="toast"></div>
+
+<!-- start / menu -->
+<div class="overlay" id="start">
+  <div class="box">
+    <img src="assets/images/logo.png" alt="Beznaděj"><br>
+    BEZNADĚJ: KONEC A ZAČÁTEK
+    <div style="margin-top:12px">
+      <button class="menu-btn" id="btnContinue">POKRAČOVAT</button>
+      <button class="menu-btn older" id="btnOlder">POZICE PŘED 5 MINUTAMI</button>
+      <button class="menu-btn" id="btnNew">NOVÁ HRA</button>
+      <button class="menu-btn" id="btnAbout">O HŘE</button>
+    </div>
+    <div class="endings-info" id="endingsInfo"></div>
+  </div>
+</div>
+
+<div class="overlay" id="message"><div class="box" id="messageBox"></div></div>
+<div class="overlay" id="puzzle"><div class="puzzle-box" id="puzzleBox"></div></div>
+<div class="overlay" id="death"><div class="box" id="deathBox"></div></div>
+
+<div class="overlay" id="ending">
+  <div class="ending-box">
+    <div class="ending-img"><img id="endingImg" alt=""></div>
+    <div class="ending-kind" id="endingKind"></div>
+    <h1 id="endingTitle"></h1>
+    <div class="ending-text" id="endingText"></div>
+    <div class="ending-found" id="endingFound"></div>
+    <button class="menu-btn" id="endingBack">ZKUSIT NAJÍT JINÝ KONEC<small>pokračovat od místa těsně před koncem</small></button>
+    <button class="menu-btn" id="endingNew">NOVÁ HRA</button>
+  </div>
+</div>
+
+<div class="overlay" id="about">
+  <div class="box">
+    <div class="scroll">
+      <img src="assets/images/beznadej.png" style="width:100%" alt=""><br><br>
+      BEZNADĚJ: KONEC A ZAČÁTEK<br>+=+=+=+=+=+=+=+<br><br>
+      PŘÍBĚH, PROGRAMOVÁNÍ, GRAFIKA, HUDBA, ZVUKY A VŠE OSTATNÍ:<br><br>KAMIL KOPECKÝ<br><br>
+      <u>S PODPOROU NÁSTROJŮ AI</u>:<br>JAZYKOVÝ MODEL GPT4<br>CHAT GPT<br>CLAUDE<br>MIDJOURNEY<br>SUNO<br>ELEVEN LABS<br><br>
+      <a href="https://www.mindcraft.cz" target="_blank" rel="noopener" style="color:inherit">WWW.MINDCRAFT.CZ</a><br><br>
+      <img src="assets/images/zubatec1.gif" style="width:30%;filter:grayscale(1)" alt=""><br><br>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="levels">
+  <div class="box levels-box">
+    <div class="levels-head">⚡ SKOK DO LEVELU <input id="levelSearch" type="search" placeholder="hledat číslo nebo název…" autocomplete="off"></div>
+    <div id="levelList"></div>
+  </div>
+</div>
+
+<div class="overlay" id="diary">
+  <div class="sheet" id="diarySheet"></div>
+</div>
+
+<audio id="music" loop preload="auto"></audio>
+
+<script src="data/game.js"></script>
+<script src="js/common.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/sparks.js"></script>
+</body>
+</html>

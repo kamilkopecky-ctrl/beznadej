@@ -1,0 +1,11 @@
+# Tajné klíče – NIKDY do repozitáře
+*.key
+*.env
+api/config.php
+# Zálohy dat z editoru a provozní soubory
+data/zalohy/
+api/counter.txt
+# Systémové
+Thumbs.db
+desktop.ini
+.DS_Store

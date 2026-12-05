@@ -1,0 +1,1113 @@
+/* ===== Beznaděj – herní engine =====
+ * Hra je řízena daty z data/game.js (window.GAME_DATA). Logika místností,
+ * předmětů a jejich použití je popsaná "akcemi" (viz README.md).
+ *
+ * Parametry URL (pro testování z editoru):
+ *   ?room=32           začne rovnou v místnosti 32 (bez ukládání postupu)
+ *   &items=klic,klice  dá hráči předměty do inventáře
+ *   &flags=a,b         nastaví příznaky
+ *   &debug=1           zobrazí obrysy objektů a neviditelných oblastí
+ *   ?preview=1         převezme neuložená data z otevřeného editoru
+ */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const P = new URLSearchParams(location.search);
+  const SAVE_KEY = 'beznadej.save.v1';
+  const SETTINGS_KEY = 'beznadej.settings.v1';
+
+  let D = window.GAME_DATA;
+  let base, S;
+  const testMode = P.has('room') || P.has('preview');
+  const stage = $('stage');
+  const fx = window.BZEffects ? new BZEffects($('fx')) : null;
+  const music = $('music');
+
+  let started = false;          // hráč už klikl (prohlížeč povolí zvuk)
+  let currentMusic = null;
+  let settings = { volume: 0.4, music: true };
+  try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch (e) { }
+  let duckAudio = null, hoverAudio = null;
+  let diaryIndex = 0;
+  let busy = false;
+
+  /* ---------------- stav hry ---------------- */
+  function newState() {
+    return { room: String(D.meta.startRoom), inventory: [], found: [], visited: [], flags: {}, ov: {}, chat: {} };
+  }
+  const R = id => D.rooms[id];
+  const ovRoom = id => S.ov[id] || (S.ov[id] = { o: {}, e: {} });
+  const ovObj = (r, o) => { const x = ovRoom(r); return x.o[o] || (x.o[o] = {}); };
+  const ovExit = (r, e) => { const x = ovRoom(r); return x.e[e] || (x.e[e] = {}); };
+  function objProp(r, obj, key) {
+    const o = S.ov[r] && S.ov[r].o[obj.id];
+    return (o && o[key] !== undefined) ? o[key] : obj[key];
+  }
+  function roomImage(id) { const o = S.ov[id]; return (o && o.image) || R(id).image; }
+  function roomEffects(id) { const o = S.ov[id]; return (o && o.effects) || R(id).effects || []; }
+  function roomDesc(id) { const o = S.ov[id]; return (o && o.description != null) ? o.description : R(id).description; }
+  function exitVisible(r, ex) {
+    const o = S.ov[r] && S.ov[r].e[ex.id];
+    const hidden = (o && o.hidden !== undefined) ? o.hidden : !!ex.hidden;
+    return !hidden && BZ.check(ex.when, S);
+  }
+  /* ---- ukládání: 2 sloty ----
+   * 1) poslední pozice  – po každém kroku (smrt se neukládá, takže je to stav těsně před ní)
+   * 2) pozice před 5 min – ze zásobníku průběžných snímků (každou minutu herního času, drží se 15 posledních)
+   * Herní čas (S.playTime) běží jen když hráč hraje (okno je vidět), takže „před 5 min“ sedí i po pauze. */
+  const HIST_KEY = SAVE_KEY + '.hist', HIST_EVERY = 60, OLD_AGE = 300, HIST_MAX = 15;
+  const isDeathRoom = id => String(id) === String(D.meta.deathRoom || '100');
+  function save() {
+    if (testMode || !S || isDeathRoom(S.room)) return; // po smrti se pokračuje z poslední živé pozice
+    S.savedAt = Date.now();
+    const json = JSON.stringify(S);
+    try { localStorage.setItem(SAVE_KEY, json); } catch (e) { }
+    // průběžný snímek do historie
+    const hist = loadHist(), last = hist[hist.length - 1], pt = S.playTime || 0;
+    if (!last || pt - last.playTime >= HIST_EVERY) {
+      hist.push({ playTime: pt, savedAt: S.savedAt, room: S.room, data: json });
+      while (hist.length > HIST_MAX) hist.shift();
+      storeHist(hist);
+    }
+  }
+  function loadHist() { try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) { return []; } }
+  function storeHist(h) {
+    for (;;) {   // když dojde místo v prohlížeči, zahodíme nejstarší snímky
+      try { localStorage.setItem(HIST_KEY, JSON.stringify(h)); return; } catch (e) { if (h.length <= 1) return; h.shift(); }
+    }
+  }
+  function savedGame() {
+    try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return (s && R(s.room)) ? s : null; } catch (e) { return null; }
+  }
+  /** Slot „před 5 minutami“: nejnovější snímek, který je aspoň 5 minut herního času starší než poslední pozice. */
+  function olderGame() {
+    const last = started && S && !isDeathRoom(S.room) ? S : savedGame();
+    if (!last) return null;
+    const limit = (last.playTime || 0) - OLD_AGE;
+    const hit = loadHist().filter(x => x.playTime <= limit).pop();
+    if (!hit) return null;
+    try { const s = JSON.parse(hit.data); return (s && R(s.room)) ? s : null; } catch (e) { return null; }
+  }
+  function clearSaves() { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(HIST_KEY); }
+  /** Načte uloženou pozici (poslední nebo starší) a pokračuje v ní. */
+  function loadGame(s) {
+    if (!s) return;
+    ensureStarted();
+    S = Object.assign(newState(), JSON.parse(JSON.stringify(s)));
+    // snímky „z budoucnosti“ (po načtené pozici) už neplatí
+    storeHist(loadHist().filter(x => x.playTime <= (S.playTime || 0)));
+    hideAll(); stopDuck();
+    beginGame();
+    save();
+    toast('↺ Pokračuješ z uložené pozice: ' + (R(S.room).name || '#' + S.room));
+  }
+  const slotInfo = s => {
+    const t = s.savedAt ? new Date(s.savedAt).toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    const name = R(s.room) && R(s.room).name;
+    return [name, t].filter(Boolean).join(' · ');
+  };
+  // herní čas – počítá se jen při hraní
+  setInterval(() => { if (started && S && !testMode && !document.hidden && !isDeathRoom(S.room)) S.playTime = (S.playTime || 0) + 1; }, 1000);
+  function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) { } }
+
+  /* ---------------- zvuk ---------------- */
+  function applyVolume() { music.volume = duckAudio ? 0 : settings.volume; }
+  function setMusic(file, force) {
+    if (!file || (file === currentMusic && !force)) return;
+    currentMusic = file;
+    music.src = BZ.paths.music(file);
+    applyVolume();
+    if (started && settings.music) music.play().catch(() => { });
+  }
+  function playSfx(file, duck) {
+    if (!file || !started) return;
+    const a = new Audio(BZ.paths.sound(file));
+    a.volume = 0.9;
+    if (duck) {
+      stopDuck();
+      duckAudio = a; applyVolume();
+      a.addEventListener('ended', stopDuck);
+    }
+    a.play().catch(() => { });
+    return a;
+  }
+  function stopDuck() {
+    if (duckAudio) { duckAudio.pause(); duckAudio = null; }
+    applyVolume();
+  }
+  /* předčítání popisu místnosti (nahrávky z editoru, assets/voices) */
+  let voiceAudio = null;
+  function stopVoice() {
+    if (voiceAudio) { voiceAudio.pause(); if (duckAudio === voiceAudio) stopDuck(); voiceAudio = null; }
+    const b = $('voiceBtn'); if (b) b.classList.remove('playing');
+  }
+  function addVoiceButton(room, html) {
+    const v = BZ.roomVoice(room, html);
+    if (!v) return;
+    const b = document.createElement('button');
+    b.id = 'voiceBtn'; b.className = 'voice-btn'; b.type = 'button';
+    b.title = 'Přečíst popis (V)'; b.setAttribute('aria-label', 'Přečíst popis místnosti');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" d="M16 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+    b.addEventListener('click', e => { e.stopPropagation(); toggleVoice(v); });
+    $('desc').appendChild(b);
+  }
+  function toggleVoice(v) {
+    ensureStarted();
+    if (voiceAudio) { stopVoice(); return; }
+    if (!v) { const r = R(S.room); v = BZ.roomVoice(r, roomDesc(S.room)); if (!v) return; }
+    const a = new Audio(BZ.paths.voice(v.file) + '?v=' + v.hash);
+    a.volume = 1;
+    stopDuck(); duckAudio = a; applyVolume();   // hudba se během čtení ztiší
+    voiceAudio = a;
+    a.addEventListener('ended', stopVoice);
+    a.addEventListener('error', stopVoice);
+    a.play().catch(stopVoice);
+    const b = $('voiceBtn'); if (b) b.classList.add('playing');
+  }
+  function playHover(file) {
+    if (!started) return;
+    if (hoverAudio) hoverAudio.pause();
+    hoverAudio = new Audio(BZ.paths.sound(file));
+    hoverAudio.volume = 0.8;
+    hoverAudio.play().catch(() => { });
+  }
+  function ensureStarted() {
+    if (started) return;
+    started = true;
+    applyVolume();
+    if (settings.music && music.src) music.play().catch(() => { });
+  }
+
+  /* ---------------- vykreslení místnosti ---------------- */
+  function objEl(id) { return stage.querySelector('.obj[data-id="' + CSS.escape(id) + '"]'); }
+
+  function renderRoom() {
+    const id = S.room, r = R(id);
+    hideTip();
+    stage.querySelectorAll('.obj').forEach(e => e.remove());
+    if (!r) {
+      if (fx) fx.set([]);
+      $('bg').removeAttribute('src');
+      $('desc').innerHTML = '<span style="color:#f55">Místnost „' + BZ.esc(id) + '“ neexistuje.</span>';
+      $('exits').innerHTML = '';
+      return;
+    }
+    $('bg').src = BZ.paths.image(roomImage(id));
+    (r.objects || []).forEach(o => stage.appendChild(buildObj(o)));
+    refreshRoom();
+    setMusic(r.music);
+  }
+
+  function buildObj(o) {
+    const el = document.createElement('div');
+    const kind = o.kind || 'decor';
+    el.className = 'obj kind-' + kind + (kind === 'hotspot' ? ' hotspot' : '');
+    if (o.className) o.className.split(/\s+/).filter(Boolean).forEach(c => el.classList.add(c));
+    el.dataset.id = o.id;
+    if (kind === 'terminal') buildTerminal(el, o);
+    else if (kind === 'light') BZ.buildLight(el, o);
+    else if (kind !== 'hotspot' && kind !== 'text' && kind !== 'light') { const im = document.createElement('img'); im.alt = ''; im.draggable = false; el.appendChild(im); }
+    if (o.pickup && D.meta.itemSparkles !== false) addSparkles(el);
+    if (kind === 'decor' || kind === 'item') BZ.decorate(el, o);
+    el.addEventListener('mouseenter', () => onHover(o, el));
+    el.addEventListener('mouseleave', hideTip);
+    el.addEventListener('click', e => onObjClick(o, el, e));
+    return el;
+  }
+
+  /** Třpytivé hvězdičky u předmětu k sebrání; po každém bliknutí skočí na jiné místo. */
+  function addSparkles(el) {
+    el.classList.add('pickable');
+    const move = sp => { sp.style.left = (10 + Math.random() * 80) + '%'; sp.style.top = (10 + Math.random() * 80) + '%'; };
+    for (let i = 0; i < 3; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'sparkle';
+      sp.style.animationDelay = (i * 0.8 + Math.random() * 0.3).toFixed(2) + 's';
+      move(sp);
+      sp.addEventListener('animationiteration', () => move(sp));
+      el.appendChild(sp);
+    }
+  }
+
+  function refreshRoom() {
+    const id = S.room, r = R(id);
+    if (!r) return;
+    const bgSrc = BZ.paths.image(roomImage(id));
+    if ($('bg').getAttribute('src') !== bgSrc) $('bg').src = bgSrc;
+    (r.objects || []).forEach(o => {
+      const el = objEl(o.id); if (!el) return;
+      const ov = (S.ov[id] && S.ov[id].o[o.id]) || {};
+      BZ.place(el, o, base, ov.dx, ov.dy);
+      const hidden = ov.hidden !== undefined ? ov.hidden : !!o.hidden;
+      el.style.display = hidden ? 'none' : '';
+      const src = objProp(id, o, 'image');
+      if (src) { const u = BZ.paths.image(src); el.querySelectorAll(':scope > img').forEach(im => { if (im.getAttribute('src') !== u) im.src = u; }); }
+      if (o.kind === 'text') { const t = objProp(id, o, 'text') || ''; if (el._t !== t) { el.innerHTML = t; el._t = t; } }
+      el.classList.toggle('has-hint', !!objProp(id, o, 'hint'));
+      el.classList.toggle('clickable', !!(o.pickup || (o.onClick && o.onClick.length)));
+    });
+    if (fx) fx.set(roomEffects(id));
+    $('desc').innerHTML = roomDesc(id) || '';
+    addVoiceButton(r, roomDesc(id));
+    renderExits();
+    renderInventory();
+    fitStage();
+  }
+
+  /** Scéna se zmenší tak, aby se popis, východy i inventář vešly na obrazovku a nic se nepřekrývalo. */
+  function fitStage() {
+    const st = $('stage'), d = $('desc'), ex = $('exits'), inv = $('inventory'), app = $('app');
+    if (!st || !d) return;
+    const ratio = base.w / base.h, maxW = Math.min(window.innerWidth * 0.94, 1900);
+    d.classList.remove('compact');
+    for (let pass = 0; pass < 2; pass++) {
+      const top = st.getBoundingClientRect().top + app.scrollTop;
+      const invTop = inv && inv.offsetHeight ? inv.getBoundingClientRect().top : window.innerHeight;
+      const below = d.offsetHeight + 16 + ex.offsetHeight + 10;
+      const w = Math.min(maxW, (invTop - top - below) * ratio);
+      // když by scéna byla moc malá, zkusíme menší písmo popisu
+      if (pass === 0 && w < Math.min(maxW, 640)) { d.classList.add('compact'); continue; }
+      st.style.width = Math.max(Math.min(maxW, 300), Math.floor(w)) + 'px';
+      break;
+    }
+  }
+  window.addEventListener('resize', () => { clearTimeout(fitStage.t); fitStage.t = setTimeout(fitStage, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitStage());
+
+  function renderExits() {
+    const id = S.room, r = R(id), box = $('exits');
+    box.innerHTML = '';
+    if (isDeathRoom(id) && !testMode) {
+      // po smrti nabídneme návrat na uloženou pozici
+      const add = (label, info, fn) => {
+        const b = document.createElement('button');
+        b.className = 'exit load';
+        b.innerHTML = label + (info ? '<small>' + BZ.esc(info) + '</small>' : '');
+        b.addEventListener('click', fn);
+        box.appendChild(b);
+      };
+      const last = savedGame(), older = olderGame();
+      if (last) add('↺ ZKUSIT TO ZNOVU', 'poslední pozice: ' + slotInfo(last), () => loadGame(savedGame()));
+      if (older) add('⏪ VRÁTIT SE O KUS ZPĚT', 'pozice před 5 minutami: ' + slotInfo(older), () => loadGame(olderGame()));
+    }
+    (r.exits || []).filter(ex => exitVisible(id, ex)).forEach(ex => {
+      const b = document.createElement('button');
+      b.className = 'exit';
+      b.textContent = ex.label;
+      b.addEventListener('click', () => takeExit(ex));
+      box.appendChild(b);
+    });
+  }
+
+  function takeExit(ex) {
+    if (busy) return;
+    ensureStarted();
+    if (ex.actions && ex.actions.length) runActions(ex.actions, ex.to);
+    else if (ex.to) goRoom(ex.to);
+  }
+
+  function goRoom(id, opts) {
+    id = String(id);
+    opts = opts || {};
+    hideTip(); stopVoice(); stopDuck();
+    busy = true;
+    const scene = $('scene');
+    scene.classList.add('fade');
+    setTimeout(() => {
+      S.room = id;
+      if (!S.visited.includes(id)) S.visited.push(id);
+      renderRoom();
+      const r = R(id);
+      if (r && r.onEnter) runRules(r.onEnter);
+      save();
+      updateDiaryBadge(true);
+      $('app').scrollTop = 0;
+      scene.classList.remove('fade');
+      busy = false;
+      if (id === String(D.meta.deathRoom || '100') && D.meta.deathSound) playSfx(D.meta.deathSound, true);   // znělka smrti, hudba se mezitím ztiší
+      if (opts.deathText) {
+        $('deathBox').innerHTML = opts.deathText + '<span class="close-hint">klikni pro pokračování</span>';
+        show('death');
+      }
+    }, opts.instant ? 0 : 350);
+  }
+
+  /* ---------------- interakce s objekty ---------------- */
+  function onHover(o, el) {
+    if (o.kind === 'terminal') return;
+    const id = S.room;
+    const snd = objProp(id, o, 'hoverSound'); if (snd) playHover(snd);
+    if (o.onHover && o.onHover.length) runRules(o.onHover, true);
+    const hint = objProp(id, o, 'hint');
+    if (hint) showTip(hint, el, o.kind === 'hotspot');
+  }
+
+  function onObjClick(o, el) {
+    if (o.kind === 'terminal' || busy) return;
+    ensureStarted();
+    if (o.clickSound) playSfx(o.clickSound);
+    if (o.pickup) { pickup(o, el); return; }
+    if (o.onClick && o.onClick.length) runRules(o.onClick);
+  }
+
+  function pickup(o, el) {
+    hideTip();
+    ovObj(S.room, o.id).hidden = true;
+    const from = el.getBoundingClientRect();
+    const img = el.querySelector('img');
+    giveItem(o.pickup, true);
+    refreshRoom();
+    if (img) flyToInventory(img.src, from, o.pickup);
+    save();
+    updateDiaryBadge(true);
+  }
+
+  function flyToInventory(src, from, itemId) {
+    const slot = document.querySelector('.slot[data-item="' + CSS.escape(itemId) + '"]');
+    if (!slot || !from.width) return;
+    const to = slot.getBoundingClientRect();
+    const f = document.createElement('img');
+    f.src = src;
+    Object.assign(f.style, { position: 'fixed', left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', zIndex: 500, pointerEvents: 'none' });
+    document.body.appendChild(f);
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    const sc = to.width / from.width;
+    f.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(${sc})`, opacity: .3 }], { duration: 650, easing: 'cubic-bezier(.5,-0.2,.6,1)' })
+      .onfinish = () => f.remove();
+  }
+
+  /* ---------------- inventář ---------------- */
+  let lastNewItem = null;
+  function giveItem(item, announce) {
+    if (!D.items[item]) { console.warn('Neznámý předmět', item); }
+    if (!S.inventory.includes(item)) S.inventory.push(item);
+    if (!S.found.includes(item)) S.found.push(item);
+    lastNewItem = item;
+    renderInventory();
+    if (announce) toast('Sebráno: ' + ((D.items[item] && D.items[item].name) || item));
+  }
+  function removeItem(item) { S.inventory = S.inventory.filter(i => i !== item); }
+
+  function renderInventory() {
+    const box = $('inventory');
+    box.innerHTML = '';
+    const n = Math.max(6, S.inventory.length);
+    for (let i = 0; i < n; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'slot';
+      const id = S.inventory[i];
+      if (id) {
+        const it = D.items[id] || { name: id };
+        slot.classList.add('filled');
+        slot.dataset.item = id;
+        if (id === lastNewItem) slot.classList.add('new');
+        const im = document.createElement('img');
+        im.src = BZ.paths.image(it.icon || 'circle.png');
+        im.alt = it.name;
+        im.addEventListener('mouseenter', () => showTip('<b>' + BZ.esc(it.name) + '</b><br>' + (it.hint || ''), slot, false));
+        im.addEventListener('mouseleave', hideTip);
+        im.addEventListener('click', () => useItem(id));
+        slot.appendChild(im);
+      }
+      box.appendChild(slot);
+    }
+    lastNewItem = null;
+  }
+
+  function useItem(id) {
+    if (busy) return;
+    ensureStarted();
+    hideTip();
+    const it = D.items[id];
+    if (!it) return;
+    if (!runRules(it.uses || [])) showMessage('Tady to použít nejde.', it.icon, 20);
+  }
+
+  /* ---------------- pravidla a akce ---------------- */
+  /** Spustí první pravidlo, které platí (místnost + podmínky). */
+  function runRules(rules, quiet) {
+    for (const r of rules || []) {
+      if (r.room != null && r.room !== '' && String(r.room) !== S.room) continue;
+      if (!BZ.check(r.when, S)) continue;
+      runActions(r.actions || [], null, quiet);
+      return true;
+    }
+    return false;
+  }
+
+  function runActions(list, thenGoto, quiet) {
+    const nav = { to: thenGoto || null, death: null, restart: false };
+    for (const a of list) {
+      const f = ACT[a.do];
+      if (f) f(a, nav); else console.warn('Neznámá akce', a);
+    }
+    if (nav.restart) { restart(); return; }
+    if (nav.ending) { save(); showEnding(nav.ending); return; }
+    if (nav.puzzle) { refreshRoom(); save(); openPuzzle(nav.puzzle); return; }
+    if (nav.death != null) { goRoom(D.meta.deathRoom || '100', { deathText: nav.death }); return; }
+    if (nav.to) { goRoom(nav.to); return; }
+    if (!quiet) refreshRoom(); else { renderInventory(); }
+    save();
+    updateDiaryBadge(true);
+  }
+
+  const rid = a => String(a.room != null && a.room !== '' ? a.room : S.room);
+
+  const ACT = {
+    message: a => showMessage(a.text, a.image, a.imageWidth),
+    sound: a => playSfx(a.file, a.duck),
+    music: a => setMusic(a.file, true),
+    setFlag: a => { S.flags[a.flag] = a.value === undefined ? true : a.value; },
+    giveItem: a => giveItem(a.item, true),
+    removeItem: a => removeItem(a.item),
+    showObject: a => { ovObj(rid(a), a.object).hidden = false; },
+    hideObject: a => { ovObj(rid(a), a.object).hidden = true; },
+    showExit: a => { ovExit(rid(a), a.exit).hidden = false; },
+    hideExit: a => { ovExit(rid(a), a.exit).hidden = true; },
+    setRoomImage: a => { ovRoom(rid(a)).image = a.image; },
+    setEffect: a => { ovRoom(rid(a)).effects = a.effect ? [{ type: a.effect, intensity: a.intensity || 1 }] : []; },
+    flash: a => { if (fx) fx.flash = Math.min(1, Number(a.strength) || 0.8); },
+    setDescription: a => { ovRoom(rid(a)).description = a.text; },
+    setObjectImage: a => { ovObj(rid(a), a.object).image = a.image; },
+    setObjectText: a => { ovObj(rid(a), a.object).text = a.text; },
+    setHint: a => { ovObj(rid(a), a.object).hint = a.text; },
+    setHoverSound: a => { ovObj(rid(a), a.object).hoverSound = a.file; },
+    goto: (a, nav) => { nav.to = String(a.room); },
+    death: (a, nav) => { nav.death = a.text || ''; },
+    restart: (a, nav) => { nav.restart = true; },
+    ending: (a, nav) => { nav.ending = String(a.ending || ''); },
+    puzzle: (a, nav) => { nav.puzzle = a; },
+    jolt: a => {
+      const el = rid(a) === S.room && objEl(a.object);
+      if (!el) return;
+      el.classList.remove('jolt'); void el.offsetWidth; el.classList.add('jolt');
+      setTimeout(() => el.classList.remove('jolt'), 700);
+    },
+    animate: a => {
+      const r = rid(a), ov = ovObj(r, a.object);
+      const d = Number(a.duration) || 1000;
+      ov.dx = (ov.dx || 0) + (Number(a.dx) || 0);
+      ov.dy = (ov.dy || 0) + (Number(a.dy) || 0);
+      const el = r === S.room && objEl(a.object);
+      if (el) {
+        el.style.transition = `left ${d}ms ease-in-out, top ${d}ms ease-in, opacity .8s`;
+        setTimeout(() => {
+          el.style.transition = '';
+          if (a.hideAfter) { el.classList.add('gone'); }
+        }, d);
+      }
+      if (a.hideAfter) ov.hidden = el ? undefined : true;
+      if (a.hideAfter && el) setTimeout(() => { ov.hidden = true; save(); }, d + 800);
+    },
+    effect: a => {
+      if (a.room && String(a.room) !== S.room) return;
+      const el = document.createElement('div');
+      el.className = 'obj kind-decor';
+      el.style.pointerEvents = 'none';
+      el.innerHTML = '<img alt="" src="' + BZ.paths.image(a.image) + '">';
+      BZ.place(el, { x: +a.x || 0, y: +a.y || 0, w: +a.w || base.w }, base);
+      stage.appendChild(el);
+      setTimeout(() => { el.style.transition = 'opacity 1.5s'; el.style.opacity = 0; }, Number(a.duration) || 3000);
+      setTimeout(() => el.remove(), (Number(a.duration) || 3000) + 1600);
+    },
+  };
+
+  function restart() {
+    if (!testMode) clearSaves();
+    S = newState();
+    hideAll();
+    goRoom(S.room);
+  }
+
+  /* ---------------- okna ---------------- */
+  function show(id) { $(id).classList.add('show'); }
+  function hide(id) { $(id).classList.remove('show'); }
+  function hideAll() { ['message', 'death', 'about', 'diary', 'start', 'levels', 'ending', 'puzzle'].forEach(hide); }
+
+  /* ---------------- hádanky (minihry) ---------------- */
+  const WIRE_COLORS = {
+    'červená': '#d8342c', 'modrá': '#2f7fe0', 'žlutá': '#f2c230', 'zelená': '#3dbb55', 'bílá': '#ececec',
+    'oranžová': '#f0802a', 'fialová': '#9a5ae0', 'černá': '#2a2a2a', 'hnědá': '#8a5a2b', 'šedá': '#8c8c8c', 'růžová': '#f07ab8',
+  };
+  /** „červená:⚡, modrá:⇄“ → [{color, name, sym}] */
+  function parseWires(str) {
+    return String(str || '').split(/[,;\n]+/).map(s => s.trim()).filter(Boolean).map(s => {
+      const [c, sym] = s.split(':').map(x => (x || '').trim());
+      const key = c.toLowerCase();
+      return { name: c, color: WIRE_COLORS[key] || (/^#|^rgb/.test(c) ? c : '#bbb'), sym: sym || '?' };
+    });
+  }
+  let puzzleCur = null;
+  function openPuzzle(a) {
+    puzzleCur = a;
+    const box = $('puzzleBox');
+    box.innerHTML = '';
+    const head = document.createElement('div'); head.className = 'pz-title'; head.textContent = a.title || 'Hádanka';
+    const txt = document.createElement('div'); txt.className = 'pz-text'; txt.innerHTML = a.text || '';
+    const area = document.createElement('div'); area.className = 'pz-area';
+    const foot = document.createElement('div'); foot.className = 'pz-foot';
+    const status = document.createElement('span'); status.className = 'pz-status';
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'pz-close'; close.textContent = 'NECHAT TO BÝT';
+    close.onclick = () => { hide('puzzle'); puzzleCur = null; };
+    foot.append(status, close);
+    box.append(head, txt, area, foot);
+    show('puzzle');
+    buildWires(a, area, status, () => solvePuzzle(a));
+  }
+  function solvePuzzle(a) {
+    if (puzzleCur !== a) return;
+    puzzleCur = null;
+    setTimeout(() => { hide('puzzle'); runActions(a.onSolve || []); }, 900);
+  }
+
+  /** Minihra „spoj dráty“: vlevo konce kabelů, vpravo zdířky se značkami v jiném pořadí. */
+  function buildWires(a, area, status, done) {
+    const wires = parseWires(a.wires);
+    if (!wires.length) { status.textContent = '(hádanka nemá zadané dráty)'; return; }
+    const order = wires.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    if (order.length > 1 && order.every((v, i) => v === i)) order.push(order.shift());
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'pz-lines');
+    const left = document.createElement('div'); left.className = 'pz-col pz-left';
+    const right = document.createElement('div'); right.className = 'pz-col pz-right';
+    area.append(svg, left, right);
+    const ends = wires.map((w, i) => {
+      const el = document.createElement('div'); el.className = 'pz-end'; el.style.setProperty('--c', w.color); el.title = w.name;
+      el.dataset.i = i; left.appendChild(el); return el;
+    });
+    const sockets = order.map(i => {
+      const el = document.createElement('div'); el.className = 'pz-socket'; el.dataset.i = i;
+      el.innerHTML = '<span>' + BZ.esc(wires[i].sym) + '</span>'; right.appendChild(el); return el;
+    });
+    const linked = new Set();
+    let mistakes = 0;
+    const upd = () => { status.textContent = 'Zapojeno ' + linked.size + ' / ' + wires.length + (mistakes ? ' · jiskřilo ' + mistakes + '×' : ''); };
+    upd();
+    const pt = (el, side) => {
+      const ar = area.getBoundingClientRect(), r = el.getBoundingClientRect();
+      return [(side === 'l' ? r.right - 4 : r.left + 4) - ar.left, r.top + r.height / 2 - ar.top];
+    };
+    const path = (p1, p2) => {
+      const mx = (p1[0] + p2[0]) / 2, sag = 18 + Math.abs(p2[1] - p1[1]) * .15;
+      return `M${p1[0]},${p1[1]} C${mx},${p1[1] + sag} ${mx},${p2[1] + sag} ${p2[0]},${p2[1]}`;
+    };
+    const mkLine = (c, cls) => { const l = document.createElementNS(NS, 'path'); l.setAttribute('stroke', c); l.setAttribute('class', cls || ''); svg.appendChild(l); return l; };
+    const fixed = [];
+    const redraw = () => {
+      const ar = area.getBoundingClientRect(); svg.setAttribute('viewBox', `0 0 ${ar.width} ${ar.height}`);
+      fixed.forEach(f => f.l.setAttribute('d', path(pt(ends[f.i], 'l'), pt(sockets[order.indexOf(f.i)], 'r'))));
+    };
+    let drag = null;
+    const begin = (i, e) => {
+      if (linked.has(i) || puzzleCur !== a) return;
+      e.preventDefault();
+      if (drag) { drag.l.remove(); drag.el.classList.remove('active'); }
+      drag = { i, el: ends[i], l: mkLine(wires[i].color, 'live') };
+      drag.el.classList.add('active');
+      move(e);
+    };
+    const move = e => {
+      if (!drag) return;
+      const ar = area.getBoundingClientRect();
+      drag.l.setAttribute('d', path(pt(drag.el, 'l'), [e.clientX - ar.left, e.clientY - ar.top]));
+    };
+    const finish = (sockEl) => {
+      if (!drag) return;
+      const d = drag; drag = null; d.el.classList.remove('active');
+      if (!sockEl) { d.l.remove(); return; }
+      const si = +sockEl.dataset.i;
+      if (si === d.i && !linked.has(si)) {
+        linked.add(si); d.l.setAttribute('class', 'fixed'); fixed.push({ i: si, l: d.l });
+        d.el.classList.add('ok'); sockEl.classList.add('ok'); sockEl.style.setProperty('--c', wires[si].color);
+        playSfx('zapnout.mp3'); redraw(); upd();
+        if (linked.size === wires.length) { status.textContent = a.solvedText || 'Hotovo!'; area.classList.add('solved'); done(); }
+      } else {
+        mistakes++; d.l.remove(); sockEl.classList.add('bad'); area.classList.add('shock');
+        setTimeout(() => { sockEl.classList.remove('bad'); area.classList.remove('shock'); }, 450);
+        playSfx('vypnout.mp3'); upd();
+      }
+    };
+    ends.forEach((el, i) => el.addEventListener('pointerdown', e => begin(i, e)));
+    sockets.forEach(el => el.addEventListener('click', () => { if (drag) finish(el); }));
+    area.addEventListener('pointermove', move);
+    area.addEventListener('pointerup', e => {
+      if (!drag) return;
+      const t = document.elementFromPoint(e.clientX, e.clientY);
+      const s = t && t.closest('.pz-socket');
+      if (s) finish(s);
+      else if (t && t.closest('.pz-end')) { /* klik na konec drátu – čeká se na klik na zdířku */ }
+      else finish(null);
+    });
+    addEventListener('resize', redraw);
+    requestAnimationFrame(redraw);
+  }
+
+  /* ---------------- konce příběhu ---------------- */
+  const ENDINGS_KEY = 'beznadej.endings.v1';
+  const ENDING_KINDS = { good: '🌅 Dobrý konec', twist: '🔁 Zvrat', bad: '💀 Špatný konec', neutral: '⚖️ Konec' };
+  const endingList = () => Object.entries(D.endings || {});
+  function foundEndings() { try { return JSON.parse(localStorage.getItem(ENDINGS_KEY)) || []; } catch (e) { return []; } }
+  function endingsSummary(highlight) {
+    const found = foundEndings(), all = endingList();
+    if (!all.length) return '';
+    return 'NALEZENÉ KONCE ' + all.filter(([id]) => found.includes(id)).length + ' / ' + all.length + '<br>' +
+      all.map(([id, e]) => found.includes(id) ? '<span class="' + (id === highlight ? 'now' : '') + '">' + BZ.esc(e.title || id) + '</span>' : '<span class="unk">???</span>').join(' · ');
+  }
+  function showEnding(id) {
+    const e = (D.endings || {})[id];
+    if (!e) { console.warn('Neznámý konec', id); return; }
+    if (!testMode) {
+      const f = foundEndings();
+      if (!f.includes(id)) { f.push(id); try { localStorage.setItem(ENDINGS_KEY, JSON.stringify(f)); } catch (x) { /* plno */ } }
+    }
+    hideTip(); stopVoice();
+    $('endingImg').src = e.image ? BZ.paths.image(e.image) : '';
+    $('endingImg').parentNode.style.display = e.image ? '' : 'none';
+    $('endingKind').textContent = ENDING_KINDS[e.kind] || ENDING_KINDS.neutral;
+    $('ending').className = 'overlay kind-' + (e.kind || 'neutral');
+    $('endingTitle').textContent = e.title || '';
+    const epi = (e.epilogue || []).filter(x => x.text && BZ.check(x.when, S)).map(x => x.text);
+    $('endingText').innerHTML = (e.text || '') + (epi.length ? '<div class="ending-epi">' + epi.join('<br><br>') + '</div>' : '');
+    $('endingFound').innerHTML = endingsSummary(id);
+    if (e.music) setMusic(e.music, true);
+    hideAll(); show('ending');
+  }
+  $('endingBack').onclick = () => { hide('ending'); setMusic(R(S.room) && R(S.room).music, true); };
+  $('endingNew').onclick = () => { hide('ending'); restart(); };
+  function isOpen(id) { return $(id).classList.contains('show'); }
+
+  function showMessage(text, image, width) {
+    $('messageBox').innerHTML = (text || '') +
+      (image ? '<br><img src="' + BZ.paths.image(image) + '" style="width:' + (width || 40) + '%">' : '') +
+      '<span class="close-hint">klikni pro zavření</span>';
+    show('message');
+  }
+  $('message').addEventListener('click', () => { hide('message'); stopDuck(); });
+  $('death').addEventListener('click', () => hide('death'));
+  $('about').addEventListener('click', () => { hide('about'); if (started) setMusic(R(S.room) && R(S.room).music, true); });
+
+  let toastT;
+  function toast(t) {
+    const el = $('toast'); el.textContent = t; el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  /* ---------------- popiska ---------------- */
+  const tip = $('tooltip');
+  function showTip(html, el, isHotspot) {
+    $('ttText').innerHTML = html;
+    tip.classList.add('show');
+    const r = el.getBoundingClientRect();
+    const th = tip.offsetHeight, tw = tip.offsetWidth;
+    let top = r.top - th + (isHotspot ? r.height / 3 : -4);
+    let left = r.left + r.width / 2;
+    left = Math.max(6, Math.min(left, innerWidth - tw - 6));
+    top = Math.max(6, top);
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  function hideTip() { tip.classList.remove('show'); }
+
+  /* ---------------- deník ---------------- */
+  let DP = null;                // části dvoustrany
+  const pages = () => (D.diary && D.diary.pages) || [];
+  function buildDiary() {
+    const sh = $('diarySheet');
+    sh.style.width = 'min(96vw, calc((100vh - 110px) * 1456 / 816))'; // místo dole pro řadu čísel stránek
+    DP = BZ.buildDiarySheet(sh, D.diary && D.diary.background);
+    const x = document.createElement('button');
+    x.className = 'diary-close'; x.title = 'Zavřít (Esc)'; x.textContent = '✕';
+    x.onclick = closeDiary; sh.appendChild(x);
+    const toc = document.createElement('div');
+    toc.className = 'diary-toc'; toc.id = 'diaryToc'; sh.appendChild(toc);
+    DP.prev.onclick = e => { e.stopPropagation(); diaryTurn(-1); };
+    DP.next.onclick = e => { e.stopPropagation(); diaryTurn(1); };
+    $('diary').addEventListener('click', e => { if (e.target.id === 'diary') closeDiary(); });
+    sh.addEventListener('wheel', e => {
+      const pg = e.target.closest('.page');
+      if (pg && pg.scrollHeight > pg.clientHeight + 2) return;   // posouvá se text stránky
+      e.preventDefault(); diaryTurn(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+  }
+  function isUnread(i) {
+    const k = BZ.diaryPageKey(pages()[i], S);
+    return k !== '' && (S.diarySeen || {})[i] !== k;
+  }
+  function markSeen(i) {
+    S.diarySeen = S.diarySeen || {};
+    S.diarySeen[i] = BZ.diaryPageKey(pages()[i], S);
+    save(); updateDiaryBadge();
+  }
+  let lastUnread = 0;
+  function updateDiaryBadge(announce) {
+    const n = pages().filter((p, i) => isUnread(i)).length;
+    $('diaryBtn').classList.toggle('unread', n > 0);
+    if (announce && n > lastUnread) toast('📖 Nový zápis v deníku');
+    lastUnread = n;
+  }
+  function renderDiary() {
+    const P = pages();
+    if (!P.length) return;
+    diaryIndex = Math.max(0, Math.min(diaryIndex, P.length - 1));
+    const h = BZ.diaryPageHtml(P[diaryIndex], S);
+    DP.a.innerHTML = h.left; DP.b.innerHTML = h.right;
+    DP.a.scrollTop = 0; DP.b.scrollTop = 0;
+    DP.no.textContent = (diaryIndex + 1) + '/' + P.length;
+    DP.prev.style.visibility = diaryIndex > 0 ? '' : 'hidden';
+    DP.next.style.visibility = diaryIndex < P.length - 1 ? '' : 'hidden';
+    $('diaryToc').innerHTML = P.map((p, i) => {
+      const un = BZ.pageUnlocked(p, S);
+      return '<button class="' + (i === diaryIndex ? 'cur' : '') + (isUnread(i) ? ' unread' : '') + '" data-i="' + i + '" title="' +
+        BZ.esc(un ? (p.title || '') + (p.subtitle ? ' ' + p.subtitle : '') : '???') + '">' + (i + 1) + '</button>';
+    }).join('');
+    $('diaryToc').querySelectorAll('button').forEach(b => b.onclick = e => {
+      e.stopPropagation(); const i = +b.dataset.i; if (i !== diaryIndex) turnTo(i);
+    });
+    if (!h.locked) markSeen(diaryIndex);
+  }
+  function openDiary() {
+    ensureStarted(); hideTip(); playSfx('diary.mp3');
+    const first = pages().findIndex((p, i) => isUnread(i));
+    diaryIndex = first >= 0 ? first : 0;
+    renderDiary(); show('diary');
+  }
+  function closeDiary() { hide('diary'); }
+  function turnTo(ni) {
+    const dir = ni > diaryIndex ? 'turn-next' : 'turn-prev';
+    playSfx('stranka.mp3');
+    DP.a.classList.add(dir); DP.b.classList.add(dir);
+    setTimeout(() => {
+      diaryIndex = ni; renderDiary();
+      DP.a.classList.remove(dir); DP.b.classList.remove(dir);
+    }, 200);
+  }
+  function diaryTurn(d) {
+    const ni = Math.max(0, Math.min(pages().length - 1, diaryIndex + d));
+    if (ni !== diaryIndex) turnTo(ni);
+  }
+
+  /* ---------------- terminál / chat s AI (Erebus) ---------------- */
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const matches = (text, keywords) => (keywords || []).some(k => k && norm(text).includes(norm(k)));
+
+  function buildTerminal(el, o) {
+    const t = o.terminal || {};
+    const key = S.room + ':' + o.id;
+    const hist = S.chat[key] || (S.chat[key] = []);
+    el.innerHTML = '<div class="term-log"></div><form class="term-form" autocomplete="off">' +
+      '<input maxlength="300" placeholder="' + BZ.esc(t.placeholder || 'Napiš zprávu...') + '"><button type="submit">Odeslat</button></form>';
+    const log = el.querySelector('.term-log'), form = el.querySelector('form'), input = el.querySelector('input');
+    const add = (cls, text) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+    const userCount = () => hist.filter(m => m.role === 'user').length;
+    const limitReached = () => t.maxExchanges && userCount() >= t.maxExchanges;
+    const rest = () => {
+      add('ai', t.greeting || '');
+      hist.forEach(m => add(m.role === 'user' ? 'me' : 'ai', m.content));
+      if (limitReached()) { add('sys', (t.name || 'AI') + ' ukončil spojení.'); input.disabled = true; }
+    };
+    if (t.banner || (t.boot && t.boot.length)) {
+      // připojení k terminálu: bootovací řádky + ASCII grafika, pak teprve uvítání (kliknutí/klávesa přeskočí)
+      input.disabled = true;
+      bootTerminal(el, log, t).then(() => { rest(); if (!limitReached()) { input.disabled = false; if (!('ontouchstart' in window)) input.focus(); } });
+    } else rest();
+
+    el.addEventListener('mousedown', e => e.stopPropagation());
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      ensureStarted();
+      const q = input.value.trim();
+      if (!q || input.disabled) return;
+      input.value = ''; input.disabled = true;
+      add('me', q);
+      hist.push({ role: 'user', content: q });
+      fireTriggers(t, 'player', q);
+      const wait = add('ai cursor', '');
+      const reply = await askAI(o, t, hist, q);
+      wait.classList.remove('cursor');
+      await typeInto(wait, reply, log);
+      hist.push({ role: 'assistant', content: reply });
+      fireTriggers(t, 'reply', reply);
+      save();
+      if (limitReached()) add('sys', (t.name || 'AI') + ' ukončil spojení.');
+      else { input.disabled = false; input.focus(); }
+    });
+  }
+
+  /** Úvodní animace terminálu. Řádky „boot“ se vypíšou jako systémové hlášky, „banner“ je ASCII grafika (@ = svítící oko). */
+  function bootTerminal(el, log, t) {
+    return new Promise(done => {
+      let skip = false, finished = false;
+      const onSkip = () => { skip = true; };
+      el.addEventListener('mousedown', onSkip);
+      document.addEventListener('keydown', onSkip, { once: true });
+      if (t.bootSound) playSfx(t.bootSound);
+      const sleep = ms => skip ? Promise.resolve() : new Promise(r => setTimeout(r, ms));
+      const line = (cls, txt) => { const d = document.createElement('div'); d.className = cls; d.textContent = txt; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+      (async () => {
+        for (const b of (t.boot || [])) {
+          const d = line('sys boot', '');
+          for (let i = 1; i <= b.length; i += 3) { d.textContent = b.slice(0, i); await sleep(12); }
+          d.textContent = b; await sleep(110);
+        }
+        if (t.banner) {
+          const pre = document.createElement('pre'); pre.className = 'term-art'; log.appendChild(pre);
+          const rows = String(t.banner).replace(/\s+$/, '').split('\n');
+          for (const r of rows) {
+            pre.innerHTML += BZ.esc(r).replace(/@/g, '<span class="eye">@</span>') + '\n';
+            log.scrollTop = log.scrollHeight;
+            await sleep(45);
+          }
+          await sleep(250);
+        }
+        el.removeEventListener('mousedown', onSkip);
+        document.removeEventListener('keydown', onSkip);
+        if (!finished) { finished = true; done(); }
+      })();
+    });
+  }
+
+  function typeInto(el, text, log) {
+    return new Promise(res => {
+      let i = 0;
+      const step = () => {
+        i += 2;
+        el.textContent = text.slice(0, i);
+        log.scrollTop = log.scrollHeight;
+        if (i < text.length) setTimeout(step, 22); else res();
+      };
+      step();
+    });
+  }
+
+  async function askAI(o, t, hist, q) {
+    const ep = D.meta.chatEndpoint;
+    if (ep && /^https?:/.test(location.protocol)) {
+      try {
+        const body = {
+          room: S.room, object: o.id,
+          messages: hist.slice(-12),
+          state: t.useGameState ? {
+            visited: S.visited.map(id => (R(id) && R(id).name) || id),
+            items: S.inventory.map(i => (D.items[i] && D.items[i].name) || i),
+          } : null,
+        };
+        const res = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (res.ok) { const j = await res.json(); if (j.reply) return j.reply; }
+      } catch (e) { console.warn('Chat nedostupný, použiju offline odpovědi', e); }
+    }
+    await new Promise(r => setTimeout(r, 700));
+    const hit = (t.offline || []).find(x => matches(q, x.keywords));
+    if (hit) return hit.reply;
+    const def = t.offlineDefault || ['...'];
+    return def[Math.floor(Math.random() * def.length)];
+  }
+
+  function fireTriggers(t, on, text) {
+    (t.triggers || []).forEach((tr, i) => {
+      if ((tr.on || 'player') !== on) return;
+      const flag = '_trig_' + S.room + '_' + i;
+      if (tr.once !== false && S.flags[flag]) return;
+      if (!matches(text, tr.keywords)) return;
+      if (!BZ.check(tr.when, S)) return;
+      S.flags[flag] = true;
+      setTimeout(() => runActions(tr.actions || []), on === 'reply' ? 400 : 0);
+    });
+  }
+
+  /* ---------------- ovládání ---------------- */
+  function updateMusicBtn() { $('musicBtn').style.textDecoration = settings.music ? '' : 'line-through'; }
+  $('musicBtn').onclick = () => {
+    settings.music = !settings.music; saveSettings(); updateMusicBtn();
+    if (settings.music) { started = true; music.play().catch(() => { }); } else music.pause();
+  };
+  $('volume').value = settings.volume;
+  $('volume').oninput = e => { settings.volume = +e.target.value; applyVolume(); saveSettings(); };
+  $('diaryBtn').onclick = openDiary;
+  $('menuBtn').onclick = openMenu;
+  $('aboutLink').onclick = openAbout;
+
+  /* ---------------- Buy Me a Coffee (podpora autora) ---------------- */
+  function loadSupportWidget() {
+    const id = D.meta.buyMeACoffee;
+    if (!id || testMode || document.querySelector('script[data-name="BMC-Widget"]')) return;
+    const sc = document.createElement('script');
+    const attrs = {
+      'data-name': 'BMC-Widget', 'data-cfasync': 'false', 'data-id': id,
+      'data-description': D.meta.buyMeACoffeeText || 'Podpořit tuto hru.',
+      'data-message': '', 'data-color': '#555555', 'data-position': 'Right', 'data-x_margin': '18', 'data-y_margin': '18',
+    };
+    Object.entries(attrs).forEach(([k, v]) => sc.setAttribute(k, v));
+    sc.src = 'https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js';
+    // widget se vykresluje při DOMContentLoaded, který už proběhl – vyvoláme ho znovu
+    sc.onload = () => window.dispatchEvent(new Event('DOMContentLoaded'));
+    document.body.appendChild(sc);
+  }
+
+  /* ---------------- počítadlo návštěv (jen na webu s PHP) ---------------- */
+  function countVisit() {
+    const ep = D.meta.counterEndpoint;
+    if (!ep || !/^https?:/.test(location.protocol) || testMode) return;
+    const counted = sessionStorage.getItem('beznadej.counted');
+    fetch(ep, { method: counted ? 'GET' : 'POST' })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => {
+        if (!j || j.count == null) return;
+        sessionStorage.setItem('beznadej.counted', '1');
+        $('visits').textContent = ' · Návštěv: ' + Number(j.count).toLocaleString('cs-CZ');
+      })
+      .catch(() => { });
+  }
+
+  function openAbout() {
+    ensureStarted();
+    if (D.meta.aboutMusic) setMusic(D.meta.aboutMusic, true);
+    show('about');
+  }
+  function openMenu() {
+    const sv = started && !isDeathRoom(S.room) ? S : savedGame();
+    $('btnContinue').style.display = sv ? '' : 'none';
+    $('btnContinue').innerHTML = sv ? 'POKRAČOVAT' + '<small>' + BZ.esc(slotInfo(sv)) + '</small>' : '';
+    const old = olderGame();
+    $('btnOlder').style.display = old ? '' : 'none';
+    $('btnOlder').innerHTML = old ? 'POZICE PŘED 5 MINUTAMI<small>' + BZ.esc(slotInfo(old)) + '</small>' : '';
+    $('endingsInfo').innerHTML = endingsSummary();
+    show('start');
+  }
+  $('btnContinue').onclick = () => {
+    hide('start');
+    if (started && isDeathRoom(S.room)) { loadGame(savedGame()); return; }
+    if (!started) {
+      ensureStarted();
+      const s = savedGame(); if (s) S = Object.assign(newState(), s);
+      beginGame();
+    }
+  };
+  $('btnOlder').onclick = () => {
+    const o = olderGame(); if (!o) return;
+    if (started && !confirm('Vrátit se na pozici před 5 minutami? Postup od té doby se ztratí.')) return;
+    hide('start'); loadGame(o);
+  };
+  $('btnNew').onclick = () => {
+    if ((started || savedGame()) && !confirm('Opravdu začít novou hru? Dosavadní postup (obě uložené pozice) se smaže.')) return;
+    ensureStarted();
+    hide('start');
+    if (!testMode) clearSaves();
+    S = newState();
+    beginGame();
+  };
+  $('btnAbout').onclick = openAbout;
+
+  function beginGame() {
+    document.body.classList.remove('not-started');
+    $('diaryBtn').style.display = '';
+    updateDiaryBadge(false);
+    goRoom(S.room, { instant: true });
+  }
+
+  /* ---------------- GOD MÓD (pro autora / testování) ----------------
+   * napiš g-o-d → god mód zapnut (platí do zavření karty)
+   *   P       → všechny předměty do inventáře
+   *   l-e-v   → okno pro skok do libovolného levelu (místnosti) */
+  let godMode = sessionStorage.getItem('beznadej.god') === '1', keySeq = '', keySeqT;
+  function setGod(on) {
+    godMode = on;
+    sessionStorage.setItem('beznadej.god', on ? '1' : '0');
+    document.body.classList.toggle('god', on);
+    toast(on ? '⚡ GOD MÓD zapnut – P = všechny předměty, L E V = skok do levelu, G O D = vypnout' : 'GOD MÓD vypnut');
+  }
+  function giveAllItems() {
+    Object.keys(D.items).forEach(i => giveItem(i, false));
+    save(); toast('⚡ Máš všechny předměty (' + Object.keys(D.items).length + ')');
+  }
+  function openLevels() {
+    const list = $('levelList'), q = $('levelSearch');
+    const draw = () => {
+      const f = q.value.trim().toLowerCase();
+      list.innerHTML = '';
+      Object.entries(D.rooms).filter(([id, r]) => !f || ('#' + id + ' ' + (r.name || '')).toLowerCase().includes(f)).forEach(([id, r]) => {
+        const b = document.createElement('button');
+        b.className = 'level' + (id === S.room ? ' cur' : '');
+        b.innerHTML = '<img loading="lazy" src="' + BZ.paths.image(roomImage(id)) + '" alt=""><span><b>#' + BZ.esc(id) + '</b> ' + BZ.esc(r.name || '') + (S.visited.includes(id) ? '' : ' <i>nenavštíveno</i>') + '</span>';
+        b.addEventListener('click', () => { hide('levels'); hideAll(); goRoom(id, { instant: true }); toast('⚡ Skok do #' + id + ' ' + (r.name || '')); });
+        list.appendChild(b);
+      });
+    };
+    q.value = ''; q.oninput = draw;
+    q.onkeydown = e => { if (e.key === 'Enter') { const b = list.querySelector('.level'); if (b) b.click(); } else if (e.key === 'Escape') hide('levels'); };
+    draw(); show('levels');
+    setTimeout(() => q.focus(), 50);
+  }
+  $('levels').addEventListener('click', e => { if (e.target.id === 'levels') hide('levels'); });
+  if (godMode) document.body.classList.add('god');
+
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input, textarea')) return;
+    // tajné sekvence mají přednost před D (deník) a V (předčítání)
+    if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      keySeq = (keySeq + e.key.toLowerCase()).slice(-3);
+      clearTimeout(keySeqT); keySeqT = setTimeout(() => { keySeq = ''; }, 1500);
+      if (keySeq === 'god' && started) { keySeq = ''; setGod(!godMode); return; }
+      if (godMode && started && keySeq === 'lev') { keySeq = ''; openLevels(); return; }
+      if (godMode && started && e.key.toLowerCase() === 'p' && !document.querySelector('.overlay.show')) { giveAllItems(); return; }
+    }
+    if (isOpen('ending')) { if (e.key.toLowerCase() === 'm') $('musicBtn').click(); return; }
+    if (isOpen('puzzle')) { if (e.key === 'Escape') { hide('puzzle'); puzzleCur = null; } return; }   // na závěrečné obrazovce jen tlačítka
+    if (e.key === 'Escape') {
+      if (isOpen('levels')) { hide('levels'); return; }
+      if (isOpen('message')) { hide('message'); stopDuck(); }
+      else if (isOpen('diary')) closeDiary();
+      else if (isOpen('death')) hide('death');
+      else if (isOpen('about')) hide('about');
+      else if (isOpen('start')) { if (started) hide('start'); }
+      else openMenu();
+    } else if ((e.key === 'Enter' || e.key === ' ') && isOpen('message')) { e.preventDefault(); hide('message'); stopDuck(); }
+    else if (isOpen('diary') && e.key === 'ArrowRight') diaryTurn(1);
+    else if (isOpen('diary') && e.key === 'ArrowLeft') diaryTurn(-1);
+    else if (e.key.toLowerCase() === 'd' && started) { isOpen('diary') ? closeDiary() : openDiary(); }
+    else if (e.key.toLowerCase() === 'm') $('musicBtn').click();
+    else if (e.key.toLowerCase() === 'v' && started && !document.querySelector('.overlay.show')) toggleVoice();
+    else if (/^[1-9]$/.test(e.key) && started && !document.querySelector('.overlay.show')) {
+      const it = S.inventory[+e.key - 1]; if (it) useItem(it);
+    }
+  });
+  document.addEventListener('pointerdown', () => { if (testMode) ensureStarted(); }, { once: true });
+
+  /* ---------------- start ---------------- */
+  function init() {
+    base = BZ.base(D);
+    $('ver').textContent = D.meta.version || '';
+    countVisit();
+    loadSupportWidget();
+    document.title = '+ ' + (D.meta.title || 'BEZNADĚJ').toUpperCase() + ' +';
+    if (P.has('debug')) stage.classList.add('debug');
+    buildDiary();
+    updateMusicBtn();
+    S = newState();
+    if (testMode) {
+      document.body.classList.remove('not-started');
+      if (P.get('room')) S.room = String(P.get('room'));
+      (P.get('items') || '').split(',').filter(Boolean).forEach(i => giveItem(i, false));
+      (P.get('flags') || '').split(',').filter(Boolean).forEach(f => S.flags[f] = true);
+      $('diaryBtn').style.display = '';
+      updateDiaryBadge(false);
+      goRoom(S.room, { instant: true });
+      setTimeout(() => toast('Testovací režim – postup se neukládá'), 400);
+    } else {
+      const sr = R(String(D.meta.startRoom));
+      if (sr && sr.image) $('start').style.setProperty('--start-bg', 'url("' + BZ.paths.image(sr.image) + '")');
+      setMusic(D.meta.startMusic);
+      openMenu();
+    }
+  }
+
+  if (P.has('preview') && window.opener) {
+    let done = false;
+    window.addEventListener('message', e => {
+      if (e.data && e.data.type === 'bz-preview-data' && !done) { done = true; D = e.data.data; init(); }
+    });
+    window.opener.postMessage({ type: 'bz-preview-ready' }, '*');
+    setTimeout(() => { if (!done) { done = true; init(); } }, 1500);
+  } else init();
+})();

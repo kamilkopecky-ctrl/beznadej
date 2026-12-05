@@ -1,0 +1,195 @@
+/* Sdílené pomůcky pro hru i editor.
+ *
+ * POZICOVÁNÍ OBJEKTŮ
+ * Všechny obrázky scén mají rozměr 1456 x 816 px (meta.baseWidth / baseHeight).
+ * Objekt má souřadnice x, y (levý horní roh) a šířku w (volitelně výšku h)
+ * v pixelech tohoto originálu. Na obrazovce se převádí na procenta, takže
+ * scéna se může libovolně zvětšovat/zmenšovat a objekty sedí na místě.
+ *   left  = x / 1456 * 100 %
+ *   top   = y / 816  * 100 %
+ *   width = w / 1456 * 100 %
+ */
+(function () {
+  const B = {};
+
+  B.paths = {
+    image: f => 'assets/images/' + f,
+    sound: f => 'assets/sounds/' + f,
+    music: f => 'assets/music/' + f,
+    voice: f => 'assets/voices/' + f,
+  };
+
+  /** Čistý text z popisu (bez HTML) – to se posílá do hlasu a podle toho se pozná, jestli nahrávka sedí. */
+  B.plainText = function (html) {
+    return String(html || '')
+      .replace(/<br\s*\/?>/gi, ' ').replace(/<\/(p|div)>/gi, ' ').replace(/<[^>]+>/g, '')
+      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+      .replace(/\s+/g, ' ').trim();
+  };
+  B.voiceHash = function (html) {
+    const t = B.plainText(html); let x = 0;
+    for (let i = 0; i < t.length; i++) x = (x * 31 + t.charCodeAt(i)) | 0;
+    return (x >>> 0).toString(36);
+  };
+  /** Nahrávka místnosti pro daný text (popis se může během hry změnit akcí – pak hledáme ve variantách). */
+  B.roomVoice = function (room, html) {
+    if (!room) return null;
+    const h = B.voiceHash(html);
+    const list = [room.voice].concat(room.voiceAlt || []).filter(Boolean);
+    return list.find(v => v.file && v.hash === h) || null;
+  };
+
+  B.base = function (data) {
+    const m = (data && data.meta) || {};
+    return { w: m.baseWidth || 1456, h: m.baseHeight || 816 };
+  };
+
+  /** Nastaví pozici/velikost elementu v procentech podle souřadnic originálu. */
+  B.place = function (el, o, base, dx, dy) {
+    dx = dx || 0; dy = dy || 0;
+    el.style.left = ((o.x + dx) / base.w * 100) + '%';
+    el.style.top = ((o.y + dy) / base.h * 100) + '%';
+    el.style.width = (o.w / base.w * 100) + '%';
+    el.style.setProperty('--tw', (o.w / base.w * 100) + 'cqw');
+    if (o.h) el.style.height = (o.h / base.h * 100) + '%';
+    else el.style.height = '';
+    const tr = [];
+    if (o.flip) tr.push('scaleX(-1)');
+    if (o.rotate) tr.push('rotate(' + o.rotate + 'deg)');
+    el.style.setProperty('--tr', tr.join(' ') || 'none');
+    el.style.opacity = (o.opacity != null && o.opacity !== '') ? o.opacity : '';
+    el.style.zIndex = o.z != null && o.z !== '' ? (10 + Number(o.z)) : '';
+  };
+
+  /** Pohyb příšer: náhodná fáze animací (aby se stejné příšery nehýbaly naráz)
+   *  a „hlava“ – druhá vrstva obrázku s měkkou maskou, která se kolem krku natáčí.
+   *  o.head = { x, y, rx, ry } v % obrázku (střed hlavy a poloosy). */
+  B.MOTIONS = [
+    ['breathe', 'Dýchání', 'jemně se nadechuje'],
+    ['m-twitch', 'Škubání', 'občas sebou škubne'],
+    ['m-sway', 'Houpání', 'houpe se (visí ze stropu)'],
+    ['m-crawl', 'Plazení', 'pomalu popolézá sem a tam'],
+    ['m-skitter', 'Cupitání', 'rychlé krátké přeběhy (mravenci)'],
+    ['m-fly', 'Let', 'vznáší se a třepotá (vosy, můry)'],
+    ['m-squish', 'Pulzování', 'slizce se smršťuje a natahuje (larvy)'],
+    ['m-lunge', 'Výpad', 'při najetí myší se vymrští dopředu'],
+  ];
+  B.decorate = function (el, o) {
+    const cls = String(o.className || '');
+    const moving = /\b(breathe|m-[a-z]+)\b/.test(cls) || o.head;
+    const imgs = () => el.querySelectorAll(':scope > img');
+    let head = el.querySelector(':scope > img.head');
+    if (o.head && o.image) {
+      if (!head) { head = document.createElement('img'); head.className = 'head'; head.alt = ''; head.draggable = false; el.appendChild(head); }
+      const h = o.head, x = +h.x || 50, y = +h.y || 30, rx = +h.rx || 15, ry = +h.ry || 20;
+      el.style.setProperty('--hx', x + '%'); el.style.setProperty('--hy', y + '%');
+      el.style.setProperty('--hrx', rx + '%'); el.style.setProperty('--hry', ry + '%');
+      el.style.setProperty('--hpy', Math.min(100, y + ry * .8) + '%');
+      el.classList.add('has-head');
+    } else if (head) { head.remove(); el.classList.remove('has-head'); }
+    if (moving && !el._phase) {
+      el._phase = (-Math.random() * 12).toFixed(2) + 's';
+      el.style.animationDelay = el._phase;
+    }
+    if (el._phase) imgs().forEach(im => { im.style.animationDelay = el._phase + ', ' + (-Math.random() * 6).toFixed(2) + 's'; });
+  };
+
+  B.KINDS = {
+    item: 'Předmět k sebrání',
+    decor: 'Obrázek / postava / animace',
+    hotspot: 'Neviditelná oblast s popiskem',
+    text: 'Textový panel',
+    terminal: 'Terminál (chat s AI)',
+    light: 'Světlo (kužel lampy, záře)',
+  };
+
+  /** Světlo jako efekt: kužel od stínítka dolů + záře u žárovky + světelná skvrna dole.
+   *  o.light = { color, top: [levý, pravý okraj stínítka v % šířky], intensity 0–1, flicker } */
+  B.buildLight = function (el, o) {
+    const L = o.light || {};
+    const top = L.top || [30, 70];
+    el.classList.toggle('flicker', L.flicker !== false);
+    el.style.setProperty('--lc', L.color || '#ffb347');
+    el.style.setProperty('--li', L.intensity != null ? L.intensity : 0.55);
+    el.style.setProperty('--tl', top[0] + '%');
+    el.style.setProperty('--tr', top[1] + '%');
+    if (!el.querySelector('.l-cone')) el.innerHTML = '<div class="l-cone"></div><div class="l-pool"></div><div class="l-bulb"></div>';
+    el.querySelector('.l-cone').style.clipPath = 'polygon(' + top[0] + '% 0%, ' + top[1] + '% 0%, 100% 100%, 0% 100%)';
+  };
+
+  B.esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /** Vyhodnocení podmínek. ctx: {flags, visited, found, inventory} */
+  B.check = function (conds, ctx) {
+    if (!conds || !conds.length) return true;
+    return conds.every(c => B.check1(c, ctx));
+  };
+  B.check1 = function (c, ctx) {
+    if (c.any) return c.any.some(x => B.check1(x, ctx));
+    if (c.flag != null) return !!ctx.flags[c.flag];
+    if (c.notFlag != null) return !ctx.flags[c.notFlag];
+    if (c.visited != null) return ctx.visited.includes(String(c.visited));
+    if (c.notVisited != null) return !ctx.visited.includes(String(c.notVisited));
+    if (c.has != null) return ctx.inventory.includes(c.has);
+    if (c.notHas != null) return !ctx.inventory.includes(c.notHas);
+    if (c.found != null) return ctx.found.includes(c.found);
+    return true;
+  };
+
+  /* ---------- DENÍK ----------
+   * Rozvržení dvoustrany deníku v souřadnicích obrázku diary_transparent.png (1456 x 816).
+   */
+  B.DIARY_LAYOUT = {
+    a: { x: 329, y: 114, w: 345, h: 545 },
+    b: { x: 758, y: 114, w: 345, h: 545 },
+    next: { x: 1035, y: 675, w: 100 },
+    prev: { x: 289, y: 675, w: 100 },
+    no: { x: 468, y: 690, w: 90 },
+  };
+
+  /** Postaví DOM dvoustrany deníku do elementu sheet. Vrací odkazy na části. */
+  B.buildDiarySheet = function (sheet, background) {
+    sheet.classList.add('diary-sheet');
+    sheet.innerHTML =
+      '<img class="bg" src="' + B.paths.image(background || 'diary_transparent.png') + '" alt="">' +
+      '<div class="page pageA"></div><div class="page pageB"></div>' +
+      '<div class="nav prev" title="Předchozí stránka (←)"><img src="assets/images/beforepage.png" alt="◀"></div>' +
+      '<div class="nav next" title="Další stránka (→)"><img src="assets/images/nextpage.png" alt="▶"></div>' +
+      '<div class="pageno"></div>';
+    const q = c => sheet.querySelector('.' + c);
+    const L = B.DIARY_LAYOUT, b = { w: 1456, h: 816 };
+    B.place(q('pageA'), L.a, b); B.place(q('pageB'), L.b, b);
+    B.place(q('prev'), L.prev, b); B.place(q('next'), L.next, b);
+    B.place(q('pageno'), L.no, b);
+    return { a: q('pageA'), b: q('pageB'), prev: q('prev'), next: q('next'), no: q('pageno') };
+  };
+
+  /** Je stránka odemčená? */
+  B.pageUnlocked = (p, ctx) => B.check(p.when, ctx);
+
+  /** HTML levé a pravé strany. ctx = stav hry, nebo null = ukázat vše (editor). */
+  B.diaryPageHtml = function (p, ctx) {
+    const ok = l => !ctx || B.check(l.when, ctx);
+    if (ctx && !B.pageUnlocked(p, ctx)) {
+      return { left: '<h1>???</h1>', right: '<span class="locked">Zde ještě nic není...</span>', locked: true };
+    }
+    const left = '<h1>' + (p.title || '') + (p.subtitle ? '<small>' + p.subtitle + '</small>' : '') + '</h1>' +
+      (p.left || []).filter(ok).map(l => l.text).join('');
+    const rightText = (p.right || []).filter(ok).map(l => l.text).join('');
+    const img = p.image ? '<img' + (rightText ? ' class="banner"' : '') + ' src="' + B.paths.image(p.image) + '" alt="">' : '';
+    // obrázek + text vpravo: obrázek nahoře jako ilustrace, text pod ním
+    const right = rightText ? img + rightText : img;
+    return { left, right, locked: false };
+  };
+
+  /** Otisk viditelného obsahu stránky – pro hlášku „nový zápis v deníku“. */
+  B.diaryPageKey = function (p, ctx) {
+    if (!B.pageUnlocked(p, ctx)) return '';
+    const h = B.diaryPageHtml(p, ctx);
+    let x = 0; const s = h.left + h.right;
+    for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0;
+    return String(x);
+  };
+
+  window.BZ = B;
+})();

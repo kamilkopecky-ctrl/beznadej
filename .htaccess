@@ -1,0 +1,6 @@
+# Beznaděj – soubory, které se na webu nesmí dát stáhnout
+# (klíč k ElevenLabs a zálohy dat; i tak je raději na server vůbec nenahrávej)
+<FilesMatch "\.(key|env)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(.*/)?data/zalohy/
