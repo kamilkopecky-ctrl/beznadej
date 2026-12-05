@@ -2494,10 +2494,10 @@ window.GAME_DATA = {
         {
           "id": "zubatec1",
           "kind": "decor",
-          "image": "zubata_bestie_2.png",
-          "x": 290,
-          "y": 250,
-          "w": 300,
+          "image": "zubata_bestie_3.png",
+          "x": 200,
+          "y": 400,
+          "w": 380,
           "hoverSound": "vrceni.mp3",
           "hint": "Odporná, hladová, zmutovaná bestie, která žije v poušti... Nezahrával bych si s ní!",
           "className": "breathe m-twitch ground enemy"
