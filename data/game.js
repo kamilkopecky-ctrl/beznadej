@@ -1962,7 +1962,7 @@ window.GAME_DATA = {
         {
           "id": "vosa",
           "kind": "decor",
-          "image": "vosa_telo.png",
+          "image": "vosa_trup.png",
           "x": 800,
           "y": 230,
           "w": 330,
@@ -1971,10 +1971,43 @@ window.GAME_DATA = {
           "hint": "Obří vosa hlídá hnízdo. Žihadlo dlouhé jako nůž. Holýma rukama ji nezaženeš.",
           "parts": [
             {
-              "image": "vosa_kridla.png",
+              "image": "vosa_kridla_v.png",
               "anim": "flap",
               "px": 41,
-              "py": 27
+              "py": 25.6,
+              "under": true
+            },
+            {
+              "image": "vosa_noha1.png",
+              "anim": "dangle",
+              "px": 30.7,
+              "py": 51.6,
+              "under": true
+            },
+            {
+              "image": "vosa_noha2.png",
+              "anim": "dangle",
+              "px": 50,
+              "py": 57,
+              "under": true
+            },
+            {
+              "image": "vosa_noha3.png",
+              "anim": "dangle",
+              "px": 37.4,
+              "py": 54
+            },
+            {
+              "image": "vosa_noha4.png",
+              "anim": "dangle",
+              "px": 44.6,
+              "py": 57.7
+            },
+            {
+              "image": "vosa_noha5.png",
+              "anim": "dangle",
+              "px": 53.1,
+              "py": 58.6
             }
           ]
         }

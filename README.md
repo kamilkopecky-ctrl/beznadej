@@ -93,7 +93,7 @@ Volba **Stín na zemi** (u obrázku v editoru → „Chování“) dá pod pří
 
 **Nápisy na zdech:** přidej objekt typu Text a v „Styl nápisu“ vyber sprej (rudý, bílý, žlutý, zelený, černý) nebo křídu. Velikost písma se řídí šířkou objektu, doladit ji jde polem „Velikost písma (×)“, náklon polem „Otočení“, sytost „Průhledností“. Zalomení řádku je `<br>`. Font Rubik Wet Paint se načítá z Google Fonts. Ve městě jsou nápisy už přímo v pozadích (banka, knihovna, zastávka, nemocnice, ulička) – na nich je jen neviditelná klikací plocha s hláškou.
 
-**Pohyblivé díly:** u obrázku tvora (karta „🦋 Pohyblivé díly“) přidáš vrstvu – křídla, hlavu nebo nohu – se stejným plátnem jako tělo. Díl se hýbe kolem „kloubu“ (bod v % obrázku): mávání, mávání do stran (křídla zepředu), kývání, kopnutí nebo kmitání. Tělo musí být bez toho dílu (dokreslené místo pod ním). Zaškrtnutím „díl je ZA tělem“ se díl vykreslí pod tělo (křídla můry). Takhle animovaná je vosa (33), kudlanka (65), kobylka (42) a můra (30).
+**Pohyblivé díly:** u obrázku tvora (karta „🦋 Pohyblivé díly“) přidáš vrstvu – křídla, hlavu nebo nohu – se stejným plátnem jako tělo. Díl se hýbe kolem „kloubu“ (bod v % obrázku): mávání, mávání do stran (křídla zepředu), kývání, kopnutí, kmitání nebo houpání (visící nohy za letu). Tělo musí být bez toho dílu (dokreslené místo pod ním). Zaškrtnutím „díl je ZA tělem“ se díl vykreslí pod tělo (křídla můry). Takhle animovaná je vosa (33 – křídla i 5 nohou), kudlanka (65), kobylka (42) a můra (30).
 
 **Nepřítel:** přepínač „Nepřítel“ (třída `enemy`) – přes tvora stoupají rudé jiskry, aby si ho hráč všiml.
 

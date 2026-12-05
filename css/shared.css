@@ -145,6 +145,8 @@
 @keyframes p-kick { 0%, 78% { rotate: 0deg; } 83% { rotate: -9deg; } 88% { rotate: 2deg; } 93%, 100% { rotate: 0deg; } }
 .obj > .pw > img.p-wiggle { animation: p-wiggle 1.6s ease-in-out infinite alternate; }
 @keyframes p-wiggle { from { rotate: -3deg; } to { rotate: 3deg; } }
+.obj > .pw > img.p-dangle { animation: p-dangle 1.35s ease-in-out infinite alternate; }
+@keyframes p-dangle { 0% { rotate: -5deg; } 100% { rotate: 6deg; } }
 @media (prefers-reduced-motion: reduce) { .obj > .pw, .obj > .pw > img.part { animation: none !important; } }
 
 @media (prefers-reduced-motion: reduce) { .obj.kind-light.flicker { animation: none; } }
