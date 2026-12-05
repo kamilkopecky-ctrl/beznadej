@@ -2128,7 +2128,7 @@ window.GAME_DATA = {
       "name": "Východní cesta",
       "image": "40.jpg",
       "music": "The Last Bow.mp3",
-      "description": "Východní cesta se vine skrz vyprahlou poušť, kde slunce nemilosrdně pálí a teplota je nesnesitelná. Pouze pár odolných keřů a suchých stromů vzdoruje extrémním podmínkám. Půda je popraskaná a vyschlá, zcela bez vody. U cesty leží uschlá mrtvola obří kudlanky. A v dálce mezi kameny se krčí zubatá bestie a hlodá nějakou kost.",
+      "description": "Východní cesta se vine skrz vyprahlou poušť, kde slunce nemilosrdně pálí a teplota je nesnesitelná. Pouze pár odolných keřů a suchých stromů vzdoruje extrémním podmínkám. Půda je popraskaná a vyschlá, zcela bez vody. U cesty leží uschlá mrtvola obří kudlanky. A v dálce mezi kameny se krčí zubatá bestie a hladově cvaká tlamou.",
       "objects": [
         {
           "id": "bestie",
@@ -2181,8 +2181,8 @@ window.GAME_DATA = {
       ],
       "voice": {
         "file": "room_40.mp3",
-        "hash": "1nbjmnx",
-        "chars": 325,
+        "hash": "lzkmwk",
+        "chars": 327,
         "model": "eleven_v4"
       }
     },
