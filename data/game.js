@@ -67,7 +67,8 @@ window.GAME_DATA = {
           "y": 560,
           "w": 300,
           "className": "ground",
-          "hint": "Kostra opřená o trosky, lebku zvrácenou k nebi. Žádná zranění, jen kůže a kosti… Umřel tu snad hlady?"
+          "hint": "Kostra opřená o trosky, lebku zvrácenou k nebi. Žádná zranění, jen kůže a kosti… Umřel tu snad hlady?",
+          "clickSound": "kosti1.mp3"
         },
         {
           "id": "auto",
@@ -297,7 +298,8 @@ window.GAME_DATA = {
           "y": 470,
           "w": 150,
           "className": "ground",
-          "hint": "Někdo tu čekal na tramvaj, která už nikdy nepřijela."
+          "hint": "Někdo tu čekal na tramvaj, která už nikdy nepřijela.",
+          "clickSound": "kosti2.mp3"
         },
         {
           "id": "tramvaj",
@@ -1335,7 +1337,8 @@ window.GAME_DATA = {
           "y": 265,
           "w": 183,
           "h": 183,
-          "hint": "Pacient je nezdravě vychrtlý a má velmi nízké BMI."
+          "hint": "Pacient je nezdravě vychrtlý a má velmi nízké BMI.",
+          "clickSound": "kosti1.mp3"
         },
         {
           "id": "kostra2",
@@ -1344,7 +1347,8 @@ window.GAME_DATA = {
           "y": 271,
           "w": 183,
           "h": 183,
-          "hint": "Pacient je jen kost a kůže... pokud si tedy odmyslíme tu kůži."
+          "hint": "Pacient je jen kost a kůže... pokud si tedy odmyslíme tu kůži.",
+          "clickSound": "kosti2.mp3"
         },
         {
           "id": "kokon",
@@ -3180,7 +3184,8 @@ window.GAME_DATA = {
           "y": 392,
           "w": 313,
           "h": 110,
-          "hint": "Kostra pod tenkou dekou, hlava na polštáři. Vypadá to, jako by jen spala. Kdo ví, jak dlouho tu takhle leží."
+          "hint": "Kostra pod tenkou dekou, hlava na polštáři. Vypadá to, jako by jen spala. Kdo ví, jak dlouho tu takhle leží.",
+          "clickSound": "kosti1.mp3"
         },
         {
           "id": "kostra2",
@@ -3189,7 +3194,8 @@ window.GAME_DATA = {
           "y": 396,
           "w": 100,
           "h": 60,
-          "hint": "Další kostra. Ruce složené na hrudi – jako by věděla, že se už neprobudí."
+          "hint": "Další kostra. Ruce složené na hrudi – jako by věděla, že se už neprobudí.",
+          "clickSound": "kosti2.mp3"
         },
         {
           "id": "dvereUbikaci",
@@ -3263,7 +3269,8 @@ window.GAME_DATA = {
           "y": 470,
           "w": 170,
           "className": "shade ground",
-          "hint": "Poslední hlídač skladu. Seděl tu, dokud mu nedošly síly – regály za ním byly prázdné už tehdy."
+          "hint": "Poslední hlídač skladu. Seděl tu, dokud mu nedošly síly – regály za ním byly prázdné už tehdy.",
+          "clickSound": "kosti1.mp3"
         },
         {
           "id": "regaly",
@@ -3358,7 +3365,8 @@ window.GAME_DATA = {
           "y": 560,
           "w": 320,
           "className": "shade ground",
-          "hint": "Kostra v roztrhaném plášti se sesunula k zemi. Možná doktor bunkru – v kapse má ještě tužky."
+          "hint": "Kostra v roztrhaném plášti se sesunula k zemi. Možná doktor bunkru – v kapse má ještě tužky.",
+          "clickSound": "kosti2.mp3"
         },
         {
           "id": "obrazovka",
@@ -4359,7 +4367,8 @@ window.GAME_DATA = {
               ]
             }
           ],
-          "h": 460
+          "h": 460,
+          "clickSound": "kosti1.mp3"
         },
         {
           "id": "linka",
