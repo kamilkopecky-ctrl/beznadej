@@ -459,16 +459,13 @@ window.GAME_DATA = {
       "description": "Z obyvatel města zbyly jen hromady koster, muselo se tu stát skutečně něco hrozného.",
       "objects": [
         {
-          "kind": "text",
           "id": "napisErebus",
-          "text": "Erebus<br>lže!",
-          "className": "graffiti g-white",
-          "x": 28,
-          "y": 395,
-          "w": 150,
-          "rotate": -4,
-          "hint": "EREBUS LŽE! Kdo nebo co je Erebus? Zní to jako jméno nějakého stroje…",
-          "fs": 1.9
+          "kind": "hotspot",
+          "x": 700,
+          "y": 698,
+          "w": 186,
+          "h": 96,
+          "hint": "Zmuchlaný leták v prachu: EREBUS LŽE! Kdo nebo co je Erebus? Zní to jako jméno nějakého stroje…"
         },
         {
           "id": "labcard",
