@@ -99,15 +99,19 @@
   0% { opacity: 1; } 38% { opacity: .82; } 39% { opacity: 1; } 61% { opacity: .9; } 62% { opacity: .7; } 63% { opacity: 1; } 88% { opacity: .93; } 89% { opacity: 1; }
 }
 /* Nepřítel: rudý lem kolem obrysu, aby si ho hráč všiml i v tmavé / černobílé scéně */
-.obj.enemy > img, .obj.enemy > .pw > img.part { filter: drop-shadow(0 0 1px rgba(255,45,25,.95)) drop-shadow(0 0 6px rgba(255,0,0,.5)); }
-.obj.enemy.shade > img, .obj.enemy.shade > .pw > img.part { filter: brightness(.58) saturate(.6) contrast(1.08) drop-shadow(0 0 1px rgba(255,45,25,.95)) drop-shadow(0 0 6px rgba(255,0,0,.5)); }
-.obj.enemy:hover > img, .obj.enemy:hover > .pw > img.part { filter: drop-shadow(0 0 1.5px rgba(255,60,30,1)) drop-shadow(0 0 12px rgba(255,0,0,.75)); }
-.obj.enemy.shade:hover > img, .obj.enemy.shade:hover > .pw > img.part { filter: brightness(.7) saturate(.7) drop-shadow(0 0 1.5px rgba(255,60,30,1)) drop-shadow(0 0 12px rgba(255,0,0,.75)); }
 
 /* Svítící oči (o.eyes) */
 .obj > .eyes-w .eye { position: absolute; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, #fff 0 7%, var(--ec) 22%, color-mix(in srgb, var(--ec) 55%, transparent) 42%, transparent 70%);
-  animation: eye-glow 2.8s ease-in-out infinite alternate; }
+  animation: eye-glow 2.8s ease-in-out infinite alternate, eye-blink var(--bl, 7s) ease-in-out infinite; }
+@keyframes eye-blink { 0%, 93%, 100% { scale: 1 1; } 95.5% { scale: 1 .08; } 98% { scale: 1 1; } }
+/* Nepřátelé: rudé jiskry stoupající přes tvora */
+.obj > .sparks { position: absolute; inset: 0; pointer-events: none; }
+.obj > .sparks i { position: absolute; bottom: var(--b0); width: var(--sz); aspect-ratio: 1; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff0e0 0, #ff3010 38%, rgba(255,0,0,0) 72%); box-shadow: 0 0 .7cqw .1cqw rgba(255,20,0,.85);
+  animation: spark var(--d) linear infinite; }
+@keyframes spark { 0% { opacity: 0; bottom: var(--b0); translate: 0 0; } 12% { opacity: 1; } 60% { opacity: .85; } 100% { opacity: 0; bottom: var(--b1); translate: var(--dx) 0; } }
+@media (prefers-reduced-motion: reduce) { .obj > .sparks { display: none; } }
 @keyframes eye-glow { from { opacity: .72; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .obj > .eyes-w .eye { animation: none; } }
 

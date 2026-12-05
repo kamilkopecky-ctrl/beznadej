@@ -109,13 +109,27 @@
     // Svítící oči (hlavně pro černobílé příšery): o.eyes = [{ x, y, s, c }] – střed a průměr v % šířky obrázku, barva
     const eyes = (o.eyes || []).filter(e => e && e.x != null);
     let ew = el.querySelector(':scope > .eyes-w');
+    const blink = (-Math.random() * 7).toFixed(2) + 's', bl = (5.5 + Math.random() * 4).toFixed(1) + 's';
     if (!eyes.length) { if (ew) ew.remove(); }
     else {
       if (!ew) { ew = document.createElement('div'); ew.className = 'pw eyes-w'; el.appendChild(ew); }
       ew.innerHTML = '';
       eyes.forEach(e => { const s = document.createElement('span'); s.className = 'eye';
         s.style.left = e.x + '%'; s.style.top = e.y + '%'; s.style.width = (e.s || 4) + '%';
-        s.style.setProperty('--ec', e.c || '#ff2a1a'); s.style.animationDelay = (-Math.random() * 3).toFixed(2) + 's'; ew.appendChild(s); });
+        s.style.setProperty('--ec', e.c || '#ff2a1a'); s.style.animationDelay = (-Math.random() * 3).toFixed(2) + 's, ' + blink; s.style.setProperty('--bl', bl); ew.appendChild(s); });
+    }
+    // Nepřátelé: místo obrysu rudé jiskry stoupající zespodu nahoru
+    const enemy = /(^|\s)enemy(\s|$)/.test(o.className || '');
+    let sp = el.querySelector(':scope > .sparks');
+    if (!enemy) { if (sp) sp.remove(); }
+    else if (!sp) {
+      sp = document.createElement('div'); sp.className = 'sparks';
+      for (let i = 0; i < 14; i++) { const k = document.createElement('i'), R = Math.random;
+        k.style.left = (8 + R() * 84).toFixed(1) + '%'; k.style.setProperty('--b0', (R() * 30).toFixed(1) + '%');
+        k.style.setProperty('--sz', (0.4 + R() * 0.45).toFixed(2) + 'cqw'); k.style.setProperty('--d', (2.2 + R() * 2.4).toFixed(2) + 's');
+        k.style.setProperty('--dx', ((R() - .5) * 2.5).toFixed(2) + 'cqw'); k.style.setProperty('--b1', (65 + R() * 40).toFixed(1) + '%');
+        k.style.animationDelay = (-R() * 4.6).toFixed(2) + 's'; sp.appendChild(k); }
+      el.appendChild(sp);
     }
     if (moving && !el._phase) {
       el._phase = (-Math.random() * 12).toFixed(2) + 's';

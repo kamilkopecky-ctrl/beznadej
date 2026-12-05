@@ -879,7 +879,7 @@
         UI.field('Na začátku', UI.check(o, 'hidden', 'skrytý', { onChange: () => reRender() }), 'Skrytý objekt zobrazí akce „Zobrazit objekt“ (např. papírek v trezoru).'),
         UI.field('Zvuk při najetí', UI.soundField(o, 'hoverSound')),
         UI.field('Zvuk při kliknutí', UI.soundField(o, 'clickSound')),
-        ...[['blink', 'Blikání', 'pomalu bliká'], ['shade', 'Ztmavit', 'přizpůsobit tmavé scéně (příšery v šeru)'], ['ground', 'Stín na zemi', 'vrhá pod sebe stín – stojí na zemi'], ['enemy', 'Nepřítel', 'rudý lem kolem obrysu – hráč ho hned uvidí'], ...BZ.MOTIONS].map(([cls, lab, txt]) =>
+        ...[['blink', 'Blikání', 'pomalu bliká'], ['shade', 'Ztmavit', 'přizpůsobit tmavé scéně (příšery v šeru)'], ['ground', 'Stín na zemi', 'vrhá pod sebe stín – stojí na zemi'], ['enemy', 'Nepřítel', 'stoupají přes něj rudé jiskry a svítící oči občas mrknou – hráč ho hned pozná'], ...BZ.MOTIONS].map(([cls, lab, txt]) =>
           UI.field(lab, UI.check({ v: (o.className || '').split(/\s+/).includes(cls) }, 'v', txt, {
             onChange: v => { const c = (o.className || '').split(/\s+/).filter(x => x && x !== cls); if (v) c.push(cls); if (c.length) o.className = c.join(' '); else delete o.className; reRender(); },
           }))));
