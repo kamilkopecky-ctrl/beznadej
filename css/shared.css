@@ -98,6 +98,19 @@
 @keyframes l-flicker {
   0% { opacity: 1; } 38% { opacity: .82; } 39% { opacity: 1; } 61% { opacity: .9; } 62% { opacity: .7; } 63% { opacity: 1; } 88% { opacity: .93; } 89% { opacity: 1; }
 }
+/* Nepřítel: rudý lem kolem obrysu, aby si ho hráč všiml i v tmavé / černobílé scéně */
+.obj.enemy > img, .obj.enemy > .pw > img.part { filter: drop-shadow(0 0 1px rgba(255,45,25,.95)) drop-shadow(0 0 6px rgba(255,0,0,.5)); }
+.obj.enemy.shade > img, .obj.enemy.shade > .pw > img.part { filter: brightness(.58) saturate(.6) contrast(1.08) drop-shadow(0 0 1px rgba(255,45,25,.95)) drop-shadow(0 0 6px rgba(255,0,0,.5)); }
+.obj.enemy:hover > img, .obj.enemy:hover > .pw > img.part { filter: drop-shadow(0 0 1.5px rgba(255,60,30,1)) drop-shadow(0 0 12px rgba(255,0,0,.75)); }
+.obj.enemy.shade:hover > img, .obj.enemy.shade:hover > .pw > img.part { filter: brightness(.7) saturate(.7) drop-shadow(0 0 1.5px rgba(255,60,30,1)) drop-shadow(0 0 12px rgba(255,0,0,.75)); }
+
+/* Svítící oči (o.eyes) */
+.obj > .eyes-w .eye { position: absolute; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 7%, var(--ec) 22%, color-mix(in srgb, var(--ec) 55%, transparent) 42%, transparent 70%);
+  animation: eye-glow 2.8s ease-in-out infinite alternate; }
+@keyframes eye-glow { from { opacity: .72; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .obj > .eyes-w .eye { animation: none; } }
+
 /* Pohyblivé díly tvorů (o.parts): vrstva přes tělo, otáčí se kolem --px/--py */
 .obj > .pw { position: absolute; inset: 0; pointer-events: none; }
 .obj.breathe > .pw { animation: bz-breathe 3.8s infinite ease-in-out; transform-origin: 50% 100%; }
@@ -132,16 +145,16 @@
 .obj.kind-text.graffiti {
   background: none; border: 0; padding: 0;
   font-family: 'Rubik Wet Paint', 'Amatic SC', sans-serif; font-weight: 400;
-  font-size: calc(var(--tw, 30cqw) * .085); line-height: 1.05; letter-spacing: .02em;
+  font-size: calc(var(--tw, 30cqw) * .085 * var(--gk, 1)); line-height: 1.05; letter-spacing: .02em;
   color: #c3221c; opacity: .85; text-transform: uppercase; white-space: pre-line;
-  text-shadow: 0 0 .12em currentColor, 0 0 .02em rgba(0,0,0,.6);
+  text-shadow: 0 0 .03em rgba(0,0,0,.45);
   pointer-events: auto;
 }
 .obj.kind-text.g-white { color: #e6e1d2; }
 .obj.kind-text.g-yellow { color: #e3bb17; }
 .obj.kind-text.g-green { color: #7ccf2e; }
-.obj.kind-text.g-black { color: #141414; text-shadow: 0 0 .1em rgba(0,0,0,.5); }
-.obj.kind-text.g-chalk { font-family: 'Amatic SC', sans-serif; font-weight: 700; color: #ddd8c8; text-transform: none; letter-spacing: .04em; text-shadow: 0 0 .05em #fff; opacity: .75; }
+.obj.kind-text.g-black { color: #111; text-shadow: none; opacity: .8; }
+.obj.kind-text.g-chalk { font-family: 'Amatic SC', sans-serif; font-weight: 700; color: #ddd8c8; text-transform: none; letter-spacing: .04em; text-shadow: none; opacity: .75; }
 
 .obj.kind-terminal {
   z-index: 40;

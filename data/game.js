@@ -120,12 +120,13 @@ window.GAME_DATA = {
           "kind": "text",
           "id": "napisNemocnice",
           "text": "Žádné léky.<br>Žádné jídlo.",
-          "className": "graffiti g-red",
-          "x": 50,
-          "y": 400,
-          "w": 500,
-          "rotate": -4,
-          "hint": "Na zdi nemocnice někdo nasprejoval: ŽÁDNÉ LÉKY. ŽÁDNÉ JÍDLO. Hladomor tehdy přišel dřív než všechno ostatní."
+          "className": "graffiti g-white",
+          "x": 868,
+          "y": 440,
+          "w": 150,
+          "rotate": -3,
+          "hint": "Na zdi nemocnice někdo nasprejoval: ŽÁDNÉ LÉKY. ŽÁDNÉ JÍDLO. Hladomor tehdy přišel dřív než všechno ostatní.",
+          "fs": 1.45
         }
       ],
       "exits": [
@@ -221,13 +222,14 @@ window.GAME_DATA = {
         {
           "kind": "text",
           "id": "napisBanka",
-          "text": "Peníze se nedají jíst",
-          "className": "graffiti g-red",
-          "x": 380,
-          "y": 470,
-          "w": 560,
-          "rotate": -3,
-          "hint": "PENÍZE SE NEDAJÍ JÍST. Když se zhroutila úroda, byly bankovky k ničemu."
+          "text": "Peníze se<br>nedají jíst",
+          "className": "graffiti g-white",
+          "x": 498,
+          "y": 420,
+          "w": 120,
+          "rotate": -2,
+          "hint": "PENÍZE SE NEDAJÍ JÍST. Když se zhroutila úroda, byly bankovky k ničemu.",
+          "fs": 1.6
         },
         {
           "id": "banka",
@@ -282,12 +284,13 @@ window.GAME_DATA = {
           "kind": "text",
           "id": "napisZastavka",
           "text": "Po setmění<br>nevycházej!",
-          "className": "graffiti g-yellow",
-          "x": 30,
-          "y": 200,
-          "w": 320,
-          "rotate": -6,
-          "hint": "PO SETMĚNÍ NEVYCHÁZEJ! Varování pro přeživší. Před čím se ve tmě schovávali?"
+          "className": "graffiti g-white",
+          "x": 18,
+          "y": 385,
+          "w": 160,
+          "rotate": -3,
+          "hint": "PO SETMĚNÍ NEVYCHÁZEJ! Varování pro přeživší. Před čím se ve tmě schovávali?",
+          "fs": 1.35
         },
         {
           "kind": "decor",
@@ -459,13 +462,14 @@ window.GAME_DATA = {
         {
           "kind": "text",
           "id": "napisErebus",
-          "text": "Erebus lže!",
-          "className": "graffiti g-red",
-          "x": 50,
-          "y": 300,
-          "w": 420,
-          "rotate": -5,
-          "hint": "EREBUS LŽE! Kdo nebo co je Erebus? Zní to jako jméno nějakého stroje…"
+          "text": "Erebus<br>lže!",
+          "className": "graffiti g-white",
+          "x": 28,
+          "y": 395,
+          "w": 150,
+          "rotate": -4,
+          "hint": "EREBUS LŽE! Kdo nebo co je Erebus? Zní to jako jméno nějakého stroje…",
+          "fs": 1.9
         },
         {
           "id": "labcard",
@@ -616,7 +620,7 @@ window.GAME_DATA = {
       "name": "Ulice s nápisy",
       "image": "13.jpg",
       "music": "end_of_days3.mp3",
-      "description": "Další pustá ulice bez života. Na stěnách okolních domů jsou nápisy 'AI KILLED US'. Kousek odtud také bývala policejní stanice, nepodíváme se, zda ještě stojí?",
+      "description": "Další pustá ulice bez života. Na stěnách okolních domů jsou nápisy 'AI KILLED US'. A uprostřed ulice… co to sakra je?! Mravenec. Obří mravenec, velký jako pes, si klidně přechází silnici, jako by mu patřila. Kousek odtud bývala policejní stanice – nepodíváme se, zda ještě stojí?",
       "objects": [
         {
           "id": "napis",
@@ -629,14 +633,28 @@ window.GAME_DATA = {
         },
         {
           "kind": "decor",
-          "className": "breathe m-crawl ground",
+          "className": "breathe m-crawl ground enemy",
           "hoverSound": "kudlanka.mp3",
           "id": "mravenec",
           "image": "mravenec_cb2.png",
           "x": 420,
           "y": 560,
           "w": 380,
-          "hint": "Obří mravenec přechází ulici, jako by mu patřila. Možná že teď už opravdu patří."
+          "hint": "Obří mravenec přechází ulici, jako by mu patřila. Možná že teď už opravdu patří.",
+          "eyes": [
+            {
+              "x": 24.5,
+              "y": 25.5,
+              "s": 5,
+              "c": "#ff2a1a"
+            },
+            {
+              "x": 36.3,
+              "y": 24.5,
+              "s": 6,
+              "c": "#ff2a1a"
+            }
+          ]
         }
       ],
       "exits": [
@@ -849,7 +867,7 @@ window.GAME_DATA = {
       "name": "Hřbitov",
       "image": "18.jpg",
       "music": "end_of_days3.mp3",
-      "description": "Hřbitov, místo, které nám připomíná, že prach jsme a v prach se obrátíme. Je zde mnoho náhrobků a mrazivé ticho. O kousek dál je vidět jakási socha...",
+      "description": "Hřbitov, místo, které nám připomíná, že prach jsme a v prach se obrátíme. Je zde mnoho náhrobků a mrazivé ticho. Ticho? Ne tak docela – z jednoho rozkopaného hrobu se hrabou obří mravenci a cvakají kusadly. O kousek dál je vidět jakási socha...",
       "objects": [
         {
           "id": "hrob",
@@ -862,14 +880,52 @@ window.GAME_DATA = {
         },
         {
           "kind": "decor",
-          "className": "breathe m-twitch",
+          "className": "breathe m-twitch enemy",
           "hoverSound": "kudlanka.mp3",
           "id": "mravenec",
           "image": "mravenci_hrob_cb.png",
           "x": 40,
           "y": 450,
           "w": 540,
-          "hint": "Tři mravenci velcí jako psi se hrabou ven z rozkopaného hrobu. Kusadla cvakají. Tady už nikdo v pokoji neodpočívá."
+          "hint": "Tři mravenci velcí jako psi se hrabou ven z rozkopaného hrobu. Kusadla cvakají. Tady už nikdo v pokoji neodpočívá.",
+          "eyes": [
+            {
+              "x": 49.8,
+              "y": 18,
+              "s": 4,
+              "c": "#ff2a1a"
+            },
+            {
+              "x": 60.2,
+              "y": 18,
+              "s": 4,
+              "c": "#ff2a1a"
+            },
+            {
+              "x": 22,
+              "y": 57,
+              "s": 4,
+              "c": "#ff2a1a"
+            },
+            {
+              "x": 15,
+              "y": 56,
+              "s": 4,
+              "c": "#ff2a1a"
+            },
+            {
+              "x": 68.6,
+              "y": 60.4,
+              "s": 4.5,
+              "c": "#ff2a1a"
+            },
+            {
+              "x": 79,
+              "y": 61,
+              "s": 4.5,
+              "c": "#ff2a1a"
+            }
+          ]
         }
       ],
       "exits": [
@@ -1013,29 +1069,44 @@ window.GAME_DATA = {
       "name": "Před knihovnou",
       "image": "22.jpg",
       "music": "end_of_days3.mp3",
-      "description": "Stojíš před budovou knihovny, centra poznání. Teda spíš jejími troskami...",
+      "description": "Stojíš před budovou knihovny, centra poznání. Teda spíš jejími troskami... Moment – co to sakra je?! Na hromadě suti vlevo se krčí obří mravenec a pohupuje tykadly, jako by větřil. Snad si tě ještě nevšiml.",
       "objects": [
         {
           "kind": "text",
           "id": "napisKnihovna",
           "text": "AI nás nakrmí?<br>Ne. Roj nás sežere.",
           "className": "graffiti g-white",
-          "x": 760,
-          "y": 560,
-          "w": 500,
-          "rotate": -3,
-          "hint": "AI NÁS NAKRMÍ? NE. ROJ NÁS SEŽERE. Někdo přepsal starý vládní slogan. Jaký roj?"
+          "x": 920,
+          "y": 470,
+          "w": 240,
+          "rotate": -2,
+          "hint": "AI NÁS NAKRMÍ? NE. ROJ NÁS SEŽERE. Někdo přepsal starý vládní slogan. Jaký roj?",
+          "fs": 1.15
         },
         {
           "kind": "decor",
-          "className": "breathe m-twitch ground",
+          "className": "breathe m-twitch ground enemy",
           "hoverSound": "kudlanka.mp3",
           "id": "mravenec",
           "image": "mravenec_cb3.png",
           "x": 40,
           "y": 520,
           "w": 300,
-          "hint": "Mravenec se vztyčil na zadních a cvaká kusadly. Raději nedělej prudké pohyby."
+          "hint": "Mravenec se vztyčil na zadních a cvaká kusadly. Raději nedělej prudké pohyby.",
+          "eyes": [
+            {
+              "x": 46.5,
+              "y": 17.6,
+              "s": 7,
+              "c": "#ff2a1a"
+            },
+            {
+              "x": 33.9,
+              "y": 12.6,
+              "s": 3.5,
+              "c": "#ff2a1a"
+            }
+          ]
         }
       ],
       "exits": [
@@ -1065,8 +1136,39 @@ window.GAME_DATA = {
       "name": "Knihovna",
       "image": "23.jpg",
       "music": "end_of_days3.mp3",
-      "description": "Vstoupil jsi dovnitř knihovny... tedy toho, co z ní zbylo. Spousta knih ale katastrofu přežila, mohl bys zde najít mnoho odpovědí!",
+      "description": "Vstoupil jsi dovnitř knihovny... tedy toho, co z ní zbylo. Spousta knih ale katastrofu přežila, mohl bys zde najít mnoho odpovědí! Jen pozor – mezi rozházenými knihami se svíjí obří stonožka a z trámu tě pozoruje havran.",
       "objects": [
+        {
+          "id": "stonozka",
+          "kind": "decor",
+          "image": "stonozka_cb.png",
+          "x": 20,
+          "y": 610,
+          "w": 400,
+          "className": "ground enemy",
+          "hoverSound": "kudlanka.mp3",
+          "hint": "Obří stonožka se prohrabává hromadou knih. Stovky nožiček šustí po stránkách. Asi ji literatura moc nezajímá.",
+          "head": {
+            "x": 76,
+            "y": 24,
+            "rx": 15,
+            "ry": 26
+          },
+          "eyes": [
+            {
+              "x": 69.5,
+              "y": 17.3,
+              "s": 3.6,
+              "c": "#62ff3a"
+            },
+            {
+              "x": 78.5,
+              "y": 16.3,
+              "s": 3.6,
+              "c": "#62ff3a"
+            }
+          ]
+        },
         {
           "id": "knihy1",
           "kind": "hotspot",
@@ -1174,17 +1276,6 @@ window.GAME_DATA = {
           "pickup": "binarybook",
           "clickSound": "booksimple.mp3",
           "hint": "Na schodech leží tlustá knížka a na obale má nápis: Binární kód do každé rodiny."
-        },
-        {
-          "id": "stonozka",
-          "kind": "decor",
-          "image": "stonozka_cb.png",
-          "x": 690,
-          "y": 585,
-          "w": 470,
-          "className": "breathe m-crawl ground",
-          "hoverSound": "kudlanka.mp3",
-          "hint": "Obří stonožka se prohrabává hromadou knih. Stovky nožiček šustí po stránkách. Asi ji literatura moc nezajímá."
         }
       ],
       "exits": [
@@ -1338,7 +1429,7 @@ window.GAME_DATA = {
       "name": "Severní cesta",
       "image": "30.jpg",
       "music": "endless_night.mp3",
-      "description": "Severní cesta se proměnila v děsivou krajinu plnou toxického odpadu. Voda v kanálech se postupně mění v kyselinu, která je pro člověka smrtelně nebezpečná. Kolem jsou rezavé nádrže a potrubí, z nichž unikají nebezpečné látky. Přesto se, mezi tím vším, objevují známky života...",
+      "description": "Severní cesta se proměnila v děsivou krajinu plnou toxického odpadu. Voda v kanálech se postupně mění v kyselinu, která je pro člověka smrtelně nebezpečná. Kolem jsou rezavé nádrže a potrubí, z nichž unikají nebezpečné látky. A přesto tu něco žije: nad hlavou krouží obří můry a na břehu přešlapuje tvor, který vypadá jako hromádka zvadlého listí na tenkých nohou.",
       "objects": [
         {
           "kind": "decor",
@@ -1377,7 +1468,7 @@ window.GAME_DATA = {
           "x": 960,
           "y": 330,
           "w": 300,
-          "className": "breathe m-twitch ground",
+          "className": "breathe m-twitch ground enemy",
           "hoverSound": "bazinak_kvak.mp3",
           "hint": "Na břehu přešlapuje tvor, který vypadá jako hromádka zvadlého listí na tenkých nohou. Kdyby se nehýbal, ani by sis ho nevšiml."
         }
@@ -1413,7 +1504,7 @@ window.GAME_DATA = {
       "name": "Bažiny",
       "image": "31.jpg",
       "music": "endless_night.mp3",
-      "description": "I v těchto nehostinných podmínkách si život našel svou cestičku...",
+      "description": "Bažiny. I v těchto nehostinných podmínkách si život našel svou cestičku... V kalné vodě leží mrtvá obří vosa a na břehu se rozvaluje slizký bažiňák podobný obří žábě. Kouká na tebe a mlaská.",
       "objects": [
         {
           "kind": "decor",
@@ -1434,7 +1525,7 @@ window.GAME_DATA = {
           "w": 240,
           "hint": "Bažiňák! Tlustý, slizký a celý zarostlý mechem. Cení zuby, ale je zcela neškodný – jen se tak tváří.",
           "hoverSound": "bazinak_kvak.mp3",
-          "className": "breathe m-twitch ground"
+          "className": "breathe m-twitch ground enemy"
         },
         {
           "id": "mrtvaVosa",
@@ -1478,7 +1569,7 @@ window.GAME_DATA = {
       "name": "Mrtvé jezírko s letadlem",
       "image": "32locked.jpg",
       "music": "endless_night.mp3",
-      "description": "Stojíš u mrtvého jezírka. Před tebou leží opuštěné, zrezivělé letadlo, jehož trup je pokryt mechem. Křídla jsou poškozená a motor je nefunkční. Všude kolem jsou zbytky mrtvých stromů, jejich siluety se ztrácejí v mlze. Atmosféra je tíživá, místo působí opuštěně a zapomenutě.",
+      "description": "Stojíš u mrtvého jezírka. Před tebou leží opuštěné, zrezivělé letadlo, jehož trup je pokryt mechem. Křídla jsou poškozená a motor je nefunkční. Všude kolem jsou zbytky mrtvých stromů, jejich siluety se ztrácejí v mlze. Jedna z těch „větví“ se ale pohnula – mezi stromy stojí vzpřímeně obří pakobylka. A v rákosí vlevo cosi zelenavého funí.",
       "objects": [
         {
           "id": "bublina",
@@ -1512,7 +1603,7 @@ window.GAME_DATA = {
           "y": 400,
           "w": 120,
           "hint": "Další bažiňák – tenhle vypadá jako chodící trs rákosí. Z hlavy mu rostou orobince. Neškodný, jen zvědavý.",
-          "className": "breathe ground",
+          "className": "breathe ground enemy",
           "hoverSound": "bazinak_kvak.mp3"
         },
         {
@@ -1549,7 +1640,7 @@ window.GAME_DATA = {
           "x": 1290,
           "y": 230,
           "w": 120,
-          "className": "breathe ground",
+          "className": "breathe ground enemy",
           "hoverSound": "bazinak_kvak.mp3",
           "hint": "Mezi suchými stromy stojí vzpřímeně dlouhá pakobylka. Splývá s větvemi – jen oči jí žlutě svítí."
         }
@@ -1642,7 +1733,7 @@ window.GAME_DATA = {
           "x": 800,
           "y": 230,
           "w": 330,
-          "className": "m-fly",
+          "className": "m-fly enemy",
           "hoverSound": "bzuceni.mp3",
           "hint": "Obří vosa hlídá hnízdo. Žihadlo dlouhé jako nůž. Holýma rukama ji nezaženeš.",
           "parts": [
@@ -1677,7 +1768,7 @@ window.GAME_DATA = {
       "name": "Bunkr Sever",
       "image": "34.jpg",
       "music": "Whispering Shadows.mp3",
-      "description": "Za bažinami, napůl zapadlý v rašelině, stojí vstup do dalšího bunkru. Na pancéřových dveřích někdo načmáral: ŽIJEME. U dveří visí interkom s blikající zelenou kontrolkou.",
+      "description": "Za bažinami, napůl zapadlý v rašelině, stojí vstup do dalšího bunkru. Na pancéřových dveřích někdo načmáral: ŽIJEME. U dveří visí interkom s blikající zelenou kontrolkou. Nejsi tu ale sám – u dveří se kroutí bahenní červ s rukama a po hrbu bunkru se plazí obří pakobylka.",
       "objects": [
         {
           "id": "interkom",
@@ -1732,7 +1823,7 @@ window.GAME_DATA = {
           "x": 70,
           "y": 470,
           "w": 150,
-          "className": "breathe m-twitch ground",
+          "className": "breathe m-twitch ground enemy",
           "hoverSound": "bazinak_kvak.mp3",
           "hint": "Bahenní bažiňák – připomíná obří žížalu s rukama. Kouká na dveře bunkru stejně jako ty. Že by taky chtěl dovnitř?"
         },
@@ -1743,7 +1834,7 @@ window.GAME_DATA = {
           "x": 200,
           "y": 150,
           "w": 230,
-          "className": "breathe m-twitch",
+          "className": "breathe m-twitch enemy",
           "hoverSound": "bazinak_kvak.mp3",
           "hint": "Po hrbu bunkru se plazí obří pakobylka. Vypadá jako živá větev s nohama."
         },
@@ -1784,7 +1875,7 @@ window.GAME_DATA = {
       "name": "Východní cesta",
       "image": "40.jpg",
       "music": "The Last Bow.mp3",
-      "description": "Východní cesta se vine skrz vyprahlou poušť, kde slunce nemilosrdně pálí a teplota je nesnesitelná. Pouze pár odolných keřů a suchých stromů vzdoruje extrémním podmínkám. Půda je popraskaná a vyschlá, zcela bez vody. U cesty leží uschlá mrtvola obří kudlanky.",
+      "description": "Východní cesta se vine skrz vyprahlou poušť, kde slunce nemilosrdně pálí a teplota je nesnesitelná. Pouze pár odolných keřů a suchých stromů vzdoruje extrémním podmínkám. Půda je popraskaná a vyschlá, zcela bez vody. U cesty leží uschlá mrtvola obří kudlanky. A v dálce mezi kameny se krčí zubatá bestie a hlodá nějakou kost.",
       "objects": [
         {
           "id": "bestie",
@@ -1793,7 +1884,7 @@ window.GAME_DATA = {
           "x": 260,
           "y": 420,
           "w": 190,
-          "className": "breathe m-twitch ground",
+          "className": "breathe m-twitch ground enemy",
           "hoverSound": "vrceni2.mp3",
           "hint": "V dálce se mezi kameny přikrčila zubatá bestie a hlodá nějakou kost. Dál na západ jich bude víc…"
         },
@@ -1844,7 +1935,7 @@ window.GAME_DATA = {
           "x": 110,
           "y": 510,
           "w": 340,
-          "className": "breathe m-skitter ground",
+          "className": "breathe m-skitter ground enemy",
           "hoverSound": "kudlanka.mp3",
           "hint": "Obří rezavý mravenec slídí u cesty a cvaká kusadly. Zatím si tě nevšiml."
         }
@@ -1890,7 +1981,7 @@ window.GAME_DATA = {
           "x": 110,
           "y": 430,
           "w": 480,
-          "className": "breathe m-twitch m-lunge ground",
+          "className": "breathe m-twitch m-lunge ground enemy",
           "hoverSound": "kudlanka.mp3",
           "hint": "Obří kobylka s ostnatýma nohama. Zatím jen nehybně pozoruje obzor… ale ty zadní nohy umí skočit desítky metrů. Nedělej prudké pohyby.",
           "head": {
@@ -1949,7 +2040,7 @@ window.GAME_DATA = {
           "x": 250,
           "y": 540,
           "w": 330,
-          "className": "breathe m-crawl ground",
+          "className": "breathe m-crawl ground enemy",
           "hoverSound": "kudlanka.mp3",
           "hint": "Pancéřovaný brouk velký jako tank. Rudé oči, klepeta jako kleště. Pomalu se plazí mezi kameny – zatím o tobě neví.",
           "head": {
@@ -1996,7 +2087,7 @@ window.GAME_DATA = {
           "x": 40,
           "y": 520,
           "w": 380,
-          "className": "breathe m-crawl ground",
+          "className": "breathe m-crawl ground enemy",
           "hoverSound": "kudlanka.mp3",
           "hint": "Černý mravenec s rudě žhnoucíma očima hlídkuje před bunkrem. Kusadla má jako dvě kosy."
         }
@@ -2106,7 +2197,7 @@ window.GAME_DATA = {
           "w": 300,
           "hoverSound": "vrceni.mp3",
           "hint": "Odporná, hladová, zmutovaná bestie, která žije v poušti... Nezahrával bych si s ní!",
-          "className": "breathe m-twitch ground"
+          "className": "breathe m-twitch ground enemy"
         },
         {
           "id": "zubatec2",
@@ -2117,7 +2208,7 @@ window.GAME_DATA = {
           "w": 220,
           "hoverSound": "vrceni2.mp3",
           "hint": "Bestie vypadá dost hladově!",
-          "className": "breathe m-twitch ground",
+          "className": "breathe m-twitch ground enemy",
           "flip": true
         },
         {
@@ -2545,7 +2636,7 @@ window.GAME_DATA = {
       "name": "Stezka mezi skalami",
       "image": "54.jpg",
       "music": "endless_night.mp3",
-      "description": "Silnice zmizela, zůstala jen nenápadná stezka mezi skalami.",
+      "description": "Silnice zmizela, zůstala jen nenápadná stezka mezi skalami. A přímo uprostřed ní stojí obrněný brouk velký jako auto. Krunýř se mu leskne jako kalená ocel a kusadla výhružně cvakají.",
       "objects": [
         {
           "id": "jiskry1",
@@ -2566,7 +2657,7 @@ window.GAME_DATA = {
         },
         {
           "kind": "decor",
-          "className": "breathe shade m-crawl ground",
+          "className": "breathe shade m-crawl ground enemy",
           "hoverSound": "lavabeetle.mp3",
           "id": "brouk",
           "image": "brouk_obrneny.png",
@@ -2693,7 +2784,7 @@ window.GAME_DATA = {
       "name": "Lávový brouk",
       "image": "56.jpg",
       "music": "endless_night.mp3",
-      "description": "Ne, zde člověk přežít nemůže, zato obrovskému hmyzu se zde daří...",
+      "description": "Ne, zde člověk přežít nemůže, zato obrovskému hmyzu se zde daří... Mezi kameny se plazí lávový brouk a z jeho krunýře sálá žár jako z pece.",
       "objects": [
         {
           "id": "lavabeetle1",
@@ -2704,7 +2795,7 @@ window.GAME_DATA = {
           "w": 279,
           "hoverSound": "lavabeetle.mp3",
           "hint": "Obrovský brouk, který se přizpůsobil nehostinnému prostředí... Nevypadá nebezpečně.",
-          "className": "ground"
+          "className": "ground enemy"
         },
         {
           "id": "jiskry4",
@@ -2746,7 +2837,7 @@ window.GAME_DATA = {
       "name": "Obří pavouk",
       "image": "57.jpg",
       "music": "endless_night.mp3",
-      "description": "Lávy postupně ubývá... a šance, že by tu někdo mohl přežít, je vyšší. A skutečně, kolem cesty jsou dokonce rozesety důkazy lidské přítomnosti - lidské kosti! Co zde asi tito nešťastníci hledali?",
+      "description": "Lávy postupně ubývá... a šance, že by tu někdo mohl přežít, je vyšší. A skutečně, kolem cesty jsou dokonce rozesety důkazy lidské přítomnosti - lidské kosti! A pak ho uvidíš: přes cestu se rozkročil obří pavouk s oplátovaným tělem. Teď je jasné, kdo ty kosti ohlodal.",
       "objects": [
         {
           "id": "spider1",
@@ -2756,7 +2847,8 @@ window.GAME_DATA = {
           "y": 442,
           "w": 529,
           "hoverSound": "spider.mp3",
-          "hint": "Tak tento obrovský pavouk nevypadá zrovna přátelsky. Dokonale se přizpůsobil nehostinným podmínkám, jeho tělo je silně oplátované a odolné."
+          "hint": "Tak tento obrovský pavouk nevypadá zrovna přátelsky. Dokonale se přizpůsobil nehostinným podmínkám, jeho tělo je silně oplátované a odolné.",
+          "className": "enemy"
         },
         {
           "id": "smoke",
@@ -2861,7 +2953,7 @@ window.GAME_DATA = {
           "y": 343,
           "w": 188,
           "hint": "Robotický plně funkční strážný robot ovládaný umělou inteligencí. Hlídá vstup do jeskyně a jen tak tě tam nepustí.",
-          "className": "ground"
+          "className": "ground enemy"
         },
         {
           "id": "jiskry5",
@@ -3071,7 +3163,7 @@ window.GAME_DATA = {
       "name": "Ubikace",
       "image": "61.jpg",
       "music": "end_of_days4.mp3",
-      "description": "Ubikace. Řady palandových postelí s potrhanými matracemi, všude pavučiny a prach. Na některých postelích leží kostry – původní obyvatelé bunkru. Usnuli a už se neprobudili. Když se zastavila vzduchotechnika, neměli kam utéct… Dveřím, které jsi otevřel, se už nedočkali.",
+      "description": "Ubikace. Řady palandových postelí s potrhanými matracemi, všude pavučiny a prach. Na některých postelích leží kostry – původní obyvatelé bunkru. Usnuli a už se neprobudili. Když se zastavila vzduchotechnika, neměli kam utéct… Dveřím, které jsi otevřel, se už nedočkali. A mezi postelemi se po zemi plazí rudá obří stonožka.",
       "objects": [
         {
           "kind": "text",
@@ -3113,7 +3205,7 @@ window.GAME_DATA = {
         },
         {
           "kind": "decor",
-          "className": "breathe shade m-crawl ground",
+          "className": "breathe shade m-crawl ground enemy",
           "hoverSound": "kudlanka.mp3",
           "id": "stonozka",
           "image": "stonozka.png",
@@ -3153,7 +3245,7 @@ window.GAME_DATA = {
       "name": "Sklad potravin",
       "image": "62.jpg",
       "music": "end_of_days4.mp3",
-      "description": "Sklad potravin – nebo spíš to, co z něj zbylo. Regály zejí prázdnotou, na zemi se válí roztrhané obaly, prázdné plechovky a lahve. Někdo odsud vybral úplně všechno. Tady se zřejmě bojovalo o poslední konzervu.",
+      "description": "Sklad potravin – nebo spíš to, co z něj zbylo. Regály zejí prázdnotou, na zemi se válí roztrhané obaly, prázdné plechovky a lahve. Někdo odsud vybral úplně všechno. Tady se zřejmě bojovalo o poslední konzervu. Obří saranče, která se prohrabuje mezi regály, tu zřejmě dojídá poslední drobky.",
       "objects": [
         {
           "kind": "text",
@@ -3214,7 +3306,7 @@ window.GAME_DATA = {
         },
         {
           "kind": "decor",
-          "className": "breathe shade m-twitch m-lunge ground",
+          "className": "breathe shade m-twitch m-lunge ground enemy",
           "hoverSound": "kudlanka.mp3",
           "id": "sarance",
           "image": "sarance.png",
@@ -3343,7 +3435,7 @@ window.GAME_DATA = {
       "name": "Technická místnost",
       "image": "64.jpg",
       "music": "end_of_days4.mp3",
-      "description": "Technická místnost – srdce bunkru. Generátor, čerpadla vody i obří ventilátor vzduchotechniky. Všechno zkolabovalo: z prasklého potrubí kape rezavá voda, ventilátor stojí a generátor sotva dýchá. Trocha proudu tu ještě je, ale vzduch? Dýcháš jen proto, že jsi otevřel vstup do bunkru a dovnitř proudí čerstvý vzduch zvenku.",
+      "description": "Technická místnost – srdce bunkru. Generátor, čerpadla vody i obří ventilátor vzduchotechniky. Všechno zkolabovalo: z prasklého potrubí kape rezavá voda, ventilátor stojí a generátor sotva dýchá. Trocha proudu tu ještě je, ale vzduch? Dýcháš jen proto, že jsi otevřel vstup do bunkru a dovnitř proudí čerstvý vzduch zvenku. Z mřížky vzduchotechniky pod stropem na tebe zírá obří šváb.",
       "objects": [
         {
           "id": "generator",
@@ -3534,7 +3626,7 @@ window.GAME_DATA = {
           "x": 1125,
           "y": 85,
           "w": 170,
-          "className": "breathe shade m-twitch",
+          "className": "breathe shade m-twitch enemy",
           "hoverSound": "kudlanka.mp3",
           "hint": "Z mřížky vzduchotechniky na tebe zírá obří šváb. Šachtami se Roj dostal do celého bunkru… a ucpal je."
         }
@@ -3615,7 +3707,7 @@ window.GAME_DATA = {
           "x": 348,
           "y": 390,
           "w": 760,
-          "className": "breathe shade m-lunge ground",
+          "className": "breathe shade m-lunge ground enemy",
           "hoverSound": "kudlanka.mp3",
           "hint": "Obří kudlanka. Ostnaté přední končetiny má složené jako k modlitbě – ale tohle rozhodně není modlitba. Jedno špatné hnutí a zaútočí.",
           "onClick": [
@@ -5073,6 +5165,10 @@ window.GAME_DATA = {
               "dy": -1000,
               "duration": 5000,
               "hideAfter": true
+            },
+            {
+              "do": "setDescription",
+              "text": "Lávy postupně ubývá... kolem cesty jsou rozesety lidské kosti. Obří pavouk zmizel nahoře ve skalách – cesta je volná, ale raději tu dlouho nezůstávej."
             },
             {
               "do": "hideExit",

@@ -51,6 +51,7 @@
     el.style.top = ((o.y + dy) / base.h * 100) + '%';
     el.style.width = (o.w / base.w * 100) + '%';
     el.style.setProperty('--tw', (o.w / base.w * 100) + 'cqw');
+    if (o.fs) el.style.setProperty('--gk', o.fs); else el.style.removeProperty('--gk');
     if (o.h) el.style.height = (o.h / base.h * 100) + '%';
     else el.style.height = '';
     const tr = [];
@@ -90,10 +91,10 @@
     // Pohyblivé díly: samostatné vrstvy (křídla, hlava, noha) nad tělem, každá s vlastním pohybem.
     // o.parts = [{ image, anim: 'flap'|'nod'|'kick'|'wiggle', px, py }]  (px/py = bod otáčení v % obrázku)
     const parts = (o.parts || []).filter(p => p && p.image);
-    const wraps = el.querySelectorAll(':scope > .pw');
+    const wraps = el.querySelectorAll(':scope > .pw:not(.eyes-w)');
     wraps.forEach((w, i) => { if (i >= parts.length) w.remove(); });
     parts.forEach((p, i) => {
-      let w = el.querySelectorAll(':scope > .pw')[i];
+      let w = el.querySelectorAll(':scope > .pw:not(.eyes-w)')[i];
       if (!w) { w = document.createElement('div'); w.className = 'pw'; const im = document.createElement('img'); im.alt = ''; im.draggable = false; w.appendChild(im); el.appendChild(w); }
       const im = w.firstChild;
       im.className = 'part p-' + (p.anim || 'wiggle');
@@ -103,6 +104,17 @@
       im.style.animationDelay = (-Math.random() * 4).toFixed(2) + 's';
     });
     el.classList.toggle('has-parts', parts.length > 0);
+    // Svítící oči (hlavně pro černobílé příšery): o.eyes = [{ x, y, s, c }] – střed a průměr v % šířky obrázku, barva
+    const eyes = (o.eyes || []).filter(e => e && e.x != null);
+    let ew = el.querySelector(':scope > .eyes-w');
+    if (!eyes.length) { if (ew) ew.remove(); }
+    else {
+      if (!ew) { ew = document.createElement('div'); ew.className = 'pw eyes-w'; el.appendChild(ew); }
+      ew.innerHTML = '';
+      eyes.forEach(e => { const s = document.createElement('span'); s.className = 'eye';
+        s.style.left = e.x + '%'; s.style.top = e.y + '%'; s.style.width = (e.s || 4) + '%';
+        s.style.setProperty('--ec', e.c || '#ff2a1a'); s.style.animationDelay = (-Math.random() * 3).toFixed(2) + 's'; ew.appendChild(s); });
+    }
     if (moving && !el._phase) {
       el._phase = (-Math.random() * 12).toFixed(2) + 's';
       el.style.animationDelay = el._phase;

@@ -879,7 +879,7 @@
         UI.field('Na začátku', UI.check(o, 'hidden', 'skrytý', { onChange: () => reRender() }), 'Skrytý objekt zobrazí akce „Zobrazit objekt“ (např. papírek v trezoru).'),
         UI.field('Zvuk při najetí', UI.soundField(o, 'hoverSound')),
         UI.field('Zvuk při kliknutí', UI.soundField(o, 'clickSound')),
-        ...[['blink', 'Blikání', 'pomalu bliká'], ['shade', 'Ztmavit', 'přizpůsobit tmavé scéně (příšery v šeru)'], ['ground', 'Stín na zemi', 'vrhá pod sebe stín – stojí na zemi'], ...BZ.MOTIONS].map(([cls, lab, txt]) =>
+        ...[['blink', 'Blikání', 'pomalu bliká'], ['shade', 'Ztmavit', 'přizpůsobit tmavé scéně (příšery v šeru)'], ['ground', 'Stín na zemi', 'vrhá pod sebe stín – stojí na zemi'], ['enemy', 'Nepřítel', 'rudý lem kolem obrysu – hráč ho hned uvidí'], ...BZ.MOTIONS].map(([cls, lab, txt]) =>
           UI.field(lab, UI.check({ v: (o.className || '').split(/\s+/).includes(cls) }, 'v', txt, {
             onChange: v => { const c = (o.className || '').split(/\s+/).filter(x => x && x !== cls); if (v) c.push(cls); if (c.length) o.className = c.join(' '); else delete o.className; reRender(); },
           }))));
@@ -905,6 +905,18 @@
           partsBox.append(h('button', { class: 'small', onclick: () => { (o.parts = o.parts || []).push({ image: '', anim: 'flap', px: 50, py: 50 }); changed(); drawParts(); } }, '＋ přidat díl'));
         };
         drawParts();
+        const eyesBox = h('div');
+        const drawEyes = () => {
+          eyesBox.innerHTML = '';
+          (o.eyes || []).forEach((ey, i) => eyesBox.append(h('div', { class: 'row4' },
+            UI.field('X %', UI.num(ey, 'x', { min: 0, max: 100 })), UI.field('Y %', UI.num(ey, 'y', { min: 0, max: 100 })),
+            UI.field('Velikost %', UI.num(ey, 's', { min: 1, max: 30 })),
+            UI.field('Barva', h('div', { class: 'row' }, h('input', { type: 'color', value: ey.c || '#ff2a1a', oninput: ev => { ey.c = ev.target.value; changed(); } }),
+              h('button', { class: 'icon', title: 'Odebrat oko', onclick: () => { o.eyes.splice(i, 1); if (!o.eyes.length) delete o.eyes; changed(); reRender(); drawEyes(); } }, '✕'))))));
+          eyesBox.append(h('button', { class: 'small', onclick: () => { (o.eyes = o.eyes || []).push({ x: 50, y: 30, s: 4, c: '#ff2a1a' }); changed(); reRender(); drawEyes(); } }, '＋ přidat oko'));
+        };
+        drawEyes();
+        out.push(UI.card('👁️ Svítící oči', 'Barevné svítící oči – hodí se hlavně pro černobílé příšery. Pozice středu a velikost v % šířky obrázku.', eyesBox));
         out.push(UI.card('🦋 Pohyblivé díly', 'Křídla, hlava nebo noha jako samostatný obrázek přes tělo (stejné plátno jako tělo, průhledné pozadí). Díl se hýbe kolem „kloubu“ – bodu v % obrázku, kde je přirostlý k tělu.', partsBox));
       }
       if (!o.pickup) out.push(UI.card('👆 Po kliknutí', 'Např. vypínač, který rozsvítí světlo. Více variant = různé chování podle podmínek.',
