@@ -281,13 +281,13 @@ window.GAME_DATA = {
         {
           "kind": "text",
           "id": "napisZastavka",
-          "text": "Ven jen<br>ve dne!",
+          "text": "Po setmění<br>nevycházej!",
           "className": "graffiti g-yellow",
           "x": 30,
           "y": 200,
-          "w": 280,
+          "w": 320,
           "rotate": -6,
-          "hint": "VEN JEN VE DNE! Varování pro přeživší – za soumraku loví Roj."
+          "hint": "PO SETMĚNÍ NEVYCHÁZEJ! Varování pro přeživší – v noci loví Roj."
         },
         {
           "kind": "decor",
@@ -1018,13 +1018,13 @@ window.GAME_DATA = {
         {
           "kind": "text",
           "id": "napisKnihovna",
-          "text": "AI nás nakrmí?<br>Ne. Roj nás sní.",
+          "text": "AI nás nakrmí?<br>Ne. Roj nás sežere.",
           "className": "graffiti g-white",
-          "x": 820,
+          "x": 760,
           "y": 560,
-          "w": 460,
+          "w": 500,
           "rotate": -3,
-          "hint": "AI NÁS NAKRMÍ? NE. ROJ NÁS SNÍ. Někdo přepsal starý vládní slogan."
+          "hint": "AI NÁS NAKRMÍ? NE. ROJ NÁS SEŽERE. Někdo přepsal starý vládní slogan."
         },
         {
           "kind": "decor",
