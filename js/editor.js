@@ -891,7 +891,7 @@
           hd ? h('div', { class: 'row4' },
             UI.field('Střed X %', UI.num(hd, 'x', { min: 0, max: 100 })), UI.field('Střed Y %', UI.num(hd, 'y', { min: 0, max: 100 })),
             UI.field('Šířka %', UI.num(hd, 'rx', { min: 1, max: 60 })), UI.field('Výška %', UI.num(hd, 'ry', { min: 1, max: 60 }))) : null));
-        const ANIMS = [['flap', 'Mávání (křídla)'], ['nod', 'Kývání / natočení (hlava)'], ['kick', 'Kopnutí (noha)'], ['wiggle', 'Kmitání sem a tam']];
+        const ANIMS = [['flap', 'Mávání (křídla)'], ['flapx', 'Mávání do stran (křídla zepředu)'], ['nod', 'Kývání / natočení (hlava)'], ['kick', 'Kopnutí (noha)'], ['wiggle', 'Kmitání sem a tam']];
         const partsBox = h('div');
         const drawParts = () => {
           partsBox.innerHTML = '';
@@ -901,7 +901,8 @@
             UI.field('Obrázek dílu', UI.imageField(p, 'image', { allowEmpty: false, onChange: () => reRender() })),
             UI.field('Pohyb', UI.select(p, 'anim', ANIMS, { keep: true, onChange: () => reRender() })),
             h('div', { class: 'row4' },
-              UI.field('Kloub X %', UI.num(p, 'px', { min: 0, max: 100 })), UI.field('Kloub Y %', UI.num(p, 'py', { min: 0, max: 100 }))))));
+              UI.field('Kloub X %', UI.num(p, 'px', { min: 0, max: 100 })), UI.field('Kloub Y %', UI.num(p, 'py', { min: 0, max: 100 }))),
+            UI.check(p, 'under', 'díl je ZA tělem (např. křídla)', { onChange: () => reRender() }))));
           partsBox.append(h('button', { class: 'small', onclick: () => { (o.parts = o.parts || []).push({ image: '', anim: 'flap', px: 50, py: 50 }); changed(); drawParts(); } }, '＋ přidat díl'));
         };
         drawParts();

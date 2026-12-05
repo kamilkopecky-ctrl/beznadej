@@ -881,7 +881,7 @@ window.GAME_DATA = {
         },
         {
           "kind": "decor",
-          "className": "breathe m-twitch enemy",
+          "className": "enemy",
           "hoverSound": "kudlanka.mp3",
           "id": "mravenec",
           "image": "mravenci_hrob_cb.png",
@@ -1429,7 +1429,7 @@ window.GAME_DATA = {
       "name": "Severní cesta",
       "image": "30.jpg",
       "music": "endless_night.mp3",
-      "description": "Severní cesta se proměnila v děsivou krajinu plnou toxického odpadu. Voda v kanálech se postupně mění v kyselinu, která je pro člověka smrtelně nebezpečná. Kolem jsou rezavé nádrže a potrubí, z nichž unikají nebezpečné látky. A přesto tu něco žije: nad hlavou krouží obří můry a na břehu přešlapuje tvor, který vypadá jako hromádka zvadlého listí na tenkých nohou.",
+      "description": "Severní cesta se proměnila v děsivou krajinu plnou toxického odpadu. Voda v kanálech se postupně mění v kyselinu, která je pro člověka smrtelně nebezpečná. Kolem jsou rezavé nádrže a potrubí, z nichž unikají nebezpečné látky. A přesto tu něco žije: nad kanálem krouží obří můra se slizem na rozedraných křídlech a v rákosí na břehu stojí strašilka, vysoká jako člověk a tenká jako suchá větev.",
       "objects": [
         {
           "kind": "decor",
@@ -1452,25 +1452,35 @@ window.GAME_DATA = {
           "note": "Pozice odhadnuta ze starého kódu (byla počítána od spodního okraje). Dolaď v editoru."
         },
         {
-          "id": "mury",
           "kind": "decor",
-          "image": "mury.png",
-          "x": 90,
-          "y": 30,
-          "w": 380,
-          "className": "m-fly",
-          "hint": "Obří můry se vznášejí nad cestou. Na křídlech mají kresby jako oči, jejich vlastní oči slabě světélkují. Celou dobu tě sledují."
+          "id": "mury",
+          "image": "motyl_telo.png",
+          "x": 445,
+          "y": 12,
+          "w": 400,
+          "className": "m-fly enemy",
+          "parts": [
+            {
+              "image": "motyl_kridla.png",
+              "anim": "flapx",
+              "px": 50.3,
+              "py": 50,
+              "under": true
+            }
+          ],
+          "hoverSound": "bzuceni.mp3",
+          "hint": "Nad kanálem krouží obří můra. Z rozedraných křídel jí kape sliz a na každém má kresbu jako oko. Dívá se na tebe."
         },
         {
           "kind": "decor",
           "id": "strasilka",
-          "image": "bazinak_stresarilka.png",
-          "x": 960,
-          "y": 330,
-          "w": 300,
-          "className": "breathe m-twitch ground enemy",
-          "hoverSound": "bazinak_kvak.mp3",
-          "hint": "Na břehu přešlapuje tvor, který vypadá jako hromádka zvadlého listí na tenkých nohou. Kdyby se nehýbal, ani by sis ho nevšiml."
+          "image": "strasilka.png",
+          "x": 1088,
+          "y": 168,
+          "w": 128,
+          "className": "breathe ground enemy",
+          "hoverSound": "kudlanka.mp3",
+          "hint": "V rákosí stojí strašilka vysoká jako člověk. Tenká jako suchá větev, jen ta tykadla se pořád pohybují. Kdyby se nehýbala, ani by sis jí nevšiml."
         }
       ],
       "exits": [

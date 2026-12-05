@@ -89,7 +89,7 @@
       el.classList.add('has-head');
     } else if (head) { head.remove(); el.classList.remove('has-head'); }
     // Pohyblivé díly: samostatné vrstvy (křídla, hlava, noha) nad tělem, každá s vlastním pohybem.
-    // o.parts = [{ image, anim: 'flap'|'nod'|'kick'|'wiggle', px, py }]  (px/py = bod otáčení v % obrázku)
+    // o.parts = [{ image, anim: 'flap'|'flapx'|'nod'|'kick'|'wiggle', px, py, under }]  (under = díl leží ZA tělem, např. křídla)  (px/py = bod otáčení v % obrázku)
     const parts = (o.parts || []).filter(p => p && p.image);
     const wraps = el.querySelectorAll(':scope > .pw:not(.eyes-w)');
     wraps.forEach((w, i) => { if (i >= parts.length) w.remove(); });
@@ -98,12 +98,14 @@
       if (!w) { w = document.createElement('div'); w.className = 'pw'; const im = document.createElement('img'); im.alt = ''; im.draggable = false; w.appendChild(im); el.appendChild(w); }
       const im = w.firstChild;
       im.className = 'part p-' + (p.anim || 'wiggle');
+      w.classList.toggle('under', !!p.under);
       const u = B.paths.image(p.image); if (im.getAttribute('src') !== u) im.src = u;
       im.style.setProperty('--px', (p.px != null ? p.px : 50) + '%');
       im.style.setProperty('--py', (p.py != null ? p.py : 50) + '%');
       im.style.animationDelay = (-Math.random() * 4).toFixed(2) + 's';
     });
     el.classList.toggle('has-parts', parts.length > 0);
+    el.classList.toggle('has-under', parts.some(p => p.under));
     // Svítící oči (hlavně pro černobílé příšery): o.eyes = [{ x, y, s, c }] – střed a průměr v % šířky obrázku, barva
     const eyes = (o.eyes || []).filter(e => e && e.x != null);
     let ew = el.querySelector(':scope > .eyes-w');

@@ -119,6 +119,10 @@
 .obj > .pw > img.part { display: block; width: 100%; transform-origin: var(--px, 50%) var(--py, 50%); }
 .obj > .pw > img.p-flap { animation: p-flap .11s ease-in-out infinite alternate; }
 @keyframes p-flap { from { scale: 1 1; } to { scale: 1 .55; } }
+.obj > .pw > img.p-flapx { animation: p-flapx .34s ease-in-out infinite alternate; }
+@keyframes p-flapx { from { scale: 1 1; } to { scale: .38 1; } }
+.obj.has-under { isolation: isolate; }
+.obj > .pw.under { z-index: -1; }
 .obj > .pw > img.p-nod { animation: p-nod 5.5s ease-in-out infinite; }
 @keyframes p-nod { 0%, 18% { rotate: 0deg; } 26% { rotate: -6deg; } 46% { rotate: -6deg; } 54% { rotate: 4deg; } 72% { rotate: 4deg; } 82%, 100% { rotate: 0deg; } }
 .obj > .pw > img.p-kick { animation: p-kick 4.2s ease-in-out infinite; }
