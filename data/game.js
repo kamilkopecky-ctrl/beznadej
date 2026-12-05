@@ -50,7 +50,8 @@ window.GAME_DATA = {
       "voice": {
         "file": "room_0.mp3",
         "hash": "1t2l96a",
-        "chars": 271
+        "chars": 271,
+        "model": "eleven_v4"
       }
     },
     "1": {
@@ -109,7 +110,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_1.mp3",
+        "hash": "gx5857",
+        "chars": 190,
+        "model": "eleven_v4"
+      }
     },
     "2": {
       "name": "Nemocnice",
@@ -156,7 +163,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_2.mp3",
+        "hash": "1nqd9im",
+        "chars": 97,
+        "model": "eleven_v4"
+      }
     },
     "3": {
       "name": "Škola",
@@ -209,7 +222,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_3.mp3",
+        "hash": "1j5ytjn",
+        "chars": 121,
+        "model": "eleven_v4"
+      }
     },
     "4": {
       "name": "Banka",
@@ -267,7 +286,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_4.mp3",
+        "hash": "nr2osb",
+        "chars": 203,
+        "model": "eleven_v4"
+      }
     },
     "5": {
       "name": "Tramvajová zastávka",
@@ -331,7 +356,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_5.mp3",
+        "hash": "qxmvyx",
+        "chars": 106,
+        "model": "eleven_v4"
+      }
     },
     "6": {
       "name": "Uvnitř tramvaje",
@@ -368,7 +399,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.8
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_6.mp3",
+        "hash": "1e57nf3",
+        "chars": 59,
+        "model": "eleven_v4"
+      }
     },
     "7": {
       "name": "Koleje",
@@ -402,7 +439,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_7.mp3",
+        "hash": "1rh613s",
+        "chars": 121,
+        "model": "eleven_v4"
+      }
     },
     "8": {
       "name": "Kostra na kolejích",
@@ -444,7 +487,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_8.mp3",
+        "hash": "1iftz0o",
+        "chars": 105,
+        "model": "eleven_v4"
+      }
     },
     "9": {
       "name": "Boční ulička",
@@ -499,7 +548,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_9.mp3",
+        "hash": "rfk6mf",
+        "chars": 84,
+        "model": "eleven_v4"
+      }
     },
     "10": {
       "name": "Sanitka",
@@ -523,7 +578,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.6
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_10.mp3",
+        "hash": "1n9qw0o",
+        "chars": 36,
+        "model": "eleven_v4"
+      }
     },
     "11": {
       "name": "Učebna 1",
@@ -562,7 +623,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.9
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_11.mp3",
+        "hash": "faznc7",
+        "chars": 64,
+        "model": "eleven_v4"
+      }
     },
     "12": {
       "name": "Učebna 2",
@@ -604,7 +671,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.9
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_12.mp3",
+        "hash": "1w9ytd1",
+        "chars": 121,
+        "model": "eleven_v4"
+      }
     },
     "13": {
       "name": "Ulice s nápisy",
@@ -668,7 +741,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_13.mp3",
+        "hash": "1amjkz",
+        "chars": 279,
+        "model": "eleven_v4"
+      }
     },
     "14": {
       "name": "Policejní stanice",
@@ -702,7 +781,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_14.mp3",
+        "hash": "1bjcsfg",
+        "chars": 110,
+        "model": "eleven_v4"
+      }
     },
     "15": {
       "name": "Policejní služebna",
@@ -751,7 +836,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.8
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_15.mp3",
+        "hash": "1h1fawy",
+        "chars": 164,
+        "model": "eleven_v4"
+      }
     },
     "16": {
       "name": "Místnost s trezorem",
@@ -810,6 +901,20 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.8
         }
+      ],
+      "voice": {
+        "file": "room_16.mp3",
+        "hash": "1ur0vc8",
+        "chars": 47,
+        "model": "eleven_v4"
+      },
+      "voiceAlt": [
+        {
+          "file": "room_16_b2dagy.mp3",
+          "hash": "b2dagy",
+          "chars": 65,
+          "model": "eleven_v4"
+        }
       ]
     },
     "17": {
@@ -862,7 +967,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.7
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_17.mp3",
+        "hash": "e08v38",
+        "chars": 120,
+        "model": "eleven_v4"
+      }
     },
     "18": {
       "name": "Hřbitov",
@@ -954,7 +1065,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.3
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_18.mp3",
+        "hash": "3r90v4",
+        "chars": 244,
+        "model": "eleven_v4"
+      }
     },
     "19": {
       "name": "Socha anděla smrti",
@@ -987,7 +1104,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.3
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_19.mp3",
+        "hash": "qwapqf",
+        "chars": 58,
+        "model": "eleven_v4"
+      }
     },
     "20": {
       "name": "Okraj města",
@@ -1016,7 +1139,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_20.mp3",
+        "hash": "rf9qth",
+        "chars": 75,
+        "model": "eleven_v4"
+      }
     },
     "21": {
       "name": "Pustina (rozcestí)",
@@ -1063,7 +1192,8 @@ window.GAME_DATA = {
       "voice": {
         "file": "room_21.mp3",
         "hash": "1sym29x",
-        "chars": 118
+        "chars": 118,
+        "model": "eleven_v4"
       }
     },
     "22": {
@@ -1128,7 +1258,13 @@ window.GAME_DATA = {
           "type": "ash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_22.mp3",
+        "hash": "17ar12f",
+        "chars": 206,
+        "model": "eleven_v4"
+      }
     },
     "23": {
       "name": "Knihovna",
@@ -1292,7 +1428,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 1.3
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_23.mp3",
+        "hash": "onui5o",
+        "chars": 220,
+        "model": "eleven_v4"
+      }
     },
     "25": {
       "name": "Recepce nemocnice",
@@ -1321,7 +1463,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.9
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_25.mp3",
+        "hash": "156ltg1",
+        "chars": 72,
+        "model": "eleven_v4"
+      }
     },
     "26": {
       "name": "Nemocniční pokoj 1",
@@ -1382,7 +1530,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.8
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_26.mp3",
+        "hash": "5avgnc",
+        "chars": 109,
+        "model": "eleven_v4"
+      }
     },
     "27": {
       "name": "Nemocniční pokoj 2",
@@ -1423,7 +1577,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.7
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_27.mp3",
+        "hash": "y05pk",
+        "chars": 162,
+        "model": "eleven_v4"
+      }
     },
     "30": {
       "name": "Severní cesta",
@@ -1456,7 +1616,7 @@ window.GAME_DATA = {
           "id": "mury",
           "image": "motyl_telo.png",
           "x": 445,
-          "y": 12,
+          "y": 75,
           "w": 400,
           "className": "m-fly enemy",
           "parts": [
@@ -1468,8 +1628,43 @@ window.GAME_DATA = {
               "under": true
             }
           ],
-          "hoverSound": "bzuceni.mp3",
-          "hint": "Nad kanálem krouží obří můra. Z rozedraných křídel jí kape sliz a na každém má kresbu jako oko. Dívá se na tebe."
+          "hoverSound": "mura.mp3",
+          "hint": "Nad kanálem krouží obří můra. Z rozedraných křídel jí kape sliz a na každém má kresbu jako oko. Dívá se na tebe.",
+          "drips": [
+            {
+              "x": 23,
+              "y": 92
+            },
+            {
+              "x": 32.5,
+              "y": 94
+            },
+            {
+              "x": 33,
+              "y": 83
+            },
+            {
+              "x": 55,
+              "y": 91
+            },
+            {
+              "x": 65,
+              "y": 92
+            },
+            {
+              "x": 76,
+              "y": 85
+            },
+            {
+              "x": 17.5,
+              "y": 67
+            },
+            {
+              "x": 84,
+              "y": 67
+            }
+          ],
+          "dripColor": "#8fb81c"
         },
         {
           "kind": "decor",
@@ -1508,7 +1703,13 @@ window.GAME_DATA = {
           "type": "fog",
           "intensity": 0.6
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_30.mp3",
+        "hash": "155v6xx",
+        "chars": 393,
+        "model": "eleven_v4"
+      }
     },
     "31": {
       "name": "Bažiny",
@@ -1573,13 +1774,19 @@ window.GAME_DATA = {
           "type": "fog",
           "intensity": 0.6
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_31.mp3",
+        "hash": "103syi6",
+        "chars": 190,
+        "model": "eleven_v4"
+      }
     },
     "32": {
       "name": "Mrtvé jezírko s letadlem",
       "image": "32locked.jpg",
       "music": "endless_night.mp3",
-      "description": "Stojíš u mrtvého jezírka. Před tebou leží opuštěné, zrezivělé letadlo, jehož trup je pokryt mechem. Křídla jsou poškozená a motor je nefunkční. Všude kolem jsou zbytky mrtvých stromů, jejich siluety se ztrácejí v mlze. Ale nejsi tu sám: kolem letadla se z bahna vynořují bažiňáci. Jeden u stromů, další na břehu a v mělčině se převaluje obří slizká žába.",
+      "description": "Stojíš u mrtvého jezírka. Před tebou leží opuštěné, zrezivělé letadlo, jehož trup je pokryt mechem. Křídla jsou poškozená a motor je nefunkční. Všude kolem jsou zbytky mrtvých stromů, jejich siluety se ztrácejí v mlze. Ale nejsi tu sám: kolem letadla se z bahna vynořují bažiňáci. Jeden u stromů, další na břehu a v mělčině se převaluje třetí – placatý a rozplizlý jako obří žába.",
       "objects": [
         {
           "id": "bublina",
@@ -1662,7 +1869,7 @@ window.GAME_DATA = {
           "w": 215,
           "flip": true,
           "className": "breathe m-twitch ground enemy",
-          "hint": "Z mělčiny se vynořila obří bažinná žába. Sliz z ní kape zpátky do jezírka. Radši k ní nechoď blíž."
+          "hint": "Z mělčiny se vynořil další bažiňák – placatější, rozplizlý, s tlamou plnou zubů. Sliz z něj kape zpátky do jezírka. Radši k němu nechoď blíž."
         }
       ],
       "exits": [
@@ -1697,7 +1904,13 @@ window.GAME_DATA = {
           "type": "fog",
           "intensity": 0.6
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_32.mp3",
+        "hash": "vjl3b7",
+        "chars": 380,
+        "model": "eleven_v4"
+      }
     },
     "33": {
       "name": "Uvnitř letadla",
@@ -1781,6 +1994,20 @@ window.GAME_DATA = {
         {
           "type": "motes",
           "intensity": 0.8
+        }
+      ],
+      "voice": {
+        "file": "room_33.mp3",
+        "hash": "1ooaad5",
+        "chars": 131,
+        "model": "eleven_v4"
+      },
+      "voiceAlt": [
+        {
+          "file": "room_33_uq5tp3.mp3",
+          "hash": "uq5tp3",
+          "chars": 86,
+          "model": "eleven_v4"
         }
       ]
     },
@@ -1889,7 +2116,13 @@ window.GAME_DATA = {
           "type": "fallout",
           "intensity": 0.4
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_34.mp3",
+        "hash": "11i6drj",
+        "chars": 271,
+        "model": "eleven_v4"
+      }
     },
     "40": {
       "name": "Východní cesta",
@@ -1940,7 +2173,13 @@ window.GAME_DATA = {
           "type": "dust",
           "intensity": 0.7
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_40.mp3",
+        "hash": "1nbjmnx",
+        "chars": 325,
+        "model": "eleven_v4"
+      }
     },
     "41": {
       "name": "Klikatá cesta",
@@ -1986,7 +2225,13 @@ window.GAME_DATA = {
           "type": "dust",
           "intensity": 0.7
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_41.mp3",
+        "hash": "aohury",
+        "chars": 133,
+        "model": "eleven_v4"
+      }
     },
     "42": {
       "name": "Konec cesty",
@@ -2045,7 +2290,13 @@ window.GAME_DATA = {
           "type": "swarm",
           "intensity": 1
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_42.mp3",
+        "hash": "124tzam",
+        "chars": 216,
+        "model": "eleven_v4"
+      }
     },
     "43": {
       "name": "Stavba v dálce",
@@ -2092,7 +2343,13 @@ window.GAME_DATA = {
           "type": "dust",
           "intensity": 0.7
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_43.mp3",
+        "hash": "1otv8n9",
+        "chars": 134,
+        "model": "eleven_v4"
+      }
     },
     "44": {
       "name": "Před bunkrem",
@@ -2133,7 +2390,13 @@ window.GAME_DATA = {
           "type": "dust",
           "intensity": 0.7
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_44.mp3",
+        "hash": "3o07wm",
+        "chars": 144,
+        "model": "eleven_v4"
+      }
     },
     "45": {
       "name": "Vstupní hala bunkru",
@@ -2166,7 +2429,13 @@ window.GAME_DATA = {
           "type": "electric",
           "intensity": 0.8
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_45.mp3",
+        "hash": "12c9g16",
+        "chars": 145,
+        "model": "eleven_v4"
+      }
     },
     "46": {
       "name": "Dveře bunkru",
@@ -2199,6 +2468,20 @@ window.GAME_DATA = {
         {
           "type": "electric",
           "intensity": 0.6
+        }
+      ],
+      "voice": {
+        "file": "room_46.mp3",
+        "hash": "tzedqk",
+        "chars": 140,
+        "model": "eleven_v4"
+      },
+      "voiceAlt": [
+        {
+          "file": "room_46_1q0tx1b.mp3",
+          "hash": "1q0tx1b",
+          "chars": 50,
+          "model": "eleven_v4"
         }
       ]
     },
@@ -2288,6 +2571,20 @@ window.GAME_DATA = {
         {
           "type": "dust",
           "intensity": 0.7
+        }
+      ],
+      "voice": {
+        "file": "room_47.mp3",
+        "hash": "13xsbvq",
+        "chars": 89,
+        "model": "eleven_v4"
+      },
+      "voiceAlt": [
+        {
+          "file": "room_47_1ed3us7.mp3",
+          "hash": "1ed3us7",
+          "chars": 47,
+          "model": "eleven_v4"
         }
       ]
     },
@@ -2427,7 +2724,21 @@ window.GAME_DATA = {
       "map": {
         "x": 1860,
         "y": 920
-      }
+      },
+      "voice": {
+        "file": "room_48.mp3",
+        "hash": "4hcxm",
+        "chars": 174,
+        "model": "eleven_v4"
+      },
+      "voiceAlt": [
+        {
+          "file": "room_48_nwabgs.mp3",
+          "hash": "nwabgs",
+          "chars": 79,
+          "model": "eleven_v4"
+        }
+      ]
     },
     "50": {
       "name": "Západ – lávové peklo",
@@ -2460,7 +2771,13 @@ window.GAME_DATA = {
           "type": "redash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_50.mp3",
+        "hash": "148r2l6",
+        "chars": 331,
+        "model": "eleven_v4"
+      }
     },
     "51": {
       "name": "Zbytky silnice",
@@ -2516,7 +2833,13 @@ window.GAME_DATA = {
           "type": "redash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_51.mp3",
+        "hash": "v6f9vn",
+        "chars": 177,
+        "model": "eleven_v4"
+      }
     },
     "52": {
       "name": "Vraky u silnice",
@@ -2567,7 +2890,13 @@ window.GAME_DATA = {
           "type": "redash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_52.mp3",
+        "hash": "m509ly",
+        "chars": 89,
+        "model": "eleven_v4"
+      }
     },
     "53": {
       "name": "Lávová řeka",
@@ -2650,7 +2979,13 @@ window.GAME_DATA = {
           "type": "redash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_53.mp3",
+        "hash": "1gzm910",
+        "chars": 220,
+        "model": "eleven_v4"
+      }
     },
     "54": {
       "name": "Stezka mezi skalami",
@@ -2756,7 +3091,13 @@ window.GAME_DATA = {
           "type": "redash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_54.mp3",
+        "hash": "p8bzfs",
+        "chars": 182,
+        "model": "eleven_v4"
+      }
     },
     "55": {
       "name": "Mordor",
@@ -2798,7 +3139,13 @@ window.GAME_DATA = {
           "type": "redash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_55.mp3",
+        "hash": "5wibn3",
+        "chars": 60,
+        "model": "eleven_v4"
+      }
     },
     "56": {
       "name": "Lávový brouk",
@@ -2851,7 +3198,13 @@ window.GAME_DATA = {
           "type": "redash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_56.mp3",
+        "hash": "1v06au5",
+        "chars": 139,
+        "model": "eleven_v4"
+      }
     },
     "57": {
       "name": "Obří pavouk",
@@ -2915,6 +3268,20 @@ window.GAME_DATA = {
           "type": "redash",
           "intensity": 0.5
         }
+      ],
+      "voice": {
+        "file": "room_57.mp3",
+        "hash": "44ktbs",
+        "chars": 267,
+        "model": "eleven_v4"
+      },
+      "voiceAlt": [
+        {
+          "file": "room_57_18b8011.mp3",
+          "hash": "18b8011",
+          "chars": 150,
+          "model": "eleven_v4"
+        }
       ]
     },
     "58": {
@@ -2957,7 +3324,13 @@ window.GAME_DATA = {
           "type": "redash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_58.mp3",
+        "hash": "8z0cwo",
+        "chars": 49,
+        "model": "eleven_v4"
+      }
     },
     "59": {
       "name": "Strážný robot",
@@ -3009,7 +3382,13 @@ window.GAME_DATA = {
           "type": "redash",
           "intensity": 0.5
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_59.mp3",
+        "hash": "offzlh",
+        "chars": 143,
+        "model": "eleven_v4"
+      }
     },
     "60": {
       "name": "Koridor bunkru",
@@ -3177,7 +3556,13 @@ window.GAME_DATA = {
           "type": "flicker",
           "intensity": 1
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_60.mp3",
+        "hash": "1u0k80v",
+        "chars": 318,
+        "model": "eleven_v4"
+      }
     },
     "61": {
       "name": "Ubikace",
@@ -3261,7 +3646,13 @@ window.GAME_DATA = {
           "type": "flicker",
           "intensity": 0.6
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_61.mp3",
+        "hash": "1e3mhqe",
+        "chars": 323,
+        "model": "eleven_v4"
+      }
     },
     "62": {
       "name": "Sklad potravin",
@@ -3368,7 +3759,13 @@ window.GAME_DATA = {
           "type": "flicker",
           "intensity": 0.8
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_62.mp3",
+        "hash": "s7sv3r",
+        "chars": 290,
+        "model": "eleven_v4"
+      }
     },
     "63": {
       "name": "Společenská místnost",
@@ -3453,7 +3850,13 @@ window.GAME_DATA = {
           "type": "flicker",
           "intensity": 0.7
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_63.mp3",
+        "hash": "18p3ajh",
+        "chars": 260,
+        "model": "eleven_v4"
+      }
     },
     "64": {
       "name": "Technická místnost",
@@ -3683,7 +4086,13 @@ window.GAME_DATA = {
           "type": "flicker",
           "intensity": 1.4
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_64.mp3",
+        "hash": "vezyao",
+        "chars": 384,
+        "model": "eleven_v4"
+      }
     },
     "65": {
       "name": "Konec koridoru (kudlanka)",
@@ -3846,6 +4255,44 @@ window.GAME_DATA = {
             }
           ]
         }
+      ],
+      "voice": {
+        "file": "room_65.mp3",
+        "hash": "176olgs",
+        "chars": 261,
+        "model": "eleven_v4"
+      },
+      "voiceAlt": [
+        {
+          "file": "room_65_1azmb4w.mp3",
+          "hash": "1azmb4w",
+          "chars": 109,
+          "model": "eleven_v4"
+        },
+        {
+          "file": "room_65_1xmwrix.mp3",
+          "hash": "1xmwrix",
+          "chars": 124,
+          "model": "eleven_v4"
+        },
+        {
+          "file": "room_65_iehwi3.mp3",
+          "hash": "iehwi3",
+          "chars": 119,
+          "model": "eleven_v4"
+        },
+        {
+          "file": "room_65_1uelwnv.mp3",
+          "hash": "1uelwnv",
+          "chars": 109,
+          "model": "eleven_v4"
+        },
+        {
+          "file": "room_65_5jjyyl.mp3",
+          "hash": "5jjyyl",
+          "chars": 118,
+          "model": "eleven_v4"
+        }
       ]
     },
     "66": {
@@ -3991,7 +4438,13 @@ window.GAME_DATA = {
           "type": "flicker",
           "intensity": 1.6
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_66.mp3",
+        "hash": "von9hx",
+        "chars": 192,
+        "model": "eleven_v4"
+      }
     },
     "67": {
       "name": "Hnízdo Matky",
@@ -4116,7 +4569,13 @@ window.GAME_DATA = {
           "type": "fog",
           "intensity": 0.3
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_67.mp3",
+        "hash": "onnqj5",
+        "chars": 260,
+        "model": "eleven_v4"
+      }
     },
     "70": {
       "name": "Robot u jeskyně",
@@ -4151,7 +4610,21 @@ window.GAME_DATA = {
       "map": {
         "x": 2580,
         "y": 1160
-      }
+      },
+      "voice": {
+        "file": "room_70.mp3",
+        "hash": "k975f7",
+        "chars": 104,
+        "model": "eleven_v4"
+      },
+      "voiceAlt": [
+        {
+          "file": "room_70_ag9tgu.mp3",
+          "hash": "ag9tgu",
+          "chars": 60,
+          "model": "eleven_v4"
+        }
+      ]
     },
     "71": {
       "name": "Temná jeskyně",
@@ -4253,7 +4726,21 @@ window.GAME_DATA = {
       "map": {
         "x": 2760,
         "y": 1160
-      }
+      },
+      "voice": {
+        "file": "room_71.mp3",
+        "hash": "1c17f3i",
+        "chars": 77,
+        "model": "eleven_v4"
+      },
+      "voiceAlt": [
+        {
+          "file": "room_71_99b9j5.mp3",
+          "hash": "99b9j5",
+          "chars": 51,
+          "model": "eleven_v4"
+        }
+      ]
     },
     "72": {
       "name": "Koridor laboratoře",
@@ -4296,6 +4783,12 @@ window.GAME_DATA = {
       "map": {
         "x": 2940,
         "y": 1160
+      },
+      "voice": {
+        "file": "room_72.mp3",
+        "hash": "15pa9lm",
+        "chars": 123,
+        "model": "eleven_v4"
       }
     },
     "73": {
@@ -4430,7 +4923,13 @@ window.GAME_DATA = {
           "type": "flicker",
           "intensity": 0.4
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_73.mp3",
+        "hash": "1wd87ff",
+        "chars": 261,
+        "model": "eleven_v4"
+      }
     },
     "74": {
       "name": "Robotická laboratoř",
@@ -4468,7 +4967,13 @@ window.GAME_DATA = {
           "type": "flicker",
           "intensity": 0.6
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_74.mp3",
+        "hash": "1b2410o",
+        "chars": 146,
+        "model": "eleven_v4"
+      }
     },
     "75": {
       "name": "Kvantový sál",
@@ -4519,7 +5024,21 @@ window.GAME_DATA = {
       "map": {
         "x": 3120,
         "y": 1200
-      }
+      },
+      "voice": {
+        "file": "room_75.mp3",
+        "hash": "d2dn8y",
+        "chars": 104,
+        "model": "eleven_v4"
+      },
+      "voiceAlt": [
+        {
+          "file": "room_75_1m9jhxo.mp3",
+          "hash": "1m9jhxo",
+          "chars": 105,
+          "model": "eleven_v4"
+        }
+      ]
     },
     "76": {
       "name": "Laboratoř lidského mozku",
@@ -4575,6 +5094,12 @@ window.GAME_DATA = {
       "map": {
         "x": 3120,
         "y": 1320
+      },
+      "voice": {
+        "file": "room_76.mp3",
+        "hash": "1rp9cnc",
+        "chars": 113,
+        "model": "eleven_v4"
       }
     },
     "77": {
@@ -4647,7 +5172,13 @@ window.GAME_DATA = {
           "type": "electric",
           "intensity": 1
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_77.mp3",
+        "hash": "1higqxs",
+        "chars": 135,
+        "model": "eleven_v4"
+      }
     },
     "98": {
       "name": "Stará kancelář",
@@ -4698,7 +5229,13 @@ window.GAME_DATA = {
           "type": "motes",
           "intensity": 0.6
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_98.mp3",
+        "hash": "2g0u4k",
+        "chars": 129,
+        "model": "eleven_v4"
+      }
     },
     "99": {
       "name": "Erebus (terminál)",
@@ -4827,7 +5364,13 @@ window.GAME_DATA = {
           "type": "glitch",
           "intensity": 0.6
         }
-      ]
+      ],
+      "voice": {
+        "file": "room_99.mp3",
+        "hash": "1rrw8iv",
+        "chars": 82,
+        "model": "eleven_v4"
+      }
     },
     "100": {
       "name": "Konec hry (smrt)",
@@ -4858,6 +5401,12 @@ window.GAME_DATA = {
       "map": {
         "x": 60,
         "y": 1260
+      },
+      "voice": {
+        "file": "room_100.mp3",
+        "hash": "1nxg7ow",
+        "chars": 118,
+        "model": "eleven_v4"
       }
     }
   },

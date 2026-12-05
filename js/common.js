@@ -126,10 +126,22 @@
       sp = document.createElement('div'); sp.className = 'sparks';
       for (let i = 0; i < 14; i++) { const k = document.createElement('i'), R = Math.random;
         k.style.left = (8 + R() * 84).toFixed(1) + '%'; k.style.setProperty('--b0', (R() * 30).toFixed(1) + '%');
-        k.style.setProperty('--sz', (0.4 + R() * 0.45).toFixed(2) + 'cqw'); k.style.setProperty('--d', (2.2 + R() * 2.4).toFixed(2) + 's');
+        k.style.setProperty('--sz', (0.55 + R() * 0.55).toFixed(2) + 'cqw'); k.style.setProperty('--d', (2.2 + R() * 2.4).toFixed(2) + 's');
         k.style.setProperty('--dx', ((R() - .5) * 2.5).toFixed(2) + 'cqw'); k.style.setProperty('--b1', (65 + R() * 40).toFixed(1) + '%');
         k.style.animationDelay = (-R() * 4.6).toFixed(2) + 's'; sp.appendChild(k); }
       el.appendChild(sp);
+    }
+    // Kapky (sliz, krev…): o.drips = [{ x, y }] v % obrázku – odsud se tvoří kapky a padají dolů; o.dripColor
+    const drips = (o.drips || []).filter(d => d && d.x != null);
+    let dw = el.querySelector(':scope > .drips');
+    if (!drips.length) { if (dw) dw.remove(); }
+    else {
+      if (!dw) { dw = document.createElement('div'); dw.className = 'drips'; el.appendChild(dw); }
+      dw.innerHTML = ''; dw.style.setProperty('--dc', o.dripColor || '#c8e03a');
+      drips.forEach(d => { const k = document.createElement('i'), R = Math.random;
+        k.style.left = d.x + '%'; k.style.top = d.y + '%';
+        k.style.setProperty('--d', (2.4 + R() * 2.6).toFixed(2) + 's'); k.style.setProperty('--fall', (8 + R() * 10).toFixed(1) + 'cqw');
+        k.style.animationDelay = (-R() * 5).toFixed(2) + 's'; dw.appendChild(k); });
     }
     if (moving && !el._phase) {
       el._phase = (-Math.random() * 12).toFixed(2) + 's';

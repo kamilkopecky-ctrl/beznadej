@@ -286,6 +286,7 @@ window.GAME_ASSETS = {
   "lahvicka.mp3",
   "lavabeetle.mp3",
   "martinuv_denik.mp3",
+  "mura.mp3",
   "opendoor.mp3",
   "radio_sever.mp3",
   "raven.mp3",
