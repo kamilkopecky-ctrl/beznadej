@@ -1589,7 +1589,7 @@ window.GAME_DATA = {
       "name": "Severní cesta",
       "image": "30.jpg",
       "music": "endless_night.mp3",
-      "description": "Severní cesta se proměnila v děsivou krajinu plnou toxického odpadu. Voda v kanálech se postupně mění v kyselinu, která je pro člověka smrtelně nebezpečná. Kolem jsou rezavé nádrže a potrubí, z nichž unikají nebezpečné látky. A přesto tu něco žije: nad kanálem krouží obří můra se slizem na rozedraných křídlech a v rákosí na břehu stojí strašilka, vysoká jako člověk a tenká jako suchá větev.",
+      "description": "Severní cesta se proměnila v děsivou krajinu plnou toxického odpadu. Voda v kanálech se postupně mění v kyselinu, která je pro člověka smrtelně nebezpečná. Kolem jsou rezavé nádrže a potrubí, z nichž unikají nebezpečné látky. A přesto tu něco žije: nad kanálem krouží obří můra se slizem na rozedraných křídlech a na břehu číhá přikrčená strašilka, dlouhá jako člověk a tenká jako suchá větev.",
       "objects": [
         {
           "kind": "decor",
@@ -1669,13 +1669,13 @@ window.GAME_DATA = {
         {
           "kind": "decor",
           "id": "strasilka",
-          "image": "strasilka.png",
-          "x": 1088,
-          "y": 168,
-          "w": 128,
+          "image": "strasilka_plazici.png",
+          "x": 960,
+          "y": 420,
+          "w": 340,
           "className": "breathe ground enemy",
           "hoverSound": "kudlanka.mp3",
-          "hint": "V rákosí stojí strašilka vysoká jako člověk. Tenká jako suchá větev, jen ta tykadla se pořád pohybují. Kdyby se nehýbala, ani by sis jí nevšiml."
+          "hint": "Na břehu číhá přikrčená strašilka, dlouhá jako člověk. Tenká jako suchá větev, jen tykadla se pořád pohybují. Čeká, co vyleze z vody… nebo kdo přijde po cestě."
         }
       ],
       "exits": [
@@ -1706,7 +1706,7 @@ window.GAME_DATA = {
       ],
       "voice": {
         "file": "room_30.mp3",
-        "hash": "155v6xx",
+        "hash": "n0xc30",
         "chars": 393,
         "model": "eleven_v4"
       }
