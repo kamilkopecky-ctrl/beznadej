@@ -3110,10 +3110,10 @@ window.GAME_DATA = {
       }
     },
     "55": {
-      "name": "Mordor",
+      "name": "Popelavá pláň",
       "image": "55.jpg",
       "music": "endless_night.mp3",
-      "description": "Skutečný Mordor, jaká je asi šance, že by zde přežil člověk?",
+      "description": "Popelavá pláň. Skutečné peklo na zemi – jaká je asi šance, že by tu přežil člověk?",
       "objects": [
         {
           "id": "jiskry3",
@@ -3152,8 +3152,8 @@ window.GAME_DATA = {
       ],
       "voice": {
         "file": "room_55.mp3",
-        "hash": "5wibn3",
-        "chars": 60,
+        "hash": "1uerxp5",
+        "chars": 82,
         "model": "eleven_v4"
       }
     },
@@ -3186,7 +3186,7 @@ window.GAME_DATA = {
       "exits": [
         {
           "id": "e1",
-          "label": "VRÁTIT SE DO MORDORU",
+          "label": "VRÁTIT SE NA POPELAVOU PLÁŇ",
           "to": "55"
         },
         {
@@ -6242,11 +6242,6 @@ window.GAME_DATA = {
             {
               "do": "giveItem",
               "item": "feromon"
-            },
-            {
-              "do": "setFlag",
-              "flag": "feromonHotov",
-              "value": true
             },
             {
               "do": "setHint",

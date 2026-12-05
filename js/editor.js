@@ -781,12 +781,14 @@
     if (kind === 'text') look.push(UI.field('Text', UI.html(o, 'text', { rows: 4 })));
     if (kind === 'text') {
       const GS = [['', 'Panel (černý rámeček)'], ['g-red', 'Sprej – rudý'], ['g-white', 'Sprej – bílý'], ['g-yellow', 'Sprej – žlutý'], ['g-green', 'Sprej – jedovatě zelený'], ['g-black', 'Sprej – černý'], ['g-chalk', 'Křída / uhel (ručně psané)']];
-      const cur = (o.className || '').split(/s+/);
+      const cur = (o.className || '').split(/\s+/);
       const st = { v: (GS.find(g => g[0] && cur.includes(g[0])) || [''])[0] };
       look.push(UI.field('Styl nápisu', UI.select(st, 'v', GS.filter(g => g[0]), { empty: GS[0][1], onChange: v => {
         const c = cur.filter(x => x && x !== 'graffiti' && !GS.some(g => g[0] === x)); if (v) c.push('graffiti', v);
         if (c.length) o.className = c.join(' '); else delete o.className; reRender(); renderInspector(); } }),
         'Sprej / křída = nápis přímo na zdi. Velikost písma řídí šířka objektu, náklon „Otočení“, sílu „Průhlednost“.'));
+      look.push(UI.field('Velikost písma (×)', UI.num(o, 'fs', { min: 0.3, max: 4, step: 0.05, onInput: () => reRender() }),
+        'Násobek velikosti písma u nápisu na zdi (1 = podle šířky objektu). Prázdné = 1.'));
     }
     if (kind === 'light') {
       const L = o.light = o.light || { color: '#ffb347', top: [30, 70], intensity: 0.55, flicker: true };
@@ -918,6 +920,17 @@
         };
         drawEyes();
         out.push(UI.card('👁️ Svítící oči', 'Barevné svítící oči – hodí se hlavně pro černobílé příšery. Pozice středu a velikost v % šířky obrázku.', eyesBox));
+        const drBox = h('div');
+        const drawDrips = () => {
+          drBox.innerHTML = '';
+          (o.drips || []).forEach((d, i) => drBox.append(h('div', { class: 'row4' },
+            UI.field('X %', UI.num(d, 'x', { min: 0, max: 100, onInput: () => reRender() })), UI.field('Y %', UI.num(d, 'y', { min: 0, max: 100, onInput: () => reRender() })),
+            h('button', { class: 'icon', title: 'Odebrat kapku', onclick: () => { o.drips.splice(i, 1); if (!o.drips.length) { delete o.drips; delete o.dripColor; } changed(); reRender(); drawDrips(); } }, '✕'))));
+          if ((o.drips || []).length) drBox.append(UI.field('Barva kapek', h('input', { type: 'color', value: o.dripColor || '#c8e03a', oninput: ev => { o.dripColor = ev.target.value; changed(); reRender(); } })));
+          drBox.append(h('button', { class: 'small', onclick: () => { (o.drips = o.drips || []).push({ x: 50, y: 90 }); changed(); reRender(); drawDrips(); } }, '＋ přidat místo, odkud kape'));
+        };
+        drawDrips();
+        out.push(UI.card('💧 Kapky (sliz, krev…)', 'Místa na obrázku (v % šířky a výšky), kde se tvoří kapky a padají dolů – třeba konce křídel nebo tlama.', drBox));
         const frBox = h('div');
         const drawFrames = () => {
           frBox.innerHTML = '';

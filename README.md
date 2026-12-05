@@ -91,9 +91,19 @@ a vložit ji jako další obrázek s vlastním pohybem.
 
 Volba **Stín na zemi** (u obrázku v editoru → „Chování“) dá pod příšeru měkký stín, takže nevypadá nalepená na scénu.
 
-**Nápisy na zdech:** přidej objekt typu Text a v „Styl nápisu“ vyber sprej (rudý, bílý, žlutý, zelený, černý) nebo křídu. Velikost písma se řídí šířkou objektu, náklon polem „Otočení“, sytost „Průhledností“. Zalomení řádku je `<br>`. Font Rubik Wet Paint se načítá z Google Fonts.
+**Nápisy na zdech:** přidej objekt typu Text a v „Styl nápisu“ vyber sprej (rudý, bílý, žlutý, zelený, černý) nebo křídu. Velikost písma se řídí šířkou objektu, doladit ji jde polem „Velikost písma (×)“, náklon polem „Otočení“, sytost „Průhledností“. Zalomení řádku je `<br>`. Font Rubik Wet Paint se načítá z Google Fonts. Ve městě jsou nápisy už přímo v pozadích (banka, knihovna, zastávka, nemocnice, ulička) – na nich je jen neviditelná klikací plocha s hláškou.
 
-**Pohyblivé díly:** u obrázku tvora (karta „🦋 Pohyblivé díly“) přidáš vrstvu – křídla, hlavu nebo nohu – se stejným plátnem jako tělo. Díl se hýbe kolem „kloubu“ (bod v % obrázku): mávání, kývání, kopnutí nebo kmitání. Tělo musí být bez toho dílu (dokreslené místo pod ním). Takhle animovaná je vosa (33), kudlanka (65) a kobylka (42).
+**Pohyblivé díly:** u obrázku tvora (karta „🦋 Pohyblivé díly“) přidáš vrstvu – křídla, hlavu nebo nohu – se stejným plátnem jako tělo. Díl se hýbe kolem „kloubu“ (bod v % obrázku): mávání, mávání do stran (křídla zepředu), kývání, kopnutí nebo kmitání. Tělo musí být bez toho dílu (dokreslené místo pod ním). Zaškrtnutím „díl je ZA tělem“ se díl vykreslí pod tělo (křídla můry). Takhle animovaná je vosa (33), kudlanka (65), kobylka (42) a můra (30).
+
+**Nepřítel:** přepínač „Nepřítel“ (třída `enemy`) – přes tvora stoupají rudé jiskry, aby si ho hráč všiml.
+
+**Svítící oči** (karta „👁️ Svítící oči“): barevné body se září, hodí se pro černobílé příšery. Občas mrknou.
+
+**Kapky** (karta „💧 Kapky“): místa v % obrázku, odkud kape sliz (nebo krev – barva jde změnit). Můra v místnosti 30.
+
+**Fáze** (karta „🎞️ Fáze“): další snímky k hlavnímu obrázku (tlama zavřená → pootevřená → otevřená, hlava dole → výš → nejvýš). Hra je občas přehraje tam a zpátky. Snímky musí mít stejné plátno a tvora na stejném místě. Bestie v místnostech 40 a 47.
+
+**Stín na zemi:** přepínač „Stín na zemi“ (třída `ground`) – tmavá elipsa pod nohama.
 
 Akce **🫨 Škubnutí / výpad objektu**: příšera se jednou vymrští a vrátí zpět (např. po kliknutí cvakne klepety).
 Dává se do pravidla „Po kliknutí“ spolu se zvukem a zprávou – viz obrněný brouk v místnosti 54.
