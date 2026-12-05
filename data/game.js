@@ -220,16 +220,13 @@ window.GAME_DATA = {
       "description": "Toto bývala banka, symbol slávy a bohatství. Teď jsou z ní jen ruiny. Celá stavba vypadá, že se každou chvíli zřítí k zemi. Nedaleko od banky stojí tramvajová zastávka, třeba tam najdeme nějaké odpovědi.",
       "objects": [
         {
-          "kind": "text",
           "id": "napisBanka",
-          "text": "Peníze se<br>nedají jíst",
-          "className": "graffiti g-white",
-          "x": 498,
-          "y": 420,
-          "w": 120,
-          "rotate": -2,
-          "hint": "PENÍZE SE NEDAJÍ JÍST. Když se zhroutila úroda, byly bankovky k ničemu.",
-          "fs": 1.6
+          "kind": "hotspot",
+          "x": 1005,
+          "y": 350,
+          "w": 210,
+          "h": 95,
+          "hint": "PENÍZE SE NEDAJÍ JÍST. Když se zhroutila úroda, byly bankovky k ničemu."
         },
         {
           "id": "banka",
