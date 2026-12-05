@@ -266,6 +266,8 @@ window.GAME_ASSETS = {
   "baterie.mp3",
   "bazinak_kvak.mp3",
   "booksimple.mp3",
+  "brouk_obrneny.mp3",
+  "brouk_pancir.mp3",
   "bzuceni.mp3",
   "chapadla.mp3",
   "chrapani.mp3",

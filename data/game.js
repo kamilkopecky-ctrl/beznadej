@@ -2040,7 +2040,7 @@ window.GAME_DATA = {
           "y": 540,
           "w": 330,
           "className": "breathe m-crawl ground enemy",
-          "hoverSound": "kudlanka.mp3",
+          "hoverSound": "brouk_pancir.mp3",
           "hint": "Pancéřovaný brouk velký jako tank. Rudé oči, klepeta jako kleště. Pomalu se plazí mezi kameny – zatím o tobě neví.",
           "head": {
             "x": 22,
@@ -2657,7 +2657,7 @@ window.GAME_DATA = {
         {
           "kind": "decor",
           "className": "breathe shade m-crawl ground enemy",
-          "hoverSound": "lavabeetle.mp3",
+          "hoverSound": "brouk_obrneny.mp3",
           "id": "brouk",
           "image": "brouk_obrneny.png",
           "x": 540,
