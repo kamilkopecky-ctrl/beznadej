@@ -14,8 +14,8 @@
 /* stín na zemi pod příšerou (třída ground) */
 .obj.ground { isolation: isolate; }
 .obj.ground::before { content: ''; position: absolute; z-index: -1; pointer-events: none;
-  left: calc(50% - var(--gw, 46%)); width: calc(var(--gw, 46%) * 2); bottom: var(--gb, 12%); height: var(--gh, 34%); translate: 0 50%;
-  background: radial-gradient(closest-side, rgba(0,0,0,.85), rgba(0,0,0,.6) 40%, rgba(0,0,0,.22) 72%, transparent);
+  left: calc(50% - var(--gw, 50%)); width: calc(var(--gw, 50%) * 2); bottom: var(--gb, 2%); height: var(--gh, 20%); translate: 0 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.95), rgba(0,0,0,.82) 45%, rgba(0,0,0,.4) 75%, transparent);
   filter: blur(5px); }
 .obj.hotspot { border-radius: 50%; }
 .obj.gone { opacity: 0 !important; pointer-events: none; }
