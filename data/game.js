@@ -1697,7 +1697,7 @@ window.GAME_DATA = {
       "effects": [
         {
           "type": "fallout",
-          "intensity": 1.2
+          "intensity": 0.8
         },
         {
           "type": "fog",
@@ -1768,7 +1768,7 @@ window.GAME_DATA = {
       "effects": [
         {
           "type": "fallout",
-          "intensity": 1.2
+          "intensity": 0.8
         },
         {
           "type": "fog",
@@ -1898,7 +1898,7 @@ window.GAME_DATA = {
       "effects": [
         {
           "type": "fallout",
-          "intensity": 1.2
+          "intensity": 0.8
         },
         {
           "type": "fog",
@@ -2114,7 +2114,7 @@ window.GAME_DATA = {
         },
         {
           "type": "fallout",
-          "intensity": 0.4
+          "intensity": 0.27
         }
       ],
       "voice": {
