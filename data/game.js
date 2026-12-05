@@ -118,16 +118,13 @@ window.GAME_DATA = {
       "description": "Nemocnice je v troskách a už dlouho nepřijímá pacienty. Před ní stojí opuštěná nefunkční sanitka.",
       "objects": [
         {
-          "kind": "text",
           "id": "napisNemocnice",
-          "text": "Žádné léky.<br>Žádné jídlo.",
-          "className": "graffiti g-white",
-          "x": 868,
-          "y": 440,
-          "w": 150,
-          "rotate": -3,
-          "hint": "Na zdi nemocnice někdo nasprejoval: ŽÁDNÉ LÉKY. ŽÁDNÉ JÍDLO. Hladomor tehdy přišel dřív než všechno ostatní.",
-          "fs": 1.45
+          "kind": "hotspot",
+          "x": 682,
+          "y": 680,
+          "w": 272,
+          "h": 110,
+          "hint": "Leták pohozený u sanitky: ŽÁDNÉ LÉKY, ŽÁDNÉ JÍDLO. Hladomor tehdy přišel dřív než všechno ostatní."
         }
       ],
       "exits": [
@@ -279,16 +276,13 @@ window.GAME_DATA = {
       "description": "Tramvaje propojovaly všechny části města a tvořily páteř dopravy, teď tu rezaví. V okolí je naprostý klid.",
       "objects": [
         {
-          "kind": "text",
           "id": "napisZastavka",
-          "text": "Po setmění<br>nevycházej!",
-          "className": "graffiti g-white",
-          "x": 18,
-          "y": 385,
-          "w": 160,
-          "rotate": -3,
-          "hint": "PO SETMĚNÍ NEVYCHÁZEJ! Varování pro přeživší. Před čím se ve tmě schovávali?",
-          "fs": 1.35
+          "kind": "hotspot",
+          "x": 662,
+          "y": 648,
+          "w": 246,
+          "h": 142,
+          "hint": "Na kolejích leží roztržený plakát: PO SETMĚNÍ NEVYCHÁZET. Pod nápisem je silueta kudlanky. Že by varování před něčím, co loví ve tmě?"
         },
         {
           "kind": "decor",
@@ -304,10 +298,10 @@ window.GAME_DATA = {
         {
           "id": "tramvaj",
           "kind": "hotspot",
-          "x": 395,
-          "y": 248,
-          "w": 338,
-          "h": 338,
+          "x": 380,
+          "y": 205,
+          "w": 425,
+          "h": 430,
           "hint": "Tramvaj, šalina, električka... ovšem nefunkční a notně prorezavělá."
         }
       ],
