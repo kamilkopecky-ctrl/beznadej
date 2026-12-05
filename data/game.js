@@ -67,7 +67,7 @@ window.GAME_DATA = {
           "y": 560,
           "w": 300,
           "className": "ground",
-          "hint": "Kostra opřená o trosky, lebku zvrácenou k nebi. Kolik lidí tu umřelo hlady ještě dřív, než přišel Roj?"
+          "hint": "Kostra opřená o trosky, lebku zvrácenou k nebi. Žádná zranění, jen kůže a kosti… Umřel tu snad hlady?"
         },
         {
           "id": "auto",
@@ -287,7 +287,7 @@ window.GAME_DATA = {
           "y": 200,
           "w": 320,
           "rotate": -6,
-          "hint": "PO SETMĚNÍ NEVYCHÁZEJ! Varování pro přeživší – v noci loví Roj."
+          "hint": "PO SETMĚNÍ NEVYCHÁZEJ! Varování pro přeživší. Před čím se ve tmě schovávali?"
         },
         {
           "kind": "decor",
@@ -1024,7 +1024,7 @@ window.GAME_DATA = {
           "y": 560,
           "w": 500,
           "rotate": -3,
-          "hint": "AI NÁS NAKRMÍ? NE. ROJ NÁS SEŽERE. Někdo přepsal starý vládní slogan."
+          "hint": "AI NÁS NAKRMÍ? NE. ROJ NÁS SEŽERE. Někdo přepsal starý vládní slogan. Jaký roj?"
         },
         {
           "kind": "decor",
