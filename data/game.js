@@ -2139,7 +2139,7 @@ window.GAME_DATA = {
           "w": 190,
           "className": "breathe m-twitch ground enemy",
           "hoverSound": "vrceni2.mp3",
-          "hint": "V dálce se mezi kameny přikrčila zubatá bestie a hlodá nějakou kost. Dál na západ jich bude víc…"
+          "hint": "V dálce se mezi kameny přikrčila zubatá bestie a hlodá nějakou kost. Dál na východ jich bude víc…"
         },
         {
           "id": "mrtvaKudlanka",
