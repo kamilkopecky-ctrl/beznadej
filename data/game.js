@@ -2155,7 +2155,7 @@ window.GAME_DATA = {
       "exits": [
         {
           "id": "e1",
-          "label": "VRÁTIT SE NA ROZCESTÍ V PUSTINĚ",
+          "label": "VRÁTIT SE NA ZÁPAD, NA ROZCESTÍ",
           "to": "21"
         },
         {
@@ -2202,12 +2202,12 @@ window.GAME_DATA = {
       "exits": [
         {
           "id": "e1",
-          "label": "VRÁTIT SE NA VÝCHODNÍ CESTU POUŠTÍ",
+          "label": "VRÁTIT SE ZPĚT NA ZÁPAD",
           "to": "40"
         },
         {
           "id": "e2",
-          "label": "DÁLE NA VÝCHOD",
+          "label": "POKRAČOVAT DÁL NA VÝCHOD",
           "to": "42"
         },
         {
@@ -2268,7 +2268,7 @@ window.GAME_DATA = {
       "exits": [
         {
           "id": "e1",
-          "label": "VRÁTIT SE NA KLIKATOU CESTU",
+          "label": "VRÁTIT SE NA ZÁPAD, NA KLIKATOU CESTU",
           "to": "41"
         },
         {
@@ -2543,7 +2543,7 @@ window.GAME_DATA = {
       "exits": [
         {
           "id": "e1",
-          "label": "VRÁTIT SE NA KLIKATOU CESTU",
+          "label": "VRÁTIT SE NA SEVER, NA KLIKATOU CESTU",
           "to": "41"
         },
         {
