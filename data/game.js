@@ -708,7 +708,7 @@ window.GAME_DATA = {
       "name": "Policejní služebna",
       "image": "15.jpg",
       "music": "end_of_days3.mp3",
-      "description": "Běžná policejní místnost, mříže, stoly, stará nefunkční televize a spousta papírů. Už dlouho se tu neuklízelo.",
+      "description": "Běžná policejní místnost, mříže, stoly, stará nefunkční televize a spousta papírů. Už dlouho se tu neuklízelo. Ze stropu u okna visí slizký kokon a pomalu se houpe.",
       "objects": [
         {
           "id": "brouci",
@@ -717,6 +717,17 @@ window.GAME_DATA = {
           "x": 450,
           "y": 647,
           "w": 815
+        },
+        {
+          "id": "kokon",
+          "kind": "decor",
+          "image": "kokon_cb.png",
+          "x": 885,
+          "y": -60,
+          "w": 165,
+          "className": "m-sway",
+          "hoverSound": "chapadla.mp3",
+          "hint": "Z rozbitého podhledu visí slizký kokon. Vlákna se táhnou až k mřížím. Uvnitř se něco pohnulo… Kdo tu asi držel poslední službu?"
         }
       ],
       "exits": [
