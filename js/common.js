@@ -77,7 +77,7 @@
   B.decorate = function (el, o) {
     const cls = String(o.className || '');
     const moving = /\b(breathe|m-[a-z]+)\b/.test(cls) || o.head;
-    const imgs = () => el.querySelectorAll(':scope > img');
+    const imgs = () => el.querySelectorAll(':scope > img:not(.part)');
     let head = el.querySelector(':scope > img.head');
     if (o.head && o.image) {
       if (!head) { head = document.createElement('img'); head.className = 'head'; head.alt = ''; head.draggable = false; el.appendChild(head); }
@@ -87,10 +87,27 @@
       el.style.setProperty('--hpy', Math.min(100, y + ry * .8) + '%');
       el.classList.add('has-head');
     } else if (head) { head.remove(); el.classList.remove('has-head'); }
+    // Pohyblivé díly: samostatné vrstvy (křídla, hlava, noha) nad tělem, každá s vlastním pohybem.
+    // o.parts = [{ image, anim: 'flap'|'nod'|'kick'|'wiggle', px, py }]  (px/py = bod otáčení v % obrázku)
+    const parts = (o.parts || []).filter(p => p && p.image);
+    const wraps = el.querySelectorAll(':scope > .pw');
+    wraps.forEach((w, i) => { if (i >= parts.length) w.remove(); });
+    parts.forEach((p, i) => {
+      let w = el.querySelectorAll(':scope > .pw')[i];
+      if (!w) { w = document.createElement('div'); w.className = 'pw'; const im = document.createElement('img'); im.alt = ''; im.draggable = false; w.appendChild(im); el.appendChild(w); }
+      const im = w.firstChild;
+      im.className = 'part p-' + (p.anim || 'wiggle');
+      const u = B.paths.image(p.image); if (im.getAttribute('src') !== u) im.src = u;
+      im.style.setProperty('--px', (p.px != null ? p.px : 50) + '%');
+      im.style.setProperty('--py', (p.py != null ? p.py : 50) + '%');
+      im.style.animationDelay = (-Math.random() * 4).toFixed(2) + 's';
+    });
+    el.classList.toggle('has-parts', parts.length > 0);
     if (moving && !el._phase) {
       el._phase = (-Math.random() * 12).toFixed(2) + 's';
       el.style.animationDelay = el._phase;
     }
+    if (el._phase) el.querySelectorAll(':scope > .pw').forEach(w => { w.style.animationDelay = el._phase; });
     if (el._phase) imgs().forEach(im => { im.style.animationDelay = el._phase + ', ' + (-Math.random() * 6).toFixed(2) + 's'; });
   };
 

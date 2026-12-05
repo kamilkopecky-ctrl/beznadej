@@ -93,6 +93,8 @@ Volba **Stín na zemi** (u obrázku v editoru → „Chování“) dá pod pří
 
 **Nápisy na zdech:** přidej objekt typu Text a v „Styl nápisu“ vyber sprej (rudý, bílý, žlutý, zelený, černý) nebo křídu. Velikost písma se řídí šířkou objektu, náklon polem „Otočení“, sytost „Průhledností“. Zalomení řádku je `<br>`. Font Rubik Wet Paint se načítá z Google Fonts.
 
+**Pohyblivé díly:** u obrázku tvora (karta „🦋 Pohyblivé díly“) přidáš vrstvu – křídla, hlavu nebo nohu – se stejným plátnem jako tělo. Díl se hýbe kolem „kloubu“ (bod v % obrázku): mávání, kývání, kopnutí nebo kmitání. Tělo musí být bez toho dílu (dokreslené místo pod ním). Takhle animovaná je vosa (33), kudlanka (65) a kobylka (42).
+
 Akce **🫨 Škubnutí / výpad objektu**: příšera se jednou vymrští a vrátí zpět (např. po kliknutí cvakne klepety).
 Dává se do pravidla „Po kliknutí“ spolu se zvukem a zprávou – viz obrněný brouk v místnosti 54.
 

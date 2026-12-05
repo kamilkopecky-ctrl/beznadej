@@ -98,6 +98,22 @@
 @keyframes l-flicker {
   0% { opacity: 1; } 38% { opacity: .82; } 39% { opacity: 1; } 61% { opacity: .9; } 62% { opacity: .7; } 63% { opacity: 1; } 88% { opacity: .93; } 89% { opacity: 1; }
 }
+/* Pohyblivé díly tvorů (o.parts): vrstva přes tělo, otáčí se kolem --px/--py */
+.obj > .pw { position: absolute; inset: 0; pointer-events: none; }
+.obj.breathe > .pw { animation: bz-breathe 3.8s infinite ease-in-out; transform-origin: 50% 100%; }
+.obj.m-fly > .pw { animation: m-buzz .09s linear infinite alternate; }
+.obj.shade > .pw > img { filter: brightness(.58) saturate(.6) contrast(1.08); }
+.obj > .pw > img.part { display: block; width: 100%; transform-origin: var(--px, 50%) var(--py, 50%); }
+.obj > .pw > img.p-flap { animation: p-flap .11s ease-in-out infinite alternate; }
+@keyframes p-flap { from { scale: 1 1; } to { scale: 1 .55; } }
+.obj > .pw > img.p-nod { animation: p-nod 5.5s ease-in-out infinite; }
+@keyframes p-nod { 0%, 18% { rotate: 0deg; } 26% { rotate: -6deg; } 46% { rotate: -6deg; } 54% { rotate: 4deg; } 72% { rotate: 4deg; } 82%, 100% { rotate: 0deg; } }
+.obj > .pw > img.p-kick { animation: p-kick 4.2s ease-in-out infinite; }
+@keyframes p-kick { 0%, 78% { rotate: 0deg; } 83% { rotate: -9deg; } 88% { rotate: 2deg; } 93%, 100% { rotate: 0deg; } }
+.obj > .pw > img.p-wiggle { animation: p-wiggle 1.6s ease-in-out infinite alternate; }
+@keyframes p-wiggle { from { rotate: -3deg; } to { rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) { .obj > .pw, .obj > .pw > img.part { animation: none !important; } }
+
 @media (prefers-reduced-motion: reduce) { .obj.kind-light.flicker { animation: none; } }
 
 .obj.kind-text {

@@ -891,6 +891,21 @@
           hd ? h('div', { class: 'row4' },
             UI.field('Střed X %', UI.num(hd, 'x', { min: 0, max: 100 })), UI.field('Střed Y %', UI.num(hd, 'y', { min: 0, max: 100 })),
             UI.field('Šířka %', UI.num(hd, 'rx', { min: 1, max: 60 })), UI.field('Výška %', UI.num(hd, 'ry', { min: 1, max: 60 }))) : null));
+        const ANIMS = [['flap', 'Mávání (křídla)'], ['nod', 'Kývání / natočení (hlava)'], ['kick', 'Kopnutí (noha)'], ['wiggle', 'Kmitání sem a tam']];
+        const partsBox = h('div');
+        const drawParts = () => {
+          partsBox.innerHTML = '';
+          (o.parts || []).forEach((p, i) => partsBox.append(h('div', { class: 'para-row' },
+            h('div', { class: 'row-head' }, 'Díl ' + (i + 1), h('span', { class: 'spacer', style: { flex: 1 } }),
+              h('button', { class: 'icon', title: 'Odebrat díl', onclick: () => { o.parts.splice(i, 1); if (!o.parts.length) delete o.parts; changed(); reRender(); drawParts(); } }, '✕')),
+            UI.field('Obrázek dílu', UI.imageField(p, 'image', { allowEmpty: false, onChange: () => reRender() })),
+            UI.field('Pohyb', UI.select(p, 'anim', ANIMS, { keep: true, onChange: () => reRender() })),
+            h('div', { class: 'row4' },
+              UI.field('Kloub X %', UI.num(p, 'px', { min: 0, max: 100 })), UI.field('Kloub Y %', UI.num(p, 'py', { min: 0, max: 100 }))))));
+          partsBox.append(h('button', { class: 'small', onclick: () => { (o.parts = o.parts || []).push({ image: '', anim: 'flap', px: 50, py: 50 }); changed(); drawParts(); } }, '＋ přidat díl'));
+        };
+        drawParts();
+        out.push(UI.card('🦋 Pohyblivé díly', 'Křídla, hlava nebo noha jako samostatný obrázek přes tělo (stejné plátno jako tělo, průhledné pozadí). Díl se hýbe kolem „kloubu“ – bodu v % obrázku, kde je přirostlý k tělu.', partsBox));
       }
       if (!o.pickup) out.push(UI.card('👆 Po kliknutí', 'Např. vypínač, který rozsvítí světlo. Více variant = různé chování podle podmínek.',
         UI.rules(o, 'onClick', { addLabel: '＋ nastavit, co se stane po kliknutí', emptyText: 'Kliknutí nic nedělá.' })));

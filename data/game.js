@@ -1638,13 +1638,21 @@ window.GAME_DATA = {
         {
           "id": "vosa",
           "kind": "decor",
-          "image": "vosa.png",
+          "image": "vosa_telo.png",
           "x": 800,
           "y": 230,
           "w": 330,
           "className": "m-fly",
           "hoverSound": "bzuceni.mp3",
-          "hint": "Obří vosa hlídá hnízdo. Žihadlo dlouhé jako nůž. Holýma rukama ji nezaženeš."
+          "hint": "Obří vosa hlídá hnízdo. Žihadlo dlouhé jako nůž. Holýma rukama ji nezaženeš.",
+          "parts": [
+            {
+              "image": "vosa_kridla.png",
+              "anim": "flap",
+              "px": 41,
+              "py": 27
+            }
+          ]
         }
       ],
       "exits": [
@@ -1878,7 +1886,7 @@ window.GAME_DATA = {
         {
           "id": "kobylka",
           "kind": "decor",
-          "image": "kobylka.png",
+          "image": "kobylka_telo.png",
           "x": 110,
           "y": 430,
           "w": 480,
@@ -1890,7 +1898,15 @@ window.GAME_DATA = {
             "y": 36,
             "rx": 16,
             "ry": 24
-          }
+          },
+          "parts": [
+            {
+              "image": "kobylka_noha.png",
+              "anim": "kick",
+              "px": 57,
+              "py": 63
+            }
+          ]
         }
       ],
       "exits": [
@@ -3595,7 +3611,7 @@ window.GAME_DATA = {
         {
           "id": "kudlanka",
           "kind": "decor",
-          "image": "kudlanka.png",
+          "image": "kudlanka_telo.png",
           "x": 348,
           "y": 390,
           "w": 760,
@@ -3617,7 +3633,15 @@ window.GAME_DATA = {
             "y": 30,
             "rx": 13,
             "ry": 20
-          }
+          },
+          "parts": [
+            {
+              "image": "kudlanka_hlava.png",
+              "anim": "nod",
+              "px": 52.5,
+              "py": 20
+            }
+          ]
         },
         {
           "id": "alfaRuka",

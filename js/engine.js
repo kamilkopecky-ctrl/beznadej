@@ -241,7 +241,7 @@
       const hidden = ov.hidden !== undefined ? ov.hidden : !!o.hidden;
       el.style.display = hidden ? 'none' : '';
       const src = objProp(id, o, 'image');
-      if (src) { const u = BZ.paths.image(src); el.querySelectorAll(':scope > img').forEach(im => { if (im.getAttribute('src') !== u) im.src = u; }); }
+      if (src) { const u = BZ.paths.image(src); el.querySelectorAll(':scope > img:not(.part)').forEach(im => { if (im.getAttribute('src') !== u) im.src = u; }); }
       if (o.kind === 'text') { const t = objProp(id, o, 'text') || ''; if (el._t !== t) { el.innerHTML = t; el._t = t; } }
       el.classList.toggle('has-hint', !!objProp(id, o, 'hint'));
       el.classList.toggle('clickable', !!(o.pickup || (o.onClick && o.onClick.length)));
