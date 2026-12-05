@@ -2133,13 +2133,18 @@ window.GAME_DATA = {
         {
           "id": "bestie",
           "kind": "decor",
-          "image": "zubata_bestie_3.png",
+          "image": "bestie_tlama_zavrena.png",
           "x": 260,
-          "y": 420,
-          "w": 190,
+          "y": 355,
+          "w": 210,
           "className": "breathe m-twitch ground enemy",
           "hoverSound": "vrceni2.mp3",
-          "hint": "V dálce se mezi kameny přikrčila zubatá bestie a hlodá nějakou kost. Dál na východ jich bude víc…"
+          "hint": "V dálce se mezi kameny přikrčila zubatá bestie a hladově cvaká tlamou naprázdno. Dál na východ jich bude víc…",
+          "frames": [
+            "bestie_tlama_privrena.png",
+            "bestie_tlama_otevrena.png"
+          ],
+          "frameHold": 0.35
         },
         {
           "id": "mrtvaKudlanka",
@@ -2494,13 +2499,18 @@ window.GAME_DATA = {
         {
           "id": "zubatec1",
           "kind": "decor",
-          "image": "zubata_bestie_3.png",
-          "x": 200,
-          "y": 400,
-          "w": 380,
+          "image": "bestie_hlava_nizko.png",
+          "x": 180,
+          "y": 330,
+          "w": 400,
           "hoverSound": "vrceni.mp3",
           "hint": "Odporná, hladová, zmutovaná bestie, která žije v poušti... Nezahrával bych si s ní!",
-          "className": "breathe m-twitch ground enemy"
+          "className": "breathe m-twitch ground enemy",
+          "frames": [
+            "bestie_hlava_vys.png",
+            "bestie_hlava_nejvys.png"
+          ],
+          "frameHold": 1.2
         },
         {
           "id": "zubatec2",
