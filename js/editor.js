@@ -918,6 +918,21 @@
         };
         drawEyes();
         out.push(UI.card('👁️ Svítící oči', 'Barevné svítící oči – hodí se hlavně pro černobílé příšery. Pozice středu a velikost v % šířky obrázku.', eyesBox));
+        const frBox = h('div');
+        const drawFrames = () => {
+          frBox.innerHTML = '';
+          const fr = o.frames || [];
+          fr.forEach((f, i) => {
+            const holder = { image: f };
+            frBox.append(h('div', { class: 'row' },
+              UI.field('Fáze ' + (i + 2), UI.imageField(holder, 'image', { allowEmpty: false, onChange: () => { o.frames[i] = holder.image; changed(); reRender(); } })),
+              h('button', { class: 'icon', title: 'Odebrat fázi', onclick: () => { o.frames.splice(i, 1); if (!o.frames.length) delete o.frames; changed(); reRender(); drawFrames(); } }, '✕')));
+          });
+          if (fr.length) frBox.append(UI.field('Jak dlouho držet poslední fázi (s)', UI.num(o, 'frameHold', { min: 0.1, max: 10, step: 0.1 })));
+          frBox.append(h('button', { class: 'small', onclick: () => { (o.frames = o.frames || []).push(o.image || ''); changed(); drawFrames(); } }, '＋ přidat fázi'));
+        };
+        drawFrames();
+        out.push(UI.card('🎞️ Fáze (snímky)', 'Hlavní obrázek je fáze 1 (např. zavřená tlama). Další fáze (pootevřená, otevřená…) hra občas přehraje tam a zpátky. Obrázky musí mít stejný výřez.', frBox));
         out.push(UI.card('🦋 Pohyblivé díly', 'Křídla, hlava nebo noha jako samostatný obrázek přes tělo (stejné plátno jako tělo, průhledné pozadí). Díl se hýbe kolem „kloubu“ – bodu v % obrázku, kde je přirostlý k tělu.', partsBox));
       }
       if (!o.pickup) out.push(UI.card('👆 Po kliknutí', 'Např. vypínač, který rozsvítí světlo. Více variant = různé chování podle podmínek.',

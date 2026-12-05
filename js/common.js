@@ -75,6 +75,28 @@
     ['m-squish', 'Pulzování', 'slizce se smršťuje a natahuje (larvy)'],
     ['m-lunge', 'Výpad', 'při najetí myší se vymrští dopředu'],
   ];
+  /* přehrávání fází: klid na snímku 0, pak 1→2→…→poslední, chvíli drží a vrací se zpět */
+  const frEls = new Set(); let frTimer = null;
+  B.frameTick = function (el) {
+    frEls.add(el);
+    if (el._frNext == null) { el._frNext = performance.now() + 800 + Math.random() * 3000; el._frSeq = null; }
+    if (frTimer) return;
+    frTimer = setInterval(() => {
+      const now = performance.now();
+      frEls.forEach(e => {
+        if (!e.isConnected) { frEls.delete(e); return; }
+        if (now < e._frNext) return;
+        const n = e.querySelectorAll(':scope > .pw.fr').length;
+        if (!e._frSeq) { const up = []; for (let i = 1; i <= n; i++) up.push(i); const dn = up.slice(0, -1).reverse(); e._frSeq = up.concat(dn, [0]); e._frI = 0; }
+        const k = e._frSeq[e._frI++];
+        e.querySelectorAll(':scope > .pw.fr').forEach((w, i) => w.classList.toggle('on', i + 1 === k));
+        e.classList.toggle('fr-on', k > 0);
+        if (e._frI >= e._frSeq.length) { e._frSeq = null; e._frNext = now + 1800 + Math.random() * 4500; }
+        else e._frNext = now + (k === n ? (e._frHold || .6) * 1000 : 110);
+      });
+      if (!frEls.size) { clearInterval(frTimer); frTimer = null; }
+    }, 40);
+  };
   B.decorate = function (el, o) {
     const cls = String(o.className || '');
     const moving = /\b(breathe|m-[a-z]+)\b/.test(cls) || o.head;
@@ -91,10 +113,10 @@
     // Pohyblivé díly: samostatné vrstvy (křídla, hlava, noha) nad tělem, každá s vlastním pohybem.
     // o.parts = [{ image, anim: 'flap'|'flapx'|'nod'|'kick'|'wiggle', px, py, under }]  (under = díl leží ZA tělem, např. křídla)  (px/py = bod otáčení v % obrázku)
     const parts = (o.parts || []).filter(p => p && p.image);
-    const wraps = el.querySelectorAll(':scope > .pw:not(.eyes-w)');
+    const wraps = el.querySelectorAll(':scope > .pw:not(.eyes-w):not(.fr)');
     wraps.forEach((w, i) => { if (i >= parts.length) w.remove(); });
     parts.forEach((p, i) => {
-      let w = el.querySelectorAll(':scope > .pw:not(.eyes-w)')[i];
+      let w = el.querySelectorAll(':scope > .pw:not(.eyes-w):not(.fr)')[i];
       if (!w) { w = document.createElement('div'); w.className = 'pw'; const im = document.createElement('img'); im.alt = ''; im.draggable = false; w.appendChild(im); el.appendChild(w); }
       const im = w.firstChild;
       im.className = 'part p-' + (p.anim || 'wiggle');
@@ -106,6 +128,16 @@
     });
     el.classList.toggle('has-parts', parts.length > 0);
     el.classList.toggle('has-under', parts.some(p => p.under));
+    // Fáze (snímky): o.frames = ['b.png','c.png'] – další snímky k hlavnímu obrázku (tlama zavřená → pootevřená → otevřená,
+    // hlava dole → výš → nejvýš). Hra je občas přehraje tam a zpátky; o.frameHold = jak dlouho drží poslední fázi (s).
+    const frames = (o.frames || []).filter(Boolean);
+    el.querySelectorAll(':scope > .pw.fr').forEach((w, i) => { if (i >= frames.length) w.remove(); });
+    frames.forEach((f, i) => {
+      let w = el.querySelectorAll(':scope > .pw.fr')[i];
+      if (!w) { w = document.createElement('div'); w.className = 'pw fr'; const im = document.createElement('img'); im.alt = ''; im.draggable = false; w.appendChild(im); el.appendChild(w); }
+      const u = B.paths.image(f); if (w.firstChild.getAttribute('src') !== u) w.firstChild.src = u;
+    });
+    if (frames.length) { el._frHold = +o.frameHold || 0.6; B.frameTick(el); } else { el._frOn = false; el.classList.remove('fr-on'); }
     // Svítící oči (hlavně pro černobílé příšery): o.eyes = [{ x, y, s, c }] – střed a průměr v % šířky obrázku, barva
     const eyes = (o.eyes || []).filter(e => e && e.x != null);
     let ew = el.querySelector(':scope > .eyes-w');

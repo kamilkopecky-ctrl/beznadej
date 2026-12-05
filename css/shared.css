@@ -133,6 +133,11 @@
 .obj > .pw > img.p-flapx { animation: p-flapx .34s ease-in-out infinite alternate; }
 @keyframes p-flapx { from { scale: 1 1; } to { scale: .38 1; } }
 .obj.has-under { isolation: isolate; }
+/* fáze (o.frames) – zobrazí se vždy jen jeden snímek */
+.obj > .pw.fr { visibility: hidden; }
+.obj > .pw.fr.on { visibility: visible; }
+.obj > .pw.fr > img { display: block; width: 100%; }
+.obj.fr-on > img:not(.part) { visibility: hidden; }
 .obj > .pw.under { z-index: -1; }
 .obj > .pw > img.p-nod { animation: p-nod 5.5s ease-in-out infinite; }
 @keyframes p-nod { 0%, 18% { rotate: 0deg; } 26% { rotate: -6deg; } 46% { rotate: -6deg; } 54% { rotate: 4deg; } 72% { rotate: 4deg; } 82%, 100% { rotate: 0deg; } }
