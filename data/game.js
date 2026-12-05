@@ -1558,7 +1558,7 @@ window.GAME_DATA = {
       "name": "Mrtvé jezírko s letadlem",
       "image": "32locked.jpg",
       "music": "endless_night.mp3",
-      "description": "Stojíš u mrtvého jezírka. Před tebou leží opuštěné, zrezivělé letadlo, jehož trup je pokryt mechem. Křídla jsou poškozená a motor je nefunkční. Všude kolem jsou zbytky mrtvých stromů, jejich siluety se ztrácejí v mlze. Jedna z těch „větví“ se ale pohnula – mezi stromy stojí vzpřímeně obří pakobylka. A v rákosí vlevo cosi zelenavého funí.",
+      "description": "Stojíš u mrtvého jezírka. Před tebou leží opuštěné, zrezivělé letadlo, jehož trup je pokryt mechem. Křídla jsou poškozená a motor je nefunkční. Všude kolem jsou zbytky mrtvých stromů, jejich siluety se ztrácejí v mlze. Ale nejsi tu sám: kolem letadla se z bahna vynořují bažiňáci. Jeden u stromů, další na břehu a v mělčině se převaluje obří slizká žába.",
       "objects": [
         {
           "id": "bublina",
@@ -1624,14 +1624,24 @@ window.GAME_DATA = {
         },
         {
           "kind": "decor",
-          "id": "pakobylka",
-          "image": "pakobylka_vztycena.png",
-          "x": 1290,
-          "y": 230,
-          "w": 120,
-          "className": "breathe ground enemy",
-          "hoverSound": "bazinak_kvak.mp3",
-          "hint": "Mezi suchými stromy stojí vzpřímeně dlouhá pakobylka. Splývá s větvemi – jen oči jí žlutě svítí."
+          "id": "bazinak4",
+          "image": "bazinak.png",
+          "x": 1285,
+          "y": 365,
+          "w": 115,
+          "className": "breathe m-twitch ground enemy",
+          "hint": "Další bažiňák. Stojí na břehu, slizký jako mokrý mech, a cení na tebe zuby."
+        },
+        {
+          "kind": "decor",
+          "id": "bazinak5",
+          "image": "bazinna_zaba.png",
+          "x": 1075,
+          "y": 612,
+          "w": 215,
+          "flip": true,
+          "className": "breathe m-twitch ground enemy",
+          "hint": "Z mělčiny se vynořila obří bažinná žába. Sliz z ní kape zpátky do jezírka. Radši k ní nechoď blíž."
         }
       ],
       "exits": [
