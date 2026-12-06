@@ -1335,10 +1335,8 @@ window.GAME_DATA = {
             }
           ],
           "attack": {
-            "mode": "shoo",
-            "sound": "stonozka_utok.mp3",
-            "say": "hlas_ksa.mp3",
-            "hands": "cb"
+            "mode": "crawl",
+            "sound": "stonozka_plazeni.mp3"
           }
         },
         {
@@ -3716,9 +3714,8 @@ window.GAME_DATA = {
           "w": 380,
           "hint": "Obří stonožka vylézá zpod palandy. Stovky nohou cvakají o kovovou podlahu. Kostry jí zřejmě nestačily…",
           "attack": {
-            "mode": "shoo",
-            "sound": "stonozka_utok.mp3",
-            "say": "hlas_ksa.mp3"
+            "mode": "crawl",
+            "sound": "stonozka_plazeni.mp3"
           }
         }
       ],
@@ -3760,17 +3757,6 @@ window.GAME_DATA = {
       "music": "end_of_days4.mp3",
       "description": "Sklad potravin – nebo spíš to, co z něj zbylo. Regály zejí prázdnotou, na zemi se válí roztrhané obaly, prázdné plechovky a lahve. Někdo odsud vybral úplně všechno. Tady se zřejmě bojovalo o poslední konzervu. Obří saranče, která se prohrabuje mezi regály, tu zřejmě dojídá poslední drobky.",
       "objects": [
-        {
-          "kind": "text",
-          "id": "napisDny",
-          "text": "Den 41 –<br>poslední konzerva<br>IIII IIII IIII IIII",
-          "className": "graffiti g-chalk",
-          "x": 560,
-          "y": 310,
-          "w": 330,
-          "rotate": 2,
-          "hint": "Někdo si tu počítal dny. U čísla 41 čárky končí."
-        },
         {
           "kind": "decor",
           "id": "kostraSklad",

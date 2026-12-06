@@ -935,7 +935,7 @@
         const drawAttack = () => {
           atBox.innerHTML = '';
           const at = o.attack || {};
-          atBox.append(UI.field('Co udělá', UI.select(at, 'mode', [['splat', 'Skočí na obrazovku a nechá slizké skvrny'], ['miss', 'Výpad, který těsně mine'], ['slap', 'Připlácne se na obrazovku a odletí'], ['shoo', 'Přiběhne, odeženeš ho rukama'], ['mud', 'Hodí po tobě bláto']],
+          atBox.append(UI.field('Co udělá', UI.select(at, 'mode', [['splat', 'Skočí na obrazovku a nechá slizké skvrny'], ['miss', 'Výpad, který těsně mine'], ['slap', 'Připlácne se na obrazovku a odletí'], ['crawl', 'Odplazí se dozadu do místnosti a vrátí se'], ['shoo', 'Přiběhne, odeženeš ho rukama'], ['mud', 'Hodí po tobě bláto']],
             { empty: '— nic —', onChange: v => { if (v) o.attack = at; else delete o.attack; changed(); drawAttack(); } })));
           if (o.attack) {
             atBox.append(UI.field('Zvuk útoku', UI.soundField(at, 'sound', { empty: '— výchozí —' })));

@@ -322,6 +322,7 @@ window.GAME_ASSETS = {
   "roboton.mp3",
   "smrt_game_apocalypse.mp3",
   "spider.mp3",
+  "stonozka_plazeni.mp3",
   "stonozka_utok.mp3",
   "stranka.mp3",
   "trezor.mp3",

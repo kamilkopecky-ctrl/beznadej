@@ -368,6 +368,7 @@
      o.attack = { mode, sound, say, color }
        mode: 'splat' – skočí na obrazovku a nechá slizké skvrny (žabí bažiňák)
              'miss'  – výpad, těsně mine a stáhne se (brouk, vosa)
+             'crawl' – esovitě se odplazí do zadní části místnosti a vrátí se (stonožka)
              'slap'  – připlácne se na obrazovku, podrží a odletí (kobylka; at.flyImage = s roztaženými křídly)
              'shoo'  – přiběhne k tobě, odeženeš ho rukama a uteče zpět (mravenec, stonožka)
              'mud'   – hodí po tobě bláto, rozplácne se na „skle“ a steče (bažiňák)
@@ -376,6 +377,7 @@
     splat: { sound: 'zaba_plesk.mp3', color: '#9fcf2a' },
     miss: { sound: '' },
     slap: { sound: '' },
+    crawl: { sound: '' },
     shoo: { sound: '' },
     mud: { sound: 'blato_plesk.mp3', color: '#80592f' },
   };
@@ -418,10 +420,36 @@
     for (const k of [style, 'komiks', 'foto']) if (HAND_SETS[k] && have.includes(k)) return HAND_SETS[k] + (side === 'l' ? '_l' : '_p') + '.png';
     return '';
   }
+  // Odplazení: tvor se esovitě odplazí do zadní části místnosti (zmenšuje se) a pak se vrátí na místo.
+  function crawlAway(o, el, at, done) {
+    const snd = at.sound || o.hoverSound; if (snd) playSfx(snd);
+    const st = $('stage').getBoundingClientRect(), r = el.getBoundingClientRect();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { attacking = false; return false; }
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const tx = st.left + st.width * (.42 + Math.random() * .16) - cx, ty = st.top + st.height * .5 - cy;
+    const far = Math.max(.22, Math.min(.45, st.width * .09 / r.width));   // velikost vzadu
+    const amp = st.width * .07, flip = o.flip ? -1 : 1, N = 7, kf = [];
+    for (let i = 0; i <= N; i++) {
+      const p = i / N, e = p * p * (3 - 2 * p), side = Math.sin(p * Math.PI * 2.5) * amp * (1 - p * .6);
+      kf.push({ translate: (tx * e + side) + 'px ' + (ty * e) + 'px', scale: (flip * (1 + (far - 1) * e)) + ' ' + (1 + (far - 1) * e), rotate: (Math.cos(p * Math.PI * 2.5) * 14) + 'deg', offset: p * .42 });
+    }
+    const back = kf.slice().reverse().map((k, i) => Object.assign({}, k, { offset: .58 + (i / N) * .42 }));
+    const keys = kf.concat([Object.assign({}, kf[N], { offset: .5, rotate: '-6deg' })], back);
+    keys.sort((a, b) => a.offset - b.offset);
+    const prevTr = el.style.transform; el.style.transform = 'none';
+    el.animate(keys, { duration: 7000, easing: 'linear' }).onfinish = () => {
+      el.style.transform = prevTr; attacking = false;
+      if (at.say) playSfx(at.say);
+      if (done) done();
+    };
+    return true;
+  }
+
   function creatureAttack(o, el, at, done) {
     if (attacking) return false;
     const def = ATTACK_DEF[at.mode]; if (!def) return false;
     attacking = true; hideTip();
+    if (at.mode === 'crawl') return crawlAway(o, el, at, done);
     const snd = at.sound || def.sound || o.hoverSound; if (snd) playSfx(snd);
     const color = at.color || def.color || '#9fcf2a';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
