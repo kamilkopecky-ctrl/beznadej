@@ -409,6 +409,13 @@
     }
   }
 
+  // ruce na odhánění: at.hands = 'cb' (černobílé zóny) | 'komiks' | 'foto'; když sada chybí, vezme se jiná
+  const HAND_SETS = { cb: 'ruka_cb', komiks: 'ruka_komiks', foto: 'ruka' };
+  function handImage(style, side) {
+    const have = D.meta.handSets || ['foto'];   // které sady rukou ve hře jsou (meta.handSets)
+    for (const k of [style, 'komiks', 'foto']) if (HAND_SETS[k] && have.includes(k)) return HAND_SETS[k] + (side === 'l' ? '_l' : '_p') + '.png';
+    return '';
+  }
   function creatureAttack(o, el, at, done) {
     if (attacking) return false;
     const def = ATTACK_DEF[at.mode]; if (!def) return false;
@@ -508,15 +515,18 @@
       f.animate(run, { duration: T, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => { ov.remove(); finish(); };
       // ruce
       ['l', 'r'].forEach((side, i) => {
-        const h = document.createElement('div'); h.className = 'leap-hand ' + side; h.innerHTML = HAND_SVG; ov.appendChild(h);
+        const h = document.createElement('div'); h.className = 'leap-hand ' + side;
+        const hi = handImage(at.hands, side);
+        if (hi) { const im = document.createElement('img'); im.src = BZ.paths.image(hi); im.alt = ''; h.appendChild(im); } else h.innerHTML = HAND_SVG;
+        ov.appendChild(h);
         const sgn = side === 'l' ? 1 : -1;
         h.animate([
           { translate: '0 110%', rotate: sgn * -25 + 'deg', offset: 0 },
           { translate: '0 110%', rotate: sgn * -25 + 'deg', offset: .3 },
-          { translate: '0 18%', rotate: sgn * 18 + 'deg', offset: .38 + i * .03 },
-          { translate: '0 26%', rotate: sgn * -14 + 'deg', offset: .47 + i * .03 },
-          { translate: '0 16%', rotate: sgn * 22 + 'deg', offset: .56 + i * .03 },
-          { translate: '0 30%', rotate: sgn * -6 + 'deg', offset: .68 },
+          { translate: '0 6%', rotate: sgn * 18 + 'deg', offset: .38 + i * .03 },
+          { translate: '0 14%', rotate: sgn * -14 + 'deg', offset: .47 + i * .03 },
+          { translate: '0 4%', rotate: sgn * 22 + 'deg', offset: .56 + i * .03 },
+          { translate: '0 20%', rotate: sgn * -6 + 'deg', offset: .68 },
           { translate: '0 115%', rotate: sgn * -20 + 'deg', offset: .85 },
           { translate: '0 115%', rotate: sgn * -20 + 'deg', offset: 1 }
         ], { duration: T, easing: 'ease-in-out', fill: 'forwards' });

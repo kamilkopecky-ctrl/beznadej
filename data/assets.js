@@ -223,6 +223,8 @@ window.GAME_ASSETS = {
   "robot_stojici.gif",
   "robot_stojici.png",
   "rostlinny_bazinak.png",
+  "ruka_l.png",
+  "ruka_p.png",
   "sarance.png",
   "sarance_fialova.png",
   "sarance_oranzova.png",

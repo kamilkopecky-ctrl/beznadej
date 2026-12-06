@@ -20,7 +20,10 @@ window.GAME_DATA = {
       "stability": 0.5,
       "similarity": 0.75
     },
-    "deathSound": "smrt_game_apocalypse.mp3"
+    "deathSound": "smrt_game_apocalypse.mp3",
+    "handSets": [
+      "foto"
+    ]
   },
   "rooms": {
     "0": {
@@ -731,7 +734,8 @@ window.GAME_DATA = {
           "attack": {
             "mode": "shoo",
             "sound": "hmyz_utok.mp3",
-            "say": "hlas_ksa.mp3"
+            "say": "hlas_ksa.mp3",
+            "hands": "cb"
           }
         }
       ],
@@ -1056,7 +1060,8 @@ window.GAME_DATA = {
           "attack": {
             "mode": "shoo",
             "sound": "hmyz_utok.mp3",
-            "say": "hlas_ksa.mp3"
+            "say": "hlas_ksa.mp3",
+            "hands": "cb"
           }
         }
       ],
@@ -1258,7 +1263,8 @@ window.GAME_DATA = {
           "attack": {
             "mode": "shoo",
             "sound": "hmyz_utok.mp3",
-            "say": "hlas_ksa.mp3"
+            "say": "hlas_ksa.mp3",
+            "hands": "cb"
           }
         }
       ],
@@ -1330,7 +1336,8 @@ window.GAME_DATA = {
           "attack": {
             "mode": "shoo",
             "sound": "stonozka_utok.mp3",
-            "say": "hlas_ksa.mp3"
+            "say": "hlas_ksa.mp3",
+            "hands": "cb"
           }
         },
         {

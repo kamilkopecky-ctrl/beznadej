@@ -288,8 +288,9 @@ body.god::after {
   box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
 .leap > .leap-hand { position: fixed; bottom: -6vh; width: 40vmin; translate: 0 110%; transform-origin: 50% 100%; filter: drop-shadow(0 0 1.5vmin rgba(0,0,0,.7)); }
 .leap > .leap-hand.l { left: 16%; }
-.leap > .leap-hand.r { right: 16%; scale: -1 1; }
-.leap > .leap-hand svg { display: block; width: 100%; height: auto; }
+.leap > .leap-hand.r { right: 16%; }
+.leap > .leap-hand.r:has(svg) { scale: -1 1; }
+.leap > .leap-hand svg, .leap > .leap-hand img { display: block; width: 100%; height: auto; }
 .leap.hit { animation: leap-shake .28s linear; }
 @keyframes leap-shake { 0%,100% { translate: 0 0; } 25% { translate: -1.2vmin .8vmin; } 50% { translate: 1vmin -.6vmin; } 75% { translate: -.6vmin -.4vmin; } }
 .leap-splat { position: absolute; translate: -50% -50%; opacity: 0; filter: drop-shadow(0 0 .12vmin rgba(0,0,0,.8)) drop-shadow(0 .3vmin .5vmin rgba(0,0,0,.4));
