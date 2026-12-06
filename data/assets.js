@@ -221,6 +221,7 @@ window.GAME_ASSETS = {
   "mravenec_cb1.png",
   "mravenec_cb2.png",
   "mravenec_cb3.png",
+  "mravenec_cb_skok.png",
   "mravenec_komiks.png",
   "mravenec_komiks_telo.png",
   "mravenec_kusadlo_l.png",

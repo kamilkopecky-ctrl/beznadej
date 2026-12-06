@@ -588,6 +588,7 @@
         g = document.createElement('div'); g.className = 'obj leap-fly stick-fly';
         const im = document.createElement('img'); im.alt = ''; im.src = BZ.paths.image(at.flyImage); g.appendChild(im);
         BZ.decorate(g, { parts: at.flyParts || [] });
+        if (!(at.flyParts || []).length) g.classList.add('shake');   // bez dílů aspoň cuká celým tělem
         const w = r.width, h = w * (at.flyRatio || .64);
         g.style.cssText = 'left:' + r.left + 'px;top:' + (r.top + r.height - h) + 'px;width:' + w + 'px;height:' + h + 'px;transform:none';
         ov.appendChild(g); f.remove();

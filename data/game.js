@@ -722,10 +722,12 @@ window.GAME_DATA = {
             }
           ],
           "attack": {
-            "mode": "shoo",
+            "mode": "stick",
             "sound": "hmyz_utok.mp3",
             "say": "hlas_ksa.mp3",
-            "hands": "cb"
+            "hands": "cb",
+            "flyImage": "mravenec_cb_skok.png",
+            "flyRatio": 0.6666666666666666
           }
         }
       ],
@@ -1262,10 +1264,12 @@ window.GAME_DATA = {
             }
           ],
           "attack": {
-            "mode": "shoo",
+            "mode": "stick",
             "sound": "hmyz_utok.mp3",
             "say": "hlas_ksa.mp3",
-            "hands": "cb"
+            "hands": "cb",
+            "flyImage": "mravenec_cb_skok.png",
+            "flyRatio": 0.6666666666666666
           }
         }
       ],

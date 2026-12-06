@@ -336,3 +336,7 @@ body.god::after {
 .leap-splat.mud { filter: drop-shadow(0 .4vmin .6vmin rgba(40,25,10,.3)); }
 @keyframes leap-splat { 0% { opacity: 0; scale: .2; } 5% { opacity: .92; scale: 1.12; } 10% { scale: 1; } 70% { opacity: .88; } 100% { opacity: 0; } }
 @keyframes leap-run { 0% { height: 0; } 100% { height: var(--len); } }
+
+/* stick útok bez dílů: tělo se cuká a hrabe */
+.stick-fly.shake>img{animation:stk-shake .13s ease-in-out infinite alternate;transform-origin:50% 45%}
+@keyframes stk-shake{from{transform:rotate(-1.6deg) scale(1.01,.99)}to{transform:rotate(1.6deg) scale(.99,1.01)}}
