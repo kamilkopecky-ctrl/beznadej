@@ -176,6 +176,7 @@ window.GAME_ASSETS = {
   "kobylka_noha.png",
   "kobylka_telo.png",
   "kokon_cb.png",
+  "kokon_cb_otevreny.png",
   "konec_feromon.jpg",
   "konec_feromon_1.jpg",
   "konec_feromon_2.jpg",

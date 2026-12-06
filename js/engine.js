@@ -224,6 +224,7 @@
     el.addEventListener('mouseenter', () => onHover(o, el));
     el.addEventListener('mouseleave', hideTip);
     el.addEventListener('click', e => onObjClick(o, el, e));
+    el.addEventListener('dblclick', () => { const at = attackOf(o); if (at && at.dbl && !busy) { ensureStarted(); creatureAttack(o, el, at); } });
     return el;
   }
 
@@ -370,6 +371,7 @@
     const rules = () => { if (o.onClick && o.onClick.length) runRules(o.onClick); };
     const at = attackOf(o);
     // útok tvora: hlášky z onClick počkají, až útok skončí (jinak by ho zakryly)
+    if (at && at.dbl) { rules(); return; }   // útok jen na dvojklik
     if (at) { if (!creatureAttack(o, el, at, rules)) rules(); return; }
     if (o.pickup) { pickup(o, el); return; }
     rules();
@@ -391,6 +393,7 @@
     crawl: { sound: '' },
     shoo: { sound: '' },
     stick: { sound: '' },
+    reveal: { sound: '' },
     mud: { sound: 'blato_plesk.mp3', color: '#80592f' },
   };
   function attackOf(o) {
@@ -431,6 +434,24 @@
     const have = D.meta.handSets || ['foto'];   // které sady rukou ve hře jsou (meta.handSets)
     for (const k of [style, 'komiks', 'foto']) if (HAND_SETS[k] && have.includes(k)) return HAND_SETS[k] + (side === 'l' ? '_l' : '_p') + '.png';
     return '';
+  }
+  // Otevření: tvor/kokon sebou škubne a na chvíli ukáže jiný obrázek (at.image), pak se vrátí
+  function revealOpen(o, el, at, done) {
+    const im = el.querySelector(':scope > img'); if (!im || !at.image) { attacking = false; return false; }
+    const snd = at.sound || o.hoverSound; if (snd) playSfx(snd);
+    const orig = im.getAttribute('src'), T = Number(at.duration) || 3600;
+    el.classList.add('reveal-shake');
+    setTimeout(() => { im.src = BZ.paths.image(at.image); }, 380);
+    setTimeout(() => { el.classList.remove('reveal-shake'); }, 700);
+    setTimeout(() => {
+      el.classList.add('reveal-shake'); im.src = orig;
+      setTimeout(() => {
+        el.classList.remove('reveal-shake'); attacking = false;
+        if (at.say) playSfx(at.say);
+        if (done) setTimeout(done, at.say ? 250 : 0);
+      }, 350);
+    }, T);
+    return true;
   }
   // Odplazení: tvor se esovitě odplazí do zadní části místnosti (zmenšuje se) a pak se vrátí na místo.
   function crawlAway(o, el, at, done) {
@@ -485,6 +506,7 @@
     const def = ATTACK_DEF[at.mode]; if (!def) return false;
     attacking = true; hideTip();
     if (at.mode === 'crawl') return crawlAway(o, el, at, done);
+    if (at.mode === 'reveal') return revealOpen(o, el, at, done);
     const snd = at.sound || def.sound || o.hoverSound; if (snd) playSfx(snd);
     const color = at.color || def.color || '#9fcf2a';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1429,7 +1451,7 @@
         list.appendChild(b);
       });
       // god mód: přehled příšer – klik skočí do místnosti a přehraje jejich útok
-      const MODES = { splat: 'skok na sklo', miss: 'skok vedle', slap: 'facka', crawl: 'odplazení', shoo: 'odhánění', stick: 'přilepení', mud: 'bláto' };
+      const MODES = { splat: 'skok na sklo', miss: 'skok vedle', slap: 'facka', crawl: 'odplazení', shoo: 'odhánění', stick: 'přilepení', mud: 'bláto', reveal: 'otevření' };
       Object.entries(D.rooms).forEach(([id, r]) => (r.objects || []).forEach(o => {
         const at = attackOf(o); if (!at || !ATTACK_DEF[at.mode]) return;
         const label = '#' + id + ' ' + (r.name || '') + ' ' + o.id;

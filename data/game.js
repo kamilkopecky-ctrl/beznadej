@@ -823,7 +823,13 @@ window.GAME_DATA = {
           "w": 165,
           "className": "m-sway",
           "hoverSound": "chapadla.mp3",
-          "hint": "Z rozbitého podhledu visí slizký kokon. Vlákna se táhnou až k mřížím. Uvnitř se něco pohnulo… Kdo tu asi držel poslední službu?"
+          "hint": "Z rozbitého podhledu visí slizký kokon. Vlákna se táhnou až k mřížím. Uvnitř se něco pohnulo… Kdo tu asi držel poslední službu?",
+          "attack": {
+            "mode": "reveal",
+            "dbl": true,
+            "image": "kokon_cb_otevreny.png",
+            "sound": "chapadla.mp3"
+          }
         }
       ],
       "exits": [
@@ -1566,7 +1572,13 @@ window.GAME_DATA = {
           "w": 200,
           "className": "m-sway",
           "hoverSound": "chapadla.mp3",
-          "hint": "Ze stropu visí slizký kokon velký jako člověk. Uvnitř se cosi pomalu kroutí… Tak tohle se stalo s pacienty, kteří nezemřeli?"
+          "hint": "Ze stropu visí slizký kokon velký jako člověk. Uvnitř se cosi pomalu kroutí… Tak tohle se stalo s pacienty, kteří nezemřeli?",
+          "attack": {
+            "mode": "reveal",
+            "dbl": true,
+            "image": "kokon_cb_otevreny.png",
+            "sound": "chapadla.mp3"
+          }
         }
       ],
       "exits": [
