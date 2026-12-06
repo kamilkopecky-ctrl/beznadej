@@ -173,6 +173,8 @@ window.GAME_ASSETS = {
   "klice.png",
   "klice_hires.png",
   "kobylka.png",
+  "kobylka_nalet.png",
+  "kobylka_nalet_kridla.png",
   "kobylka_noha.png",
   "kobylka_telo.png",
   "kokon_cb.png",

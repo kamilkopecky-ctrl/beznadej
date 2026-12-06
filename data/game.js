@@ -2422,9 +2422,21 @@ window.GAME_DATA = {
             }
           ],
           "attack": {
-            "mode": "slap",
-            "sound": "kobylka_plesk.mp3",
-            "say": "hlas_fuj.mp3"
+            "mode": "stick",
+            "fly": true,
+            "sound": "bzuceni.mp3",
+            "say": "hlas_fuj.mp3",
+            "flyImage": "kobylka_nalet.png",
+            "flyRatio": 0.624375,
+            "flyParts": [
+              {
+                "image": "kobylka_nalet_kridla.png",
+                "anim": "flapxf",
+                "px": 50,
+                "py": 30,
+                "under": true
+              }
+            ]
           }
         }
       ],
