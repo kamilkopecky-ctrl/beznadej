@@ -725,7 +725,7 @@ window.GAME_DATA = {
           ],
           "attack": {
             "mode": "stick",
-            "sound": "hmyz_utok.mp3",
+            "sound": "kudlanka.mp3",
             "say": "hlas_ksa.mp3",
             "hands": "cb",
             "flyImage": "mravenec_cb_skok.png",
@@ -1068,7 +1068,7 @@ window.GAME_DATA = {
           ],
           "attack": {
             "mode": "stick",
-            "sound": "hmyz_utok.mp3",
+            "sound": "kudlanka.mp3",
             "say": "hlas_zmizte.mp3",
             "hands": "cb",
             "flyImage": "mravenci_cb_skok.png",
@@ -1293,7 +1293,7 @@ window.GAME_DATA = {
           ],
           "attack": {
             "mode": "stick",
-            "sound": "hmyz_utok.mp3",
+            "sound": "kudlanka.mp3",
             "say": "hlas_ksa.mp3",
             "hands": "cb",
             "flyImage": "mravenec_cb_skok.png",
@@ -2338,7 +2338,7 @@ window.GAME_DATA = {
           "hint": "Obří rezavý mravenec slídí u cesty a cvaká kusadly. Zatím si tě nevšiml.",
           "attack": {
             "mode": "shoo",
-            "sound": "hmyz_utok.mp3",
+            "sound": "kudlanka.mp3",
             "say": "hlas_ksa.mp3"
           },
           "parts": [
@@ -2597,7 +2597,7 @@ window.GAME_DATA = {
           "hint": "Černý mravenec s rudě žhnoucíma očima hlídkuje před bunkrem. Kusadla má jako dvě kosy.",
           "attack": {
             "mode": "stick",
-            "sound": "hmyz_utok.mp3",
+            "sound": "kudlanka.mp3",
             "say": "hlas_ksa.mp3",
             "flyImage": "mravenec_spodek_telo.png",
             "flyRatio": 0.6666666666666666,
