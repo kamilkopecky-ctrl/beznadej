@@ -513,9 +513,13 @@
     if (attacking) return false;
     const def = ATTACK_DEF[at.mode]; if (!def) return false;
     attacking = true; hideTip();
+    if (hoverAudio) { hoverAudio.pause(); hoverAudio = null; }   // zvuk z najetí myší utichne, útok má vlastní
     if (at.mode === 'crawl') return crawlAway(o, el, at, done);
     if (at.mode === 'reveal') return revealOpen(o, el, at, done);
-    const snd = at.sound || def.sound || o.hoverSound; if (snd) playSfx(snd);
+    // zvuk útoku zazní až ve chvíli, kdy tvor doletí / dopadne na obrazovku (ne hned po kliknutí)
+    const HIT_MS = { splat: 380, mud: 700, slap: 370, stick: at.fly ? 540 : 470, miss: 300, shoo: 850 };
+    const snd = at.sound || def.sound || o.hoverSound;
+    if (snd) setTimeout(() => playSfx(snd), at.soundDelay != null ? Number(at.soundDelay) : (HIT_MS[at.mode] || 0));
     const color = at.color || def.color || '#9fcf2a';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ov = document.createElement('div'); ov.className = 'leap'; document.body.appendChild(ov);
@@ -626,7 +630,18 @@
       const gr = g.getBoundingClientRect();
       const kk = Math.min(vw * .95 / gr.width, vh * 1.05 / gr.height);
       const gx = vw / 2 - (gr.left + gr.width / 2), gy = vh * .48 - (gr.top + gr.height / 2);
-      g.animate([
+      // at.fly = létavec: přiletí, visí ve vzduchu a mává křídly, ruce ho odeženou nahoru
+      const flyFrames = [
+        { translate: '0 0', transform: 'scale(1) rotate(0deg)', opacity: 1, easing: 'cubic-bezier(.3,0,.7,1)' },
+        { translate: gx * .55 + 'px ' + (gy * .4 - vh * .12) + 'px', transform: 'scale(' + kk * .4 + ') rotate(8deg)', offset: .07 },
+        { translate: gx + 'px ' + gy + 'px', transform: 'scale(' + kk + ') rotate(-2deg)', offset: .15 },
+        { translate: gx - vw * .02 + 'px ' + (gy - vh * .02) + 'px', transform: 'scale(' + kk * 1.02 + ') rotate(2deg)', offset: .28 },
+        { translate: gx + vw * .02 + 'px ' + (gy + vh * .02) + 'px', transform: 'scale(' + kk * .99 + ') rotate(-2deg)', offset: .42 },
+        { translate: gx - vw * .015 + 'px ' + (gy - vh * .01) + 'px', transform: 'scale(' + kk * 1.01 + ') rotate(1deg)', offset: .56, easing: 'cubic-bezier(.5,0,.9,.6)' },
+        { translate: gx + vw * .25 + 'px ' + (gy - vh * 1.2) + 'px', transform: 'scale(' + kk * .5 + ') rotate(-25deg)', offset: .82, opacity: 1 },
+        { translate: gx + vw * .25 + 'px ' + (gy - vh * 1.2) + 'px', transform: 'scale(' + kk * .5 + ') rotate(-25deg)', opacity: 0 }
+      ];
+      g.animate(at.fly ? flyFrames : [
         { translate: '0 0', transform: 'scale(1) rotate(0deg)', opacity: 1, easing: 'cubic-bezier(.4,0,.9,.6)' },
         { translate: gx * .5 + 'px ' + (gy * .5 - vh * .2) + 'px', transform: 'scale(' + kk * .45 + ') rotate(-12deg)', offset: .07 },
         { translate: gx + 'px ' + gy + 'px', transform: 'scale(' + kk + ') rotate(-3deg)', offset: .13 },
@@ -640,8 +655,8 @@
         el.style.visibility = ''; el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 });
         finish();
       };
-      setTimeout(() => ov.classList.add('hit'), T * .13);
-      addHands(ov, at, T, .22, .8);
+      if (!at.fly) setTimeout(() => ov.classList.add('hit'), T * .13);
+      addHands(ov, at, T, at.fly ? .18 : .22, at.fly ? .7 : .8);
       return true;
     }
     if (at.mode === 'miss') {

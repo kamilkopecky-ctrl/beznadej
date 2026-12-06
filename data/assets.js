@@ -272,6 +272,8 @@ window.GAME_ASSETS = {
   "ruka_p.png",
   "sarance.png",
   "sarance_fialova.png",
+  "sarance_nalet.png",
+  "sarance_nalet_kridla.png",
   "sarance_oranzova.png",
   "sarance_teal.png",
   "smoke.gif",

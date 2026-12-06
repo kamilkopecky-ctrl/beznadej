@@ -4019,7 +4019,24 @@ window.GAME_DATA = {
           "x": 300,
           "y": 470,
           "w": 360,
-          "hint": "Obří saranče! Že by sklad nevyrabovali jen lidé? Roj měl hlavně jíst… a jí opravdu všechno."
+          "hint": "Obří saranče! Že by sklad nevyrabovali jen lidé? Roj měl hlavně jíst… a jí opravdu všechno.",
+          "attack": {
+            "mode": "stick",
+            "fly": true,
+            "sound": "bzuceni.mp3",
+            "say": "hlas_fuj.mp3",
+            "flyImage": "sarance_nalet.png",
+            "flyRatio": 0.53875,
+            "flyParts": [
+              {
+                "image": "sarance_nalet_kridla.png",
+                "anim": "flapx",
+                "px": 50,
+                "py": 46,
+                "under": true
+              }
+            ]
+          }
         }
       ],
       "exits": [
