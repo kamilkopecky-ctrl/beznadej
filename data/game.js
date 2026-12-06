@@ -4139,7 +4139,7 @@ window.GAME_DATA = {
           "x": 1125,
           "y": 85,
           "w": 170,
-          "className": "breathe shade m-twitch enemy",
+          "className": "shade enemy",
           "hoverSound": "kudlanka.mp3",
           "hint": "Z mřížky vzduchotechniky na tebe zírá obří šváb. Šachtami se Roj dostal do celého bunkru… a ucpal je."
         }
