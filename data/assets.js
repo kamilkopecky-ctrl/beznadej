@@ -56,6 +56,7 @@ window.GAME_ASSETS = {
   "58.jpg",
   "59.jpg",
   "60.jpg",
+  "60_bez_chapadel.jpg",
   "61.jpg",
   "62.jpg",
   "63.jpg",

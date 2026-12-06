@@ -4058,6 +4058,11 @@ window.GAME_DATA = {
                   "value": true
                 },
                 {
+                  "do": "setRoomImage",
+                  "room": "60",
+                  "image": "60_bez_chapadel.jpg"
+                },
+                {
                   "do": "setHint",
                   "room": "65",
                   "object": "chapadla",
@@ -4103,6 +4108,11 @@ window.GAME_DATA = {
                   "do": "setFlag",
                   "flag": "chapadlaStazena",
                   "value": true
+                },
+                {
+                  "do": "setRoomImage",
+                  "room": "60",
+                  "image": "60_bez_chapadel.jpg"
                 },
                 {
                   "do": "setHint",
