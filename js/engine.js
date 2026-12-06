@@ -358,7 +358,8 @@
   function onHover(o, el) {
     if (o.kind === 'terminal') return;
     const id = S.room;
-    const snd = objProp(id, o, 'hoverSound'); if (snd) playHover(snd);
+    // interaktivní tvor (má útok / reakci) při najetí mlčí – zvuk až po kliknutí spolu s animací
+    const snd = objProp(id, o, 'hoverSound'); if (snd && !attackOf(o)) playHover(snd);
     if (o.onHover && o.onHover.length) runRules(o.onHover, true);
     const hint = objProp(id, o, 'hint');
     if (hint) showTip(hint, el, o.kind === 'hotspot');
