@@ -268,8 +268,6 @@ window.GAME_ASSETS = {
   "rostlinny_bazinak.png",
   "ruka_cb_l.png",
   "ruka_cb_p.png",
-  "ruka_komiks_l.png",
-  "ruka_komiks_p.png",
   "ruka_l.png",
   "ruka_p.png",
   "sarance.png",

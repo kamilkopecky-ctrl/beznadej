@@ -23,8 +23,7 @@ window.GAME_DATA = {
     "deathSound": "smrt_game_apocalypse.mp3",
     "handSets": [
       "foto",
-      "cb",
-      "komiks"
+      "cb"
     ]
   },
   "rooms": {
