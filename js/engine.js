@@ -440,12 +440,20 @@
     const im = el.querySelector(':scope > img'); if (!im || !at.image) { attacking = false; return false; }
     const snd = at.sound || o.hoverSound; if (snd) playSfx(snd);
     const orig = im.getAttribute('src'), T = Number(at.duration) || 3600;
-    el.classList.add('reveal-shake');
-    setTimeout(() => { im.src = BZ.paths.image(at.image); }, 380);
+    const shake = at.shake !== false;   // shake:false = bez škubnutí, jen prolnutí
+    const extra = [...el.children].filter(c => c !== im);   // hlava, oči, jiskry… patří k původnímu obrázku
+    const swap = src => { if (!shake) im.animate([{ opacity: 1 }, { opacity: .25 }, { opacity: 1 }], { duration: 360 }); setTimeout(() => { im.src = src; }, shake ? 0 : 180); };
+    const hadHead = el.classList.contains('has-head');
+    extra.forEach(c => { c.style.visibility = 'hidden'; });
+    setTimeout(() => el.classList.remove('has-head'), shake ? 380 : 180);
+    if (shake) el.classList.add('reveal-shake');
+    setTimeout(() => swap(BZ.paths.image(at.image)), shake ? 380 : 0);
     setTimeout(() => { el.classList.remove('reveal-shake'); }, 700);
     setTimeout(() => {
-      el.classList.add('reveal-shake'); im.src = orig;
+      if (shake) el.classList.add('reveal-shake'); swap(orig);
       setTimeout(() => {
+        extra.forEach(c => { c.style.visibility = ''; });
+        if (hadHead) el.classList.add('has-head');
         el.classList.remove('reveal-shake'); attacking = false;
         if (at.say) playSfx(at.say);
         if (done) setTimeout(done, at.say ? 250 : 0);

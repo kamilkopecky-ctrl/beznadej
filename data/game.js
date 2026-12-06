@@ -1365,7 +1365,13 @@ window.GAME_DATA = {
               "s": 3.6,
               "c": "#62ff3a"
             }
-          ]
+          ],
+          "attack": {
+            "mode": "reveal",
+            "image": "stonozka_cb_koukne.png",
+            "shake": false,
+            "sound": "stonozka_plazeni.mp3"
+          }
         },
         {
           "id": "knihy1",

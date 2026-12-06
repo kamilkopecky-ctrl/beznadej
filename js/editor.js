@@ -943,6 +943,7 @@
             atBox.append(UI.field('Hláška na konci', UI.soundField(at, 'say', { empty: '— žádná —' }), 'Namluvený povzdech hrdiny, např. hlas_uff.mp3, hlas_potvora.mp3, hlas_ksa.mp3.'));
             if (at.mode === 'stick') atBox.append(UI.field('Obrázek zespodu', UI.imageField ? UI.imageField(at, 'flyImage') : UI.text(at, 'flyImage'), 'Tělo tvora zespodu (bez noh). Nohy jsou v datech jako flyParts (díly s animací Hrabání).'));
             if (at.mode === 'reveal') atBox.append(UI.field('Obrázek po otevření', UI.imageField ? UI.imageField(at, 'image') : UI.text(at, 'image'), 'Ukáže se místo běžného obrázku, pak se vrátí.'));
+            if (at.mode === 'reveal') atBox.append(UI.field('Bez škubnutí', h('input', { type: 'checkbox', checked: at.shake === false, onchange: ev => { at.shake = ev.target.checked ? false : undefined; changed(); } }), 'Obrázek se jen prolne.'));
             if (at.mode === 'reveal') atBox.append(UI.field('Jen na dvojklik', h('input', { type: 'checkbox', checked: !!at.dbl, onchange: ev => { at.dbl = ev.target.checked; changed(); } })));
             if (at.mode === 'slap') atBox.append(UI.field('Obrázek při odletu', UI.imageField ? UI.imageField(at, 'flyImage') : UI.text(at, 'flyImage', { placeholder: 'např. kobylka_letici.png' }), 'Nepovinné – třeba s roztaženými křídly.'));
             if (at.mode === 'splat' || at.mode === 'mud') atBox.append(UI.field('Barva skvrn', h('input', { type: 'color', value: at.color || (at.mode === 'mud' ? '#80592f' : '#9fcf2a'), oninput: ev => { at.color = ev.target.value; changed(); } })));

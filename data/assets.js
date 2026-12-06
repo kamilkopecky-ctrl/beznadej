@@ -288,6 +288,7 @@ window.GAME_ASSETS = {
   "stonozka_c_hlava.png",
   "stonozka_c_ocas.png",
   "stonozka_cb.png",
+  "stonozka_cb_koukne.png",
   "stonozka_fialova.png",
   "stonozka_lavova.png",
   "stonozka_oranzova.png",
