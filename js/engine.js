@@ -129,8 +129,10 @@
     applyVolume();
     if (started && settings.music) music.play().catch(() => { });
   }
+  // zvuky (efekty, tvorové, hlášky, namluvené texty) jdou vypnout zvlášť od hudby – settings.sound
+  const soundOn = () => settings.sound !== false;
   function playSfx(file, duck) {
-    if (!file || !started) return;
+    if (!file || !started || !soundOn()) return;
     const a = new Audio(BZ.paths.sound(file));
     a.volume = 0.9;
     if (duck) {
@@ -164,6 +166,7 @@
   function toggleVoice(v) {
     ensureStarted();
     if (voiceAudio) { stopVoice(); return; }
+    if (!soundOn()) { toast('🔇 Zvuky jsou vypnuté (tlačítko Zvuky nahoře nebo klávesa Z)'); return; }
     if (!v) { const r = R(S.room); v = BZ.roomVoice(r, roomDesc(S.room)); if (!v) return; }
     const a = new Audio(BZ.paths.voice(v.file) + '?v=' + v.hash);
     a.volume = 1;
@@ -175,7 +178,7 @@
     const b = $('voiceBtn'); if (b) b.classList.add('playing');
   }
   function playHover(file) {
-    if (!started) return;
+    if (!started || !soundOn()) return;
     if (hoverAudio) hoverAudio.pause();
     hoverAudio = new Audio(BZ.paths.sound(file));
     hoverAudio.volume = 0.8;
@@ -1049,7 +1052,7 @@
     const len = BZ.plainText(sl.t || '').length;
     const next = () => endGo(endI + 1);
     const vf = sl.t && endVoices[BZ.voiceHash(sl.t)];
-    if (vf && started) {
+    if (vf && started && soundOn()) {
       // namluvený odstavec: hudba se ztiší, další titulek až po dočtení
       const a = new Audio(BZ.paths.voice(vf)); endAudio = a;
       music.volume = settings.volume * 0.35;
@@ -1332,6 +1335,22 @@
     settings.music = !settings.music; saveSettings(); updateMusicBtn();
     if (settings.music) { started = true; music.play().catch(() => { }); } else music.pause();
   };
+  function updateSoundBtn() {
+    $('soundBtn').style.textDecoration = soundOn() ? '' : 'line-through';
+    document.body.classList.toggle('no-sound', !soundOn());
+  }
+  $('soundBtn').onclick = () => {
+    settings.sound = !soundOn(); saveSettings(); updateSoundBtn();
+    if (!soundOn()) {
+      stopVoice();
+      if (hoverAudio) { hoverAudio.pause(); hoverAudio = null; }
+      if (duckAudio) { duckAudio.pause(); stopDuck(); }
+      // vyprávění konce: utichne a titulky pojedou dál podle délky textu
+      if (endAudio) { const a = endAudio; a.pause(); a.dispatchEvent(new Event('error')); applyVolume(); }
+    }
+    toast(soundOn() ? '🔊 Zvuky zapnuty' : '🔇 Zvuky a mluvené slovo vypnuty');
+  };
+  updateSoundBtn();
   $('volume').value = settings.volume;
   $('volume').oninput = e => { settings.volume = +e.target.value; applyVolume(); saveSettings(); };
   $('diaryBtn').onclick = openDiary;
@@ -1521,6 +1540,7 @@
     }
     if (isOpen('ending')) {
       if (e.key.toLowerCase() === 'm') $('musicBtn').click();
+      else if (e.key.toLowerCase() === 'z') $('soundBtn').click();
       else if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); endNext(); }
       else if (e.key === 'ArrowLeft') endGo(endI - 1);
       else if (e.key === 'Escape') endGo(endSlides.length - 1);
@@ -1540,6 +1560,7 @@
     else if (isOpen('diary') && e.key === 'ArrowLeft') diaryTurn(-1);
     else if (e.key.toLowerCase() === 'd' && started) { isOpen('diary') ? closeDiary() : openDiary(); }
     else if (e.key.toLowerCase() === 'm') $('musicBtn').click();
+    else if (e.key.toLowerCase() === 'z') $('soundBtn').click();
     else if (e.key.toLowerCase() === 'v' && started && !document.querySelector('.overlay.show')) toggleVoice();
     else if (/^[1-9]$/.test(e.key) && started && !document.querySelector('.overlay.show')) {
       const it = S.inventory[+e.key - 1]; if (it) useItem(it);

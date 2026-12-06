@@ -343,3 +343,6 @@ body.god::after {
 /* stick útok bez dílů: tělo se cuká a hrabe */
 .stick-fly.shake>img{animation:stk-shake .13s ease-in-out infinite alternate;transform-origin:50% 45%}
 @keyframes stk-shake{from{transform:rotate(-1.6deg) scale(1.01,.99)}to{transform:rotate(1.6deg) scale(.99,1.01)}}
+
+/* zvuky vypnuté: tlačítko „přečíst“ u popisu je jen poloprůhledné */
+body.no-sound #voiceBtn { opacity: .35; }
