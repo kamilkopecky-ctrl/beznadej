@@ -234,7 +234,7 @@ window.GAME_DATA = {
       "name": "Banka",
       "image": "04.jpg",
       "music": "end_of_days3.mp3",
-      "description": "Toto bývala banka, symbol slávy a bohatství. Teď jsou z ní jen ruiny. Celá stavba vypadá, že se každou chvíli zřítí k zemi. Nedaleko od banky stojí tramvajová zastávka, třeba tam najdeme nějaké odpovědi.",
+      "description": "Toto bývala banka, symbol slávy a bohatství. Teď jsou z ní jen ruiny. Celá stavba vypadá, že se každou chvíli zřítí k zemi. Na hromadě suti vedle banky sedí něco, co vypadá jako kočka, a nepřátelsky si tě měří. Nedaleko od banky stojí tramvajová zastávka, třeba tam najdeme nějaké odpovědi.",
       "objects": [
         {
           "id": "napisBanka",
@@ -253,6 +253,16 @@ window.GAME_DATA = {
           "w": 338,
           "h": 338,
           "hint": "Polorozpadlá budova banky. Dovnitř bych nechodil, vypadá, že se každou chvíli zřítí k zemi."
+        },
+        {
+          "id": "cat",
+          "kind": "decor",
+          "image": "cat.gif",
+          "x": 1040,
+          "y": 505,
+          "w": 120,
+          "hint": "Na první pohled to vypadá jako kočka, na druhý pohled jde o chlupatou bestii s drápy a nepřátelským pohledem. Nehrál bych si s tím!",
+          "className": "breathe ground enemy"
         }
       ],
       "exits": [
@@ -289,8 +299,8 @@ window.GAME_DATA = {
       ],
       "voice": {
         "file": "room_4.mp3",
-        "hash": "nr2osb",
-        "chars": 203,
+        "hash": "w83m2m",
+        "chars": 290,
         "model": "eleven_v4"
       }
     },
@@ -1600,16 +1610,6 @@ window.GAME_DATA = {
           "w": 160,
           "className": "shade ground",
           "hint": "Balvan obrostlý slizkým mechem. Kořínky se do něj zakously jako prsty."
-        },
-        {
-          "id": "cat",
-          "kind": "decor",
-          "image": "cat.gif",
-          "x": 728,
-          "y": 618,
-          "w": 135,
-          "hint": "Na první pohled to vypadá jako kočka, na druhý pohled jde o chlupatou bestii s drápy a nepřátelským pohledem. Nehrál bych si s tím!",
-          "note": "Pozice odhadnuta ze starého kódu (byla počítána od spodního okraje). Dolaď v editoru."
         },
         {
           "kind": "decor",
