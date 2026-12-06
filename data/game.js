@@ -790,7 +790,7 @@ window.GAME_DATA = {
       }
     },
     "15": {
-      "name": "Policejní služebna",
+      "name": "Vstupní místnost stanice",
       "image": "15.jpg",
       "music": "end_of_days3.mp3",
       "description": "Běžná policejní místnost, mříže, stoly, stará nefunkční televize a spousta papírů. Už dlouho se tu neuklízelo. Ze stropu u okna visí slizký kokon a pomalu se houpe.",
@@ -883,7 +883,7 @@ window.GAME_DATA = {
       "exits": [
         {
           "id": "e1",
-          "label": "VRÁTIT SE NA SLUŽEBNU",
+          "label": "VRÁTIT SE DO VSTUPNÍ MÍSTNOSTI",
           "to": "15"
         },
         {
