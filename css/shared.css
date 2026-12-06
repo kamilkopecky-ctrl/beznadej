@@ -308,3 +308,4 @@ body.no-sparks .obj > .sparks { display: none; }
 .obj.centipede > .cp { position: absolute; inset: 0; }
 .obj.centipede > .cp > img { position: absolute; pointer-events: auto; cursor: pointer; will-change: transform, left, top; }
 .obj.centipede.shade > .cp > img { filter: brightness(.62) saturate(.75) contrast(1.05); }
+.obj.nohit { pointer-events: none; }

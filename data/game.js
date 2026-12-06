@@ -1002,59 +1002,79 @@ window.GAME_DATA = {
           "hint": "Na památku ChatGPT, Google Gemini, Anthropic Claude a MS Copilot. R.I.P."
         },
         {
+          "id": "diraZad",
           "kind": "decor",
-          "className": "enemy",
+          "image": "hrob_dira.png",
+          "x": 10,
+          "y": 450,
+          "w": 560,
+          "className": "nohit"
+        },
+        {
+          "kind": "decor",
+          "className": "breathe m-twitch enemy",
           "hoverSound": "kudlanka.mp3",
           "id": "mravenec",
-          "image": "mravenci_hrob_cb.png",
-          "x": 40,
-          "y": 450,
-          "w": 540,
+          "image": "mravenci_cb_trio.png",
+          "x": 80,
+          "y": 445,
+          "w": 420,
           "hint": "Tři mravenci velcí jako psi se hrabou ven z rozkopaného hrobu. Kusadla cvakají. Tady už nikdo v pokoji neodpočívá.",
           "eyes": [
             {
-              "x": 49.8,
-              "y": 18,
-              "s": 4,
+              "x": 42.8,
+              "y": 51.6,
+              "s": 3.2,
               "c": "#ff2a1a"
             },
             {
-              "x": 60.2,
-              "y": 18,
-              "s": 4,
+              "x": 56.4,
+              "y": 51.6,
+              "s": 3.2,
               "c": "#ff2a1a"
             },
             {
-              "x": 22,
-              "y": 57,
-              "s": 4,
+              "x": 15.6,
+              "y": 19.2,
+              "s": 2.2,
               "c": "#ff2a1a"
             },
             {
-              "x": 15,
-              "y": 56,
-              "s": 4,
+              "x": 21.5,
+              "y": 19.2,
+              "s": 2.2,
               "c": "#ff2a1a"
             },
             {
-              "x": 68.6,
-              "y": 60.4,
-              "s": 4.5,
+              "x": 77.6,
+              "y": 24,
+              "s": 2.2,
               "c": "#ff2a1a"
             },
             {
-              "x": 79,
-              "y": 61,
-              "s": 4.5,
+              "x": 84.6,
+              "y": 24,
+              "s": 2.2,
               "c": "#ff2a1a"
             }
           ],
           "attack": {
-            "mode": "shoo",
+            "mode": "stick",
             "sound": "hmyz_utok.mp3",
             "say": "hlas_ksa.mp3",
-            "hands": "cb"
+            "hands": "cb",
+            "flyImage": "mravenci_cb_skok.png",
+            "flyRatio": 0.6666666666666666
           }
+        },
+        {
+          "id": "diraPredek",
+          "kind": "decor",
+          "image": "hrob_dira_predek.png",
+          "x": 10,
+          "y": 450,
+          "w": 560,
+          "className": "nohit"
         }
       ],
       "exits": [
