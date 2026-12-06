@@ -945,6 +945,9 @@
         };
         drawAttack();
         out.push(UI.card('⚔️ Útok po kliknutí', 'Když na tvora hráč klikne, tvor „zaútočí“ přes celou obrazovku. Hlášky z „Po kliknutí“ se ukážou až po útoku.', atBox));
+        out.push(UI.card('💤 Chrápání', 'Nad spícím tvorem stoupají komiksové nápisy (střídají se se „Zzz…“). Nech prázdné = nic.', h('div', {},
+          UI.field('Text', UI.text(o, 'snore', { placeholder: 'CHRRR…', onInput: () => reRender() })),
+          h('div', { class: 'row4' }, UI.field('Odkud X %', UI.num(o, 'snoreX', { min: 0, max: 100, onInput: () => reRender() })), UI.field('Odkud Y %', UI.num(o, 'snoreY', { min: 0, max: 100, onInput: () => reRender() }))))));
         const frBox = h('div');
         const drawFrames = () => {
           frBox.innerHTML = '';

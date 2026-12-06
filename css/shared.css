@@ -114,6 +114,12 @@
 @media (prefers-reduced-motion: reduce) { .obj > .sparks { display: none; } }
 /* Kapky slizu (o.drips) */
 .obj > .drips { position: absolute; inset: 0; pointer-events: none; }
+.obj > .snore { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.obj > .snore.flip { scale: -1 1; }
+.obj > .snore i { position: absolute; left: 0; bottom: 0; white-space: nowrap; font: 700 3.2cqw var(--font, sans-serif); font-style: normal; letter-spacing: .08em;
+  color: #fff4cf; text-shadow: 0 0 .15cqw #000, .12cqw .12cqw 0 #000, -.12cqw .12cqw 0 #000, .12cqw -.12cqw 0 #000, -.12cqw -.12cqw 0 #000, 0 0 .8cqw rgba(0,0,0,.6);
+  opacity: 0; transform-origin: 0 100%; animation: snore 4.5s ease-out infinite; }
+@keyframes snore { 0% { opacity: 0; translate: 0 0; scale: .45; rotate: -10deg; } 15% { opacity: 1; } 70% { opacity: .9; } 100% { opacity: 0; translate: var(--dx, 1cqw) -11cqw; scale: 1.25; rotate: 6deg; } }
 .obj > .drips i { position: absolute; width: .55cqw; height: .8cqw; box-shadow: 0 0 0 .07cqw rgba(25,35,0,.85), 0 .1cqw .3cqw rgba(0,0,0,.5); translate: -50% 0; border-radius: 50% 50% 50% 50% / 62% 62% 40% 40%;
   background: radial-gradient(circle at 38% 62%, #fffbd0 0 10%, var(--dc) 30%, color-mix(in srgb, var(--dc) 70%, #000) 100%);
   transform-origin: 50% 0; opacity: 0; animation: drip var(--d) ease-in infinite; }
@@ -151,7 +157,7 @@
 .obj > .pw > img.p-pinchr { animation: p-pinchr 3s ease-in-out infinite; }
 @keyframes p-pinch { 0%, 8% { rotate: 0deg; } 20% { rotate: 14deg; } 27% { rotate: -2deg; } 31% { rotate: 0deg; } 42% { rotate: 11deg; } 49% { rotate: -2deg; } 53%, 100% { rotate: 0deg; } }
 @keyframes p-pinchr { 0%, 8% { rotate: 0deg; } 20% { rotate: -14deg; } 27% { rotate: 2deg; } 31% { rotate: 0deg; } 42% { rotate: -11deg; } 49% { rotate: 2deg; } 53%, 100% { rotate: 0deg; } }
-@media (prefers-reduced-motion: reduce) { .obj > .pw, .obj > .pw > img.part { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .obj > .pw, .obj > .pw > img.part { animation: none !important; } .obj > .snore i { animation-duration: 9s; } }
 
 @media (prefers-reduced-motion: reduce) { .obj.kind-light.flicker { animation: none; } }
 

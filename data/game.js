@@ -2642,7 +2642,10 @@ window.GAME_DATA = {
           "hidden": true,
           "className": "breathe ground",
           "hoverSound": "chrapani.mp3",
-          "hint": "Spinká... jako by ho do vody hodil."
+          "hint": "Spinká... jako by ho do vody hodil.",
+          "snore": "CHRRR…",
+          "snoreX": 80,
+          "snoreY": 22
         },
         {
           "id": "spi2",
@@ -2655,7 +2658,10 @@ window.GAME_DATA = {
           "hidden": true,
           "className": "breathe ground",
           "hoverSound": "chrapani.mp3",
-          "hint": "Krásně spinká..."
+          "hint": "Krásně spinká...",
+          "snore": "BZZZ…",
+          "snoreX": 80,
+          "snoreY": 22
         }
       ],
       "exits": [

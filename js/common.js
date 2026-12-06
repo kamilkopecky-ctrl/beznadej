@@ -177,6 +177,20 @@
         k.style.setProperty('--d', (2.4 + R() * 2.6).toFixed(2) + 's'); k.style.setProperty('--fall', (8 + R() * 10).toFixed(1) + 'cqw');
         k.style.animationDelay = (-R() * 5).toFixed(2) + 's'; dw.appendChild(k); });
     }
+    // Chrápání: o.snore = 'CHRRR…' – nad hlavou stoupají komiksové nápisy (střídají se se „Zzz…“);
+    // o.snoreX / o.snoreY = odkud (v % obrázku). U převráceného obrázku se text otočí zpět, ať se dá číst.
+    let sw = el.querySelector(':scope > .snore');
+    if (!o.snore) { if (sw) sw.remove(); }
+    else {
+      if (!sw) { sw = document.createElement('div'); sw.className = 'snore'; el.appendChild(sw); }
+      sw.innerHTML = '';
+      sw.style.left = (o.snoreX != null ? o.snoreX : 75) + '%'; sw.style.top = (o.snoreY != null ? o.snoreY : 20) + '%';
+      sw.classList.toggle('flip', !!o.flip);
+      const words = [o.snore, 'Zzz…', o.snore];
+      const ph = Math.random() * 4.5;
+      words.forEach((t, i) => { const k = document.createElement('i'); k.textContent = t;
+        k.style.animationDelay = (-ph + i * 1.5).toFixed(2) + 's'; k.style.setProperty('--dx', (i % 2 ? -1 : 1) * (1 + Math.random() * 2) + 'cqw'); sw.appendChild(k); });
+    }
     if (moving && !el._phase) {
       el._phase = (-Math.random() * 12).toFixed(2) + 's';
       el.style.animationDelay = el._phase;
