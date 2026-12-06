@@ -1578,7 +1578,7 @@ window.GAME_DATA = {
           "attack": {
             "mode": "reveal",
             "dbl": true,
-            "image": "kokon_cb_otevreny.png",
+            "image": "kokon_cb_otevreny2.png",
             "sound": "chapadla.mp3"
           }
         }
