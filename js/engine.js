@@ -432,7 +432,7 @@
   const HAND_SETS = { cb: 'ruka_cb', komiks: 'ruka_komiks', foto: 'ruka' };
   function handImage(style, side) {
     const have = D.meta.handSets || ['foto'];   // které sady rukou ve hře jsou (meta.handSets)
-    for (const k of [style, 'komiks', 'foto']) if (HAND_SETS[k] && have.includes(k)) return HAND_SETS[k] + (side === 'l' ? '_l' : '_p') + '.png';
+    for (const k of [style, 'foto', 'komiks']) if (HAND_SETS[k] && have.includes(k)) return HAND_SETS[k] + (side === 'l' ? '_l' : '_p') + '.png';
     return '';
   }
   // Otevření: tvor/kokon sebou škubne a na chvíli ukáže jiný obrázek (at.image), pak se vrátí

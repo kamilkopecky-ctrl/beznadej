@@ -939,6 +939,7 @@
             { empty: '— nic —', onChange: v => { if (v) o.attack = at; else delete o.attack; changed(); drawAttack(); } })));
           if (o.attack) {
             atBox.append(UI.field('Zvuk útoku', UI.soundField(at, 'sound', { empty: '— výchozí —' })));
+            atBox.append(UI.field('Ruce, které ho odhání', UI.select(at, 'hands', [['', 'Výchozí (fotka)'], ['foto', 'Fotka'], ['komiks', 'Komiksové'], ['cb', 'Černobílé (kreslené)'], ['none', 'Žádné ruce']]), 'Podle stylu místnosti.'));
             atBox.append(UI.field('Hláška na konci', UI.soundField(at, 'say', { empty: '— žádná —' }), 'Namluvený povzdech hrdiny, např. hlas_uff.mp3, hlas_potvora.mp3, hlas_ksa.mp3.'));
             if (at.mode === 'stick') atBox.append(UI.field('Obrázek zespodu', UI.imageField ? UI.imageField(at, 'flyImage') : UI.text(at, 'flyImage'), 'Tělo tvora zespodu (bez noh). Nohy jsou v datech jako flyParts (díly s animací Hrabání).'));
             if (at.mode === 'reveal') atBox.append(UI.field('Obrázek po otevření', UI.imageField ? UI.imageField(at, 'image') : UI.text(at, 'image'), 'Ukáže se místo běžného obrázku, pak se vrátí.'));
