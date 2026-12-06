@@ -5166,6 +5166,25 @@ window.GAME_DATA = {
           "chars": 105,
           "model": "eleven_v4"
         }
+      ],
+      "onEnter": [
+        {
+          "when": [
+            {
+              "flag": "branaAktivni"
+            }
+          ],
+          "actions": [
+            {
+              "do": "setRoomImage",
+              "image": "75.jpg"
+            },
+            {
+              "do": "showObject",
+              "object": "portal"
+            }
+          ]
+        }
       ]
     },
     "76": {
@@ -5237,7 +5256,7 @@ window.GAME_DATA = {
     },
     "77": {
       "name": "Kvantová brána",
-      "image": "75.jpg",
+      "image": "77.jpg",
       "music": "Whispering Shadows.mp3",
       "description": "Stojíš přímo před bránou. Prostor uvnitř prstence se vlní jako hladina a vzduch voní ozonem. Ovládací pult bliká: ZADEJTE CÍLOVÉ DATUM.",
       "onEnter": [
@@ -5253,16 +5272,40 @@ window.GAME_DATA = {
               "exit": "datum"
             }
           ]
+        },
+        {
+          "when": [
+            {
+              "notFlag": "branaAktivni"
+            }
+          ],
+          "actions": [
+            {
+              "do": "setFlag",
+              "flag": "branaAktivni",
+              "value": true
+            },
+            {
+              "do": "setRoomImage",
+              "room": "75",
+              "image": "75.jpg"
+            },
+            {
+              "do": "showObject",
+              "room": "75",
+              "object": "portal"
+            }
+          ]
         }
       ],
       "objects": [
         {
           "id": "portal",
           "kind": "decor",
-          "x": 523,
-          "y": 22,
-          "w": 410,
-          "h": 368,
+          "x": 520,
+          "y": 16,
+          "w": 416,
+          "h": 512,
           "className": "portal",
           "hint": "Vír kvantové brány. Uprostřed prstence se vlní světlo jako hladina."
         }

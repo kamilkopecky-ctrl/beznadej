@@ -941,9 +941,12 @@
     const img = $('endingImg');
     img.className = 'kb' + (endI % 4);   // každý snímek jiný pohyb kamery
     void img.offsetWidth;
-    if (sl.intro) cap.innerHTML = '<div class="end-line intro"><span class="k">' + BZ.esc($('endingKind').textContent) + '</span>' + BZ.esc($('endingTitle').textContent) + '</div>';
-    else if (sl.final) cap.innerHTML = '';
-    else cap.innerHTML = '<div class="end-line' + (sl.epi ? ' epi' : '') + '">' + sl.t + '</div>';
+    const html = sl.intro ? '<div class="end-line intro"><span class="k">' + BZ.esc($('endingKind').textContent) + '</span>' + BZ.esc($('endingTitle').textContent) + '</div>'
+      : sl.final ? '' : '<div class="end-line' + (sl.epi ? ' epi' : '') + '">' + sl.t + '</div>';
+    // titulky: předchozí pomalu zmizí (fade out), nový se objeví (fade in)
+    const old = cap.firstElementChild, tok = endTok = (endTok || 0) + 1;
+    if (old && !old.classList.contains('out')) { old.classList.add('out'); setTimeout(() => { if (endTok === tok) cap.innerHTML = html; }, 900); }
+    else cap.innerHTML = html;
     $('endingDots').innerHTML = endSlides.map((_, k) => '<i class="' + (k === endI ? 'on' : k < endI ? 'done' : '') + '"></i>').join('');
     stopEndVoice();
     if (sl.final) return;
@@ -962,7 +965,7 @@
     }
     endT = setTimeout(next, sl.intro ? 4200 : Math.max(5200, 2200 + len * 62));
   }
-  let endAudio = null, endVoices = {};
+  let endAudio = null, endVoices = {}, endTok = 0;
   function stopEndVoice() { if (endAudio) { endAudio.pause(); endAudio = null; applyVolume(); } }
   function endNext() { if (!endSlides[endI] || endSlides[endI].final) return; endGo(endI + 1); }
   $('ending').addEventListener('click', ev => { if (ev.target.closest('button')) return; endNext(); });

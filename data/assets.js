@@ -75,6 +75,7 @@ window.GAME_ASSETS = {
   "75_tma.jpg",
   "76.jpg",
   "76.png",
+  "77.jpg",
   "98.jpg",
   "99.jpg",
   "alfa_ruka.png",
