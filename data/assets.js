@@ -307,6 +307,7 @@ window.GAME_ASSETS = {
   "idcard.mp3",
   "klic.mp3",
   "klice.mp3",
+  "kobylka_plesk.mp3",
   "kosti1.mp3",
   "kosti2.mp3",
   "kudlanka.mp3",

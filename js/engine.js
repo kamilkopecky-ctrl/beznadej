@@ -368,12 +368,14 @@
      o.attack = { mode, sound, say, color }
        mode: 'splat' – skočí na obrazovku a nechá slizké skvrny (žabí bažiňák)
              'miss'  – výpad, těsně mine a stáhne se (brouk, vosa)
+             'slap'  – připlácne se na obrazovku, podrží a odletí (kobylka; at.flyImage = s roztaženými křídly)
              'shoo'  – přiběhne k tobě, odeženeš ho rukama a uteče zpět (mravenec, stonožka)
              'mud'   – hodí po tobě bláto, rozplácne se na „skle“ a steče (bažiňák)
        sound = zvuk útoku, say = hláška hrdiny na konci (mp3), color = barva skvrn */
   const ATTACK_DEF = {
     splat: { sound: 'zaba_plesk.mp3', color: '#9fcf2a' },
     miss: { sound: '' },
+    slap: { sound: '' },
     shoo: { sound: '' },
     mud: { sound: 'blato_plesk.mp3', color: '#80592f' },
   };
@@ -488,6 +490,31 @@
     if (reduce) { ov.remove(); attacking = false; return false; }
     const f = makeFly(); el.style.visibility = 'hidden';
 
+    if (at.mode === 'slap') {
+      // skočí a připlácne se na „sklo“, chvíli drží (třese se), pak odletí pryč a vrátí se na místo.
+      // at.flyImage = obrázek s roztaženými křídly pro odlet (nepovinné)
+      const km = k * .85, T = 2300;
+      f.animate([
+        { translate: '0 0', transform: sc(1) + ' rotate(0deg)', easing: 'cubic-bezier(.4,0,.9,.6)' },
+        { translate: dx * .5 + 'px ' + (dy * .5 - vh * .15) + 'px', transform: sc(km * .4) + ' rotate(-8deg)', offset: .08 },
+        { translate: dx + 'px ' + dy + 'px', transform: sc(km) + ' rotate(-3deg)', offset: .16 },
+        { translate: dx + 'px ' + (dy + vh * .01) + 'px', transform: sc(km * .99) + ' rotate(-2deg)', offset: .3 },
+        { translate: dx + 'px ' + (dy - vh * .01) + 'px', transform: sc(km) + ' rotate(-4deg)', offset: .44, easing: 'cubic-bezier(.5,0,.7,.4)' },
+        { translate: (dx + vw * .15) + 'px ' + (dy - vh * .2) + 'px', transform: sc(km * 1.1) + ' rotate(8deg)', offset: .58 },
+        { translate: (vw * .7) + 'px ' + (-vh * .9) + 'px', transform: sc(k * .2) + ' rotate(25deg)', offset: .8, opacity: 1 },
+        { translate: (vw * .7) + 'px ' + (-vh * .9) + 'px', transform: sc(k * .2) + ' rotate(25deg)', opacity: 0 }
+      ], { duration: T, fill: 'forwards' }).onfinish = () => {
+        ov.remove();
+        el.style.visibility = ''; el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600 });
+        finish();
+      };
+      setTimeout(() => ov.classList.add('hit'), T * .16);
+      if (at.flyImage) setTimeout(() => {
+        const im = f.querySelector(':scope > img:not(.part)'); if (im) im.src = BZ.paths.image(at.flyImage);
+        f.querySelectorAll(':scope > .pw').forEach(w => w.style.display = 'none');
+      }, T * .44);
+      return true;
+    }
     if (at.mode === 'miss') {
       const km = k * .78;
       f.animate([

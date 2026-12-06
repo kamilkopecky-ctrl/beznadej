@@ -935,11 +935,12 @@
         const drawAttack = () => {
           atBox.innerHTML = '';
           const at = o.attack || {};
-          atBox.append(UI.field('Co udělá', UI.select(at, 'mode', [['splat', 'Skočí na obrazovku a nechá slizké skvrny'], ['miss', 'Výpad, který těsně mine'], ['shoo', 'Přiběhne, odeženeš ho rukama'], ['mud', 'Hodí po tobě bláto']],
+          atBox.append(UI.field('Co udělá', UI.select(at, 'mode', [['splat', 'Skočí na obrazovku a nechá slizké skvrny'], ['miss', 'Výpad, který těsně mine'], ['slap', 'Připlácne se na obrazovku a odletí'], ['shoo', 'Přiběhne, odeženeš ho rukama'], ['mud', 'Hodí po tobě bláto']],
             { empty: '— nic —', onChange: v => { if (v) o.attack = at; else delete o.attack; changed(); drawAttack(); } })));
           if (o.attack) {
             atBox.append(UI.field('Zvuk útoku', UI.soundField(at, 'sound', { empty: '— výchozí —' })));
             atBox.append(UI.field('Hláška na konci', UI.soundField(at, 'say', { empty: '— žádná —' }), 'Namluvený povzdech hrdiny, např. hlas_uff.mp3, hlas_potvora.mp3, hlas_ksa.mp3.'));
+            if (at.mode === 'slap') atBox.append(UI.field('Obrázek při odletu', UI.imageField ? UI.imageField(at, 'flyImage') : UI.text(at, 'flyImage', { placeholder: 'např. kobylka_letici.png' }), 'Nepovinné – třeba s roztaženými křídly.'));
             if (at.mode === 'splat' || at.mode === 'mud') atBox.append(UI.field('Barva skvrn', h('input', { type: 'color', value: at.color || (at.mode === 'mud' ? '#80592f' : '#9fcf2a'), oninput: ev => { at.color = ev.target.value; changed(); } })));
           }
         };

@@ -2371,7 +2371,12 @@ window.GAME_DATA = {
               "px": 57,
               "py": 63
             }
-          ]
+          ],
+          "attack": {
+            "mode": "slap",
+            "sound": "kobylka_plesk.mp3",
+            "say": "hlas_uff.mp3"
+          }
         }
       ],
       "exits": [
