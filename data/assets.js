@@ -343,6 +343,7 @@ window.GAME_ASSETS = {
   "Faded Memories.mp3",
   "The Last Bow.mp3",
   "The Last Light.mp3",
+  "The Last Unresolved Note.mp3",
   "Whispering Shadows.mp3",
   "end_of_days.mp3",
   "end_of_days2.mp3",
