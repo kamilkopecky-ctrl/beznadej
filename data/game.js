@@ -7613,7 +7613,8 @@ window.GAME_DATA = {
               "flag": "robotObet"
             }
           ],
-          "text": "Utrženou kovovou ruku robota Alfa jsi vynesl z bunkru. Teď visí u vchodu do Severu a na ní kapitánská čepice. Děti k ní nosí první květiny, které vyrašily."
+          "text": "Utrženou kovovou ruku robota Alfa jsi vynesl z bunkru. Teď visí u vchodu do Severu a na ní kapitánská čepice. Děti k ní nosí první květiny, které vyrašily.",
+          "image": "konec_feromon_ruka.jpg"
         },
         {
           "when": [
@@ -7621,7 +7622,8 @@ window.GAME_DATA = {
               "flag": "robotDoprovod"
             }
           ],
-          "text": "Robot Alfa stojí u dveří bunkru Sever jako strážce. Kapitánskou čepici si prý nechá – sluší mu."
+          "text": "Robot Alfa stojí u dveří bunkru Sever jako strážce. Kapitánskou čepici si prý nechá – sluší mu.",
+          "image": "konec_feromon_alfa.jpg"
         },
         {
           "when": [
@@ -7640,6 +7642,11 @@ window.GAME_DATA = {
         "nvcuza": "konec_feromon_nvcuza.mp3",
         "gqy3bi": "konec_feromon_gqy3bi.mp3",
         "3aksyh": "konec_feromon_3aksyh.mp3"
+      },
+      "images": {
+        "1": "konec_feromon_1.jpg",
+        "2": "konec_feromon_2.jpg",
+        "3": "konec_feromon.jpg"
       }
     },
     "novyzacatek": {
@@ -7673,6 +7680,11 @@ window.GAME_DATA = {
         "1gyzvpi": "konec_novyzacatek_1gyzvpi.mp3",
         "12dxu6m": "konec_novyzacatek_12dxu6m.mp3",
         "19jc7t4": "konec_novyzacatek_19jc7t4.mp3"
+      },
+      "images": {
+        "1": "konec_novyzacatek_1.jpg",
+        "2": "konec_novyzacatek_2.jpg",
+        "4": "konec_novyzacatek.jpg"
       }
     },
     "smycka": {
