@@ -88,6 +88,16 @@
     if (!hit) return null;
     try { const s = JSON.parse(hit.data); return (s && R(s.room)) ? s : null; } catch (e) { return null; }
   }
+  /** Ruční uložená pozice (Menu → Uložit pozici). Nová hra ji nemaže – hráč se k ní může kdykoli vrátit. */
+  const SLOT_KEY = SAVE_KEY + '.slot';
+  function slotGame() {
+    try { const s = JSON.parse(localStorage.getItem(SLOT_KEY)); return (s && R(s.room)) ? s : null; } catch (e) { return null; }
+  }
+  function saveSlot() {
+    if (!started || !S || isDeathRoom(S.room)) return false;
+    S.savedAt = Date.now();
+    try { localStorage.setItem(SLOT_KEY, JSON.stringify(S)); return true; } catch (e) { return false; }
+  }
   function clearSaves() { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(HIST_KEY); }
   /** Načte uloženou pozici (poslední nebo starší) a pokračuje v ní. */
   function loadGame(s) {
@@ -346,8 +356,175 @@
     if (o.kind === 'terminal' || busy) return;
     ensureStarted();
     if (o.clickSound) playSfx(o.clickSound);
+    const rules = () => { if (o.onClick && o.onClick.length) runRules(o.onClick); };
+    const at = attackOf(o);
+    // útok tvora: hlášky z onClick počkají, až útok skončí (jinak by ho zakryly)
+    if (at) { if (!creatureAttack(o, el, at, rules)) rules(); return; }
     if (o.pickup) { pickup(o, el); return; }
-    if (o.onClick && o.onClick.length) runRules(o.onClick);
+    rules();
+  }
+
+  /* ---------------- útok tvora po kliknutí (o.attack) ----------------
+     o.attack = { mode, sound, say, color }
+       mode: 'splat' – skočí na obrazovku a nechá slizké skvrny (žabí bažiňák)
+             'miss'  – výpad, těsně mine a stáhne se (brouk, vosa)
+             'shoo'  – přiběhne k tobě, odeženeš ho rukama a uteče zpět (mravenec, stonožka)
+             'mud'   – hodí po tobě bláto, rozplácne se na „skle“ a steče (bažiňák)
+       sound = zvuk útoku, say = hláška hrdiny na konci (mp3), color = barva skvrn */
+  const ATTACK_DEF = {
+    splat: { sound: 'zaba_plesk.mp3', color: '#9fcf2a' },
+    miss: { sound: '' },
+    shoo: { sound: '' },
+    mud: { sound: 'blato_plesk.mp3', color: '#80592f' },
+  };
+  function attackOf(o) {
+    if (o.attack && o.attack.mode) return o.attack;
+    if (o.jump) return { mode: 'splat', sound: typeof o.jump === 'string' ? o.jump : '', color: o.jumpColor };
+    if (o.jumpMiss) return { mode: 'miss', sound: typeof o.jumpMiss === 'string' ? o.jumpMiss : '' };
+    return null;
+  }
+  let attacking = false;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const HAND_SVG = '<svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#2a1d15"/><stop offset=".55" stop-color="#4a3326"/><stop offset="1" stop-color="#1c130d"/></linearGradient></defs>' +
+    '<path d="M62 320 L74 206 C58 192 40 172 26 146 C19 132 33 121 45 131 L68 155 L63 70 C62 56 81 55 82 69 L87 124 L89 38 C89 24 107 24 107 38 L109 120 L116 46 C117 32 135 33 134 47 L132 126 L142 76 C145 62 161 66 158 80 L148 156 C145 180 139 198 136 212 L150 320 Z" fill="url(#hg)" stroke="#000" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M92 120 C95 150 96 170 94 190 M112 122 C113 150 112 172 110 192" stroke="#000" stroke-width="2.5" fill="none" opacity=".55"/></svg>';
+
+  function attackSplats(ov, color, n) {
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('div'); s.className = 'leap-splat';
+      const sz = i < 3 ? rnd(11, 20) : rnd(4, 9);   // velikost skvrny ve vmin
+      s.style.cssText = '--c:' + color + ';left:' + rnd(8, 92).toFixed(1) + '%;top:' + rnd(6, 72).toFixed(1) + '%;width:' + sz.toFixed(1) + 'vmin;height:' + sz.toFixed(1) + 'vmin;' +
+        'animation-delay:' + rnd(0, .2).toFixed(2) + 's;--hold:' + rnd(2.6, 3.6).toFixed(1) + 's';
+      // jádro + nepravidelné laloky a odstříknuté kapičky
+      const blobs = [[50, 50, 62]];
+      for (let k = 0; k < 7; k++) { const an = rnd(0, 6.28), d = rnd(14, 30); blobs.push([50 + Math.cos(an) * d, 50 + Math.sin(an) * d, rnd(22, 40)]); }
+      for (let k = 0; k < 6; k++) { const an = rnd(0, 6.28), d = rnd(42, 75); blobs.push([50 + Math.cos(an) * d, 50 + Math.sin(an) * d, rnd(5, 12)]); }
+      // pár lesklých odlesků, ať to vypadá mokře
+      for (let k = 0; k < 3; k++) { const g = document.createElement('i'); g.className = 'gl'; const w = rnd(5, 12); g.style.cssText = 'left:' + rnd(30, 60).toFixed(1) + '%;top:' + rnd(28, 55).toFixed(1) + '%;width:' + w.toFixed(1) + '%;height:' + (w * .55).toFixed(1) + '%;z-index:1'; s.appendChild(g); }
+      blobs.forEach(([x, y, w]) => { const b = document.createElement('i'); b.style.cssText = 'left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;width:' + w.toFixed(1) + '%;height:' + (w * rnd(.8, 1.2)).toFixed(1) + '%'; s.appendChild(b); });
+      // stékající pramínky
+      const runs = 1 + Math.floor(Math.random() * 3);
+      for (let k = 0; k < runs; k++) { const r = document.createElement('b'); r.style.cssText = 'left:' + rnd(28, 70).toFixed(1) + '%;width:' + rnd(6, 12).toFixed(1) + '%;--len:' + rnd(60, 190).toFixed(0) + '%;animation-delay:' + rnd(.3, 1.2).toFixed(2) + 's'; s.appendChild(r); }
+      ov.appendChild(s);
+    }
+  }
+
+  function creatureAttack(o, el, at, done) {
+    if (attacking) return false;
+    const def = ATTACK_DEF[at.mode]; if (!def) return false;
+    attacking = true; hideTip();
+    const snd = at.sound || def.sound || o.hoverSound; if (snd) playSfx(snd);
+    const color = at.color || def.color || '#9fcf2a';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ov = document.createElement('div'); ov.className = 'leap'; document.body.appendChild(ov);
+    let ended = false;
+    const finish = (delay) => setTimeout(() => {
+      if (ended) return; ended = true;
+      el.style.visibility = ''; attacking = false;
+      if (at.say) playSfx(at.say);
+      if (done) setTimeout(done, at.say ? 250 : 0);
+    }, delay || 0);
+    const cleanup = ms => setTimeout(() => ov.remove(), ms);
+    // létající kopie tvora i se všemi díly (křídla, nohy…)
+    const r = el.getBoundingClientRect();
+    const flipT = o.flip ? ' scaleX(-1)' : '';
+    const makeFly = () => {
+      const f = el.cloneNode(true);
+      f.querySelectorAll(':scope > .sparks, :scope > .drips').forEach(x => x.remove());
+      f.removeAttribute('data-id'); f.classList.remove('ground', 'hover');
+      f.classList.add('leap-fly');
+      f.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;transform:' + (flipT || 'none') + ';visibility:visible';
+      ov.appendChild(f); return f;
+    };
+    const vw = innerWidth, vh = innerHeight;
+    const k = Math.max(vw * 1.25 / r.width, vh * 1.25 / r.height);
+    const dx = vw / 2 - (r.left + r.width / 2), dy = vh / 2 - (r.top + r.height / 2);
+    const sc = s => 'scale(' + s + ')' + flipT;
+
+    if (at.mode === 'splat') {
+      if (reduce) { attackSplats(ov, color, 7); cleanup(5200); finish(600); return true; }
+      const f = makeFly(); el.style.visibility = 'hidden';
+      f.animate([
+        { translate: '0 0', transform: sc(1) },
+        { translate: dx * .5 + 'px ' + (dy * .5 - vh * .12) + 'px', transform: sc(k * .35), offset: .45 },
+        { translate: dx + 'px ' + dy + 'px', transform: sc(k) }
+      ], { duration: 380, easing: 'cubic-bezier(.4,0,.9,.6)', fill: 'forwards' }).onfinish = () => {
+        ov.classList.add('hit'); attackSplats(ov, color, 6 + Math.floor(rnd(0, 4)));
+        f.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 1, offset: .3 }, { opacity: 0, filter: 'blur(6px)', transform: sc(k * 1.03) }],
+          { duration: 650, fill: 'forwards' }).onfinish = () => { f.remove(); el.style.visibility = ''; };
+        finish(900);
+      };
+      cleanup(5600);
+      return true;
+    }
+
+    if (at.mode === 'mud') {
+      // tvor se napřáhne a hodí; hrouda bláta letí k tobě a rozplácne se
+      el.animate([{ translate: '0 0' }, { translate: '0 -3%', offset: .4 }, { translate: '0 1%', offset: .7 }, { translate: '0 0' }], { duration: 420 });
+      const lump = document.createElement('i'); lump.className = 'leap-lump'; lump.style.setProperty('--c', color);
+      const sx = r.left + r.width * .5, sy = r.top + r.height * .35, s0 = Math.max(10, r.width * .12);
+      Object.assign(lump.style, { left: sx - s0 / 2 + 'px', top: sy - s0 / 2 + 'px', width: s0 + 'px', height: s0 + 'px' });
+      ov.appendChild(lump);
+      const tx = rnd(.3, .7) * vw - sx, ty = rnd(.25, .55) * vh - sy, big = Math.max(vw, vh) * .32 / s0;
+      lump.animate([
+        { translate: '0 0', transform: 'scale(1) rotate(0deg)' },
+        { translate: tx * .5 + 'px ' + (ty * .5 - vh * .18) + 'px', transform: 'scale(' + big * .3 + ') rotate(200deg)', offset: .5 },
+        { translate: tx + 'px ' + ty + 'px', transform: 'scale(' + big + ') rotate(380deg)' }
+      ], { duration: reduce ? 1 : 520, delay: reduce ? 0 : 180, easing: 'cubic-bezier(.45,0,.9,.7)', fill: 'forwards' }).onfinish = () => {
+        lump.remove(); ov.classList.add('hit'); attackSplats(ov, color, 8 + Math.floor(rnd(0, 4)));
+        finish(1100);
+      };
+      cleanup(5800);
+      return true;
+    }
+
+    if (reduce) { ov.remove(); attacking = false; return false; }
+    const f = makeFly(); el.style.visibility = 'hidden';
+
+    if (at.mode === 'miss') {
+      const km = k * .78;
+      f.animate([
+        { translate: '0 0', transform: sc(1), easing: 'cubic-bezier(.4,0,.8,.6)' },
+        { translate: dx * .9 + 'px ' + dy * .9 + 'px', transform: sc(km), offset: .3, easing: 'linear' },
+        { translate: dx * .92 + 'px ' + dy * .92 + 'px', transform: sc(km * 1.03), offset: .45, easing: 'cubic-bezier(.3,0,.2,1)' },
+        { translate: '0 0', transform: sc(1) }
+      ], { duration: 1000, fill: 'forwards' }).onfinish = () => { ov.remove(); finish(); };
+      setTimeout(() => ov.classList.add('hit'), 300);
+      return true;
+    }
+
+    if (at.mode === 'shoo') {
+      // přiběhne (s cupitáním), ruce ho odháněj, couvne a uteče zpět
+      const km = k * .62, T = 1900;
+      const run = [];
+      for (let i = 0; i <= 6; i++) {
+        const p = i / 6, e = p * p * (3 - 2 * p);
+        run.push({ translate: dx * .85 * e + 'px ' + (dy * .85 * e + (i % 2 ? -1 : 1) * r.height * .04 * (1 - p)) + 'px', transform: sc(1 + (km - 1) * e) + ' rotate(' + (i % 2 ? 2 : -2) + 'deg)', offset: p * .3 });
+      }
+      run.push({ translate: dx * .85 + 'px ' + dy * .85 + 'px', transform: sc(km) + ' rotate(-4deg)', offset: .42 });
+      run.push({ translate: dx * .9 + 'px ' + (dy * .85 - vh * .02) + 'px', transform: sc(km * .93) + ' rotate(6deg)', offset: .55 });
+      run.push({ translate: dx * .6 + 'px ' + dy * .6 + 'px', transform: sc(km * .55) + ' rotate(-3deg)', offset: .7 });
+      run.push({ translate: '0 0', transform: sc(1) + ' rotate(0deg)', offset: 1 });
+      f.animate(run, { duration: T, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => { ov.remove(); finish(); };
+      // ruce
+      ['l', 'r'].forEach((side, i) => {
+        const h = document.createElement('div'); h.className = 'leap-hand ' + side; h.innerHTML = HAND_SVG; ov.appendChild(h);
+        const sgn = side === 'l' ? 1 : -1;
+        h.animate([
+          { translate: '0 110%', rotate: sgn * -25 + 'deg', offset: 0 },
+          { translate: '0 110%', rotate: sgn * -25 + 'deg', offset: .3 },
+          { translate: '0 18%', rotate: sgn * 18 + 'deg', offset: .38 + i * .03 },
+          { translate: '0 26%', rotate: sgn * -14 + 'deg', offset: .47 + i * .03 },
+          { translate: '0 16%', rotate: sgn * 22 + 'deg', offset: .56 + i * .03 },
+          { translate: '0 30%', rotate: sgn * -6 + 'deg', offset: .68 },
+          { translate: '0 115%', rotate: sgn * -20 + 'deg', offset: .85 },
+          { translate: '0 115%', rotate: sgn * -20 + 'deg', offset: 1 }
+        ], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
+      });
+      setTimeout(() => ov.classList.add('hit'), T * .45);
+      return true;
+    }
+    ov.remove(); el.style.visibility = ''; attacking = false; return false;
   }
 
   function pickup(o, el) {
@@ -972,6 +1149,12 @@
     const old = olderGame();
     $('btnOlder').style.display = old ? '' : 'none';
     $('btnOlder').innerHTML = old ? 'POZICE PŘED 5 MINUTAMI<small>' + BZ.esc(slotInfo(old)) + '</small>' : '';
+    const canSave = started && S && !isDeathRoom(S.room) && !testMode;
+    $('btnSaveSlot').style.display = canSave ? '' : 'none';
+    const slot = slotGame();
+    $('btnSaveSlot').innerHTML = 'ULOŽIT POZICI' + (slot ? '<small>přepíše: ' + BZ.esc(slotInfo(slot)) + '</small>' : '');
+    $('btnLoadSlot').style.display = slot ? '' : 'none';
+    $('btnLoadSlot').innerHTML = slot ? 'NAČÍST ULOŽENOU POZICI<small>' + BZ.esc(slotInfo(slot)) + '</small>' : '';
     $('endingsInfo').innerHTML = endingsSummary();
     show('start');
   }
@@ -983,6 +1166,16 @@
       const s = savedGame(); if (s) S = Object.assign(newState(), s);
       beginGame();
     }
+  };
+  $('btnSaveSlot').onclick = () => {
+    if (slotGame() && !confirm('Přepsat dříve uloženou pozici?')) return;
+    if (saveSlot()) { hide('start'); toast('💾 Pozice uložena: ' + slotInfo(S)); }
+    else toast('Pozici se nepodařilo uložit.');
+  };
+  $('btnLoadSlot').onclick = () => {
+    const s = slotGame(); if (!s) return;
+    if (started && !isDeathRoom(S.room) && !confirm('Načíst uloženou pozici? Postup od té doby se ztratí.')) return;
+    hide('start'); loadGame(s);
   };
   $('btnOlder').onclick = () => {
     const o = olderGame(); if (!o) return;

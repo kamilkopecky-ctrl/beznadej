@@ -931,6 +931,20 @@
         };
         drawDrips();
         out.push(UI.card('💧 Kapky (sliz, krev…)', 'Místa na obrázku (v % šířky a výšky), kde se tvoří kapky a padají dolů – třeba konce křídel nebo tlama.', drBox));
+        const atBox = h('div');
+        const drawAttack = () => {
+          atBox.innerHTML = '';
+          const at = o.attack || {};
+          atBox.append(UI.field('Co udělá', UI.select(at, 'mode', [['splat', 'Skočí na obrazovku a nechá slizké skvrny'], ['miss', 'Výpad, který těsně mine'], ['shoo', 'Přiběhne, odeženeš ho rukama'], ['mud', 'Hodí po tobě bláto']],
+            { empty: '— nic —', onChange: v => { if (v) o.attack = at; else delete o.attack; changed(); drawAttack(); } })));
+          if (o.attack) {
+            atBox.append(UI.field('Zvuk útoku', UI.soundField(at, 'sound', { empty: '— výchozí —' })));
+            atBox.append(UI.field('Hláška na konci', UI.soundField(at, 'say', { empty: '— žádná —' }), 'Namluvený povzdech hrdiny, např. hlas_uff.mp3, hlas_potvora.mp3, hlas_ksa.mp3.'));
+            if (at.mode === 'splat' || at.mode === 'mud') atBox.append(UI.field('Barva skvrn', h('input', { type: 'color', value: at.color || (at.mode === 'mud' ? '#80592f' : '#9fcf2a'), oninput: ev => { at.color = ev.target.value; changed(); } })));
+          }
+        };
+        drawAttack();
+        out.push(UI.card('⚔️ Útok po kliknutí', 'Když na tvora hráč klikne, tvor „zaútočí“ přes celou obrazovku. Hlášky z „Po kliknutí“ se ukážou až po útoku.', atBox));
         const frBox = h('div');
         const drawFrames = () => {
           frBox.innerHTML = '';

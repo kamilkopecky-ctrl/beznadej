@@ -280,3 +280,24 @@ body.god::after {
 .pz-close:hover { background: #eee; color: #000; }
 @media (prefers-reduced-motion: reduce) { .pz-area.shock { animation: none; } }
 .ending-epi { margin-top: 1em; padding-top: .8em; border-top: 1px solid rgba(255,255,255,.25); font-style: italic; opacity: .92; }
+/* skok tvora na obrazovku (o.jump) a slizké skvrny po něm */
+.leap { position: fixed; inset: 0; z-index: 900; pointer-events: none; overflow: hidden; }
+.leap > .leap-fly { position: fixed; margin: 0; transform-origin: 50% 50%; filter: drop-shadow(0 2vmin 3vmin rgba(0,0,0,.6)); animation: none; transition: none; pointer-events: none; }
+.leap > .leap-lump { position: fixed; display: block; border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 60%, #fff) 0 10%, var(--c) 40%, color-mix(in srgb, var(--c) 60%, #000) 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+.leap > .leap-hand { position: fixed; bottom: -6vh; width: 40vmin; translate: 0 110%; transform-origin: 50% 100%; filter: drop-shadow(0 0 1.5vmin rgba(0,0,0,.7)); }
+.leap > .leap-hand.l { left: 16%; }
+.leap > .leap-hand.r { right: 16%; scale: -1 1; }
+.leap > .leap-hand svg { display: block; width: 100%; height: auto; }
+.leap.hit { animation: leap-shake .28s linear; }
+@keyframes leap-shake { 0%,100% { translate: 0 0; } 25% { translate: -1.2vmin .8vmin; } 50% { translate: 1vmin -.6vmin; } 75% { translate: -.6vmin -.4vmin; } }
+.leap-splat { position: absolute; translate: -50% -50%; opacity: 0; filter: drop-shadow(0 0 .12vmin rgba(0,0,0,.8)) drop-shadow(0 .3vmin .5vmin rgba(0,0,0,.4));
+  animation: leap-splat calc(var(--hold, 3s) + 1.4s) ease-in forwards; }
+.leap-splat > i { position: absolute; translate: -50% -50%; border-radius: 50%; background: var(--c); }
+.leap-splat > i.gl { background: rgba(255,255,255,.38); filter: blur(.15vmin); }
+.leap-splat > b { position: absolute; top: 50%; height: 0; border-radius: 0 0 45% 45% / 0 0 30% 30%;
+  background: var(--c);
+  animation: leap-run 3.4s cubic-bezier(.5,0,.9,.6) forwards; }
+@keyframes leap-splat { 0% { opacity: 0; scale: .2; } 5% { opacity: .92; scale: 1.12; } 10% { scale: 1; } 70% { opacity: .88; } 100% { opacity: 0; } }
+@keyframes leap-run { 0% { height: 0; } 100% { height: var(--len); } }

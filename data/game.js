@@ -1,7 +1,7 @@
 window.GAME_DATA = {
   "meta": {
     "title": "Beznaděj: Konec a začátek",
-    "version": "0.30",
+    "version": "0.9",
     "baseWidth": 1456,
     "baseHeight": 816,
     "startRoom": "0",
@@ -727,7 +727,12 @@ window.GAME_DATA = {
               "s": 6,
               "c": "#ff2a1a"
             }
-          ]
+          ],
+          "attack": {
+            "mode": "shoo",
+            "sound": "hmyz_utok.mp3",
+            "say": "hlas_ksa.mp3"
+          }
         }
       ],
       "exits": [
@@ -1047,7 +1052,12 @@ window.GAME_DATA = {
               "s": 4.5,
               "c": "#ff2a1a"
             }
-          ]
+          ],
+          "attack": {
+            "mode": "shoo",
+            "sound": "hmyz_utok.mp3",
+            "say": "hlas_ksa.mp3"
+          }
         }
       ],
       "exits": [
@@ -1244,7 +1254,12 @@ window.GAME_DATA = {
               "s": 3.5,
               "c": "#ff2a1a"
             }
-          ]
+          ],
+          "attack": {
+            "mode": "shoo",
+            "sound": "hmyz_utok.mp3",
+            "say": "hlas_ksa.mp3"
+          }
         }
       ],
       "exits": [
@@ -1311,7 +1326,12 @@ window.GAME_DATA = {
               "s": 3.6,
               "c": "#62ff3a"
             }
-          ]
+          ],
+          "attack": {
+            "mode": "shoo",
+            "sound": "stonozka_utok.mp3",
+            "say": "hlas_ksa.mp3"
+          }
         },
         {
           "id": "knihy1",
@@ -1664,7 +1684,12 @@ window.GAME_DATA = {
               "y": 67
             }
           ],
-          "dripColor": "#8fb81c"
+          "dripColor": "#8fb81c",
+          "attack": {
+            "mode": "miss",
+            "sound": "mura_vypad.mp3",
+            "say": "hlas_uff.mp3"
+          }
         },
         {
           "kind": "decor",
@@ -1736,7 +1761,10 @@ window.GAME_DATA = {
           "w": 240,
           "hint": "Bažiňák! Tlustý, slizký a celý zarostlý mechem. Cení zuby, ale je zcela neškodný – jen se tak tváří.",
           "hoverSound": "bazinak_kvak.mp3",
-          "className": "breathe m-twitch ground enemy"
+          "className": "breathe m-twitch ground enemy",
+          "attack": {
+            "mode": "splat"
+          }
         },
         {
           "id": "mrtvaVosa",
@@ -1858,7 +1886,11 @@ window.GAME_DATA = {
           "y": 365,
           "w": 115,
           "className": "breathe m-twitch ground enemy",
-          "hint": "Další bažiňák. Stojí na břehu, slizký jako mokrý mech, a cení na tebe zuby."
+          "hint": "Další bažiňák. Stojí na břehu, slizký jako mokrý mech, a cení na tebe zuby.",
+          "attack": {
+            "mode": "mud",
+            "say": "hlas_potvora.mp3"
+          }
         },
         {
           "kind": "decor",
@@ -1869,7 +1901,10 @@ window.GAME_DATA = {
           "w": 215,
           "flip": true,
           "className": "breathe m-twitch ground enemy",
-          "hint": "Z mělčiny se vynořil další bažiňák – placatější, rozplizlý, s tlamou plnou zubů. Sliz z něj kape zpátky do jezírka. Radši k němu nechoď blíž."
+          "hint": "Z mělčiny se vynořil další bažiňák – placatější, rozplizlý, s tlamou plnou zubů. Sliz z něj kape zpátky do jezírka. Radši k němu nechoď blíž.",
+          "attack": {
+            "mode": "splat"
+          }
         }
       ],
       "exits": [
@@ -2009,7 +2044,12 @@ window.GAME_DATA = {
               "px": 53.1,
               "py": 58.6
             }
-          ]
+          ],
+          "attack": {
+            "mode": "miss",
+            "sound": "vosa_vypad.mp3",
+            "say": "hlas_uff.mp3"
+          }
         }
       ],
       "exits": [
@@ -2105,7 +2145,11 @@ window.GAME_DATA = {
           "w": 150,
           "className": "breathe m-twitch ground enemy",
           "hoverSound": "bazinak_kvak.mp3",
-          "hint": "Bahenní bažiňák – připomíná obří žížalu s rukama. Kouká na dveře bunkru stejně jako ty. Že by taky chtěl dovnitř?"
+          "hint": "Bahenní bažiňák – připomíná obří žížalu s rukama. Kouká na dveře bunkru stejně jako ty. Že by taky chtěl dovnitř?",
+          "attack": {
+            "mode": "mud",
+            "say": "hlas_potvora.mp3"
+          }
         },
         {
           "kind": "decor",
@@ -2170,7 +2214,7 @@ window.GAME_DATA = {
           "x": 260,
           "y": 355,
           "w": 210,
-          "className": "breathe m-twitch ground enemy",
+          "className": "ground enemy",
           "hoverSound": "vrceni2.mp3",
           "hint": "V dálce se mezi kameny přikrčila zubatá bestie a hladově cvaká tlamou naprázdno. Dál na východ jich bude víc…",
           "frames": [
@@ -2234,7 +2278,12 @@ window.GAME_DATA = {
           "w": 340,
           "className": "breathe m-skitter ground enemy",
           "hoverSound": "kudlanka.mp3",
-          "hint": "Obří rezavý mravenec slídí u cesty a cvaká kusadly. Zatím si tě nevšiml."
+          "hint": "Obří rezavý mravenec slídí u cesty a cvaká kusadly. Zatím si tě nevšiml.",
+          "attack": {
+            "mode": "shoo",
+            "sound": "hmyz_utok.mp3",
+            "say": "hlas_ksa.mp3"
+          }
         }
       ],
       "exits": [
@@ -2404,7 +2453,12 @@ window.GAME_DATA = {
           "w": 380,
           "className": "breathe m-crawl ground enemy",
           "hoverSound": "kudlanka.mp3",
-          "hint": "Černý mravenec s rudě žhnoucíma očima hlídkuje před bunkrem. Kusadla má jako dvě kosy."
+          "hint": "Černý mravenec s rudě žhnoucíma očima hlídkuje před bunkrem. Kusadla má jako dvě kosy.",
+          "attack": {
+            "mode": "shoo",
+            "sound": "hmyz_utok.mp3",
+            "say": "hlas_ksa.mp3"
+          }
         }
       ],
       "exits": [
@@ -2888,7 +2942,7 @@ window.GAME_DATA = {
       "name": "Vraky u silnice",
       "image": "51.jpg",
       "music": "endless_night.mp3",
-      "description": "Pokračuješ dál... Pořád to ještě jde... U cesty vidíš zbytky vraky dopravních prostředků.",
+      "description": "Pokračuješ dál... Pořád to ještě jde... U cesty vidíš zbytky vraků dopravních prostředků.",
       "objects": [
         {
           "id": "jiskry6",
@@ -2936,7 +2990,7 @@ window.GAME_DATA = {
       ],
       "voice": {
         "file": "room_52.mp3",
-        "hash": "m509ly",
+        "hash": "xnif3k",
         "chars": 89,
         "model": "eleven_v4"
       }
@@ -2995,7 +3049,7 @@ window.GAME_DATA = {
       "exits": [
         {
           "id": "e1",
-          "label": "VRÁTIT SE K VRAKŮM U SILNICE",
+          "label": "VRÁTIT SE K VRAKU MOTORKY",
           "to": "52"
         },
         {
@@ -3072,14 +3126,6 @@ window.GAME_DATA = {
               ],
               "actions": [
                 {
-                  "do": "jolt",
-                  "object": "brouk"
-                },
-                {
-                  "do": "sound",
-                  "file": "lavabeetle.mp3"
-                },
-                {
                   "do": "setFlag",
                   "flag": "broukCvakl",
                   "value": true
@@ -3093,20 +3139,16 @@ window.GAME_DATA = {
             {
               "actions": [
                 {
-                  "do": "jolt",
-                  "object": "brouk"
-                },
-                {
-                  "do": "sound",
-                  "file": "lavabeetle.mp3"
-                },
-                {
                   "do": "message",
                   "text": "Brouk na tebe jen výhružně cvakl klepety. Dohoda platí: ty necháš na pokoji jeho, on tebe."
                 }
               ]
             }
-          ]
+          ],
+          "attack": {
+            "mode": "miss",
+            "sound": "brouk_vypad.mp3"
+          }
         }
       ],
       "exits": [
@@ -3662,7 +3704,12 @@ window.GAME_DATA = {
           "x": 960,
           "y": 560,
           "w": 380,
-          "hint": "Obří stonožka vylézá zpod palandy. Stovky nohou cvakají o kovovou podlahu. Kostry jí zřejmě nestačily…"
+          "hint": "Obří stonožka vylézá zpod palandy. Stovky nohou cvakají o kovovou podlahu. Kostry jí zřejmě nestačily…",
+          "attack": {
+            "mode": "shoo",
+            "sound": "stonozka_utok.mp3",
+            "say": "hlas_ksa.mp3"
+          }
         }
       ],
       "exits": [
