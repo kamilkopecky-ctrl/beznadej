@@ -140,6 +140,9 @@ body.not-started #scene, body.not-started #inventory, body.not-started #diaryBtn
 .box img { max-width: 100%; margin-top: 10px; }
 .box .close-hint { display: block; font-size: 1.1rem; color: #777; margin-top: 10px; font-weight: 400; }
 .hl { color: var(--hl); }
+/* písmo hry nemá hezkou kurzívu – citace, hlasy a záznamy (<i>, <em>) se místo kurzívy odliší barvou */
+i, em { font-style: normal; color: #ffcf7a; }
+.ending-text i, .ending-text em { color: #ffe2a8; }
 #deathBox { color: var(--danger); font-size: 2.6rem; }
 
 #start {
@@ -279,7 +282,7 @@ body.god::after {
 .pz-close { font: inherit; font-weight: 700; padding: 6px 14px; background: #000; color: #eee; border: 2px solid #eee; cursor: pointer; }
 .pz-close:hover { background: #eee; color: #000; }
 @media (prefers-reduced-motion: reduce) { .pz-area.shock { animation: none; } }
-.ending-epi { margin-top: 1em; padding-top: .8em; border-top: 1px solid rgba(255,255,255,.25); font-style: italic; opacity: .92; }
+.ending-epi { margin-top: 1em; padding-top: .8em; border-top: 1px solid rgba(255,255,255,.25); color: #e8c98a; opacity: .92; }
 /* skok tvora na obrazovku (o.jump) a slizké skvrny po něm */
 .leap { position: fixed; inset: 0; z-index: 900; pointer-events: none; overflow: hidden; }
 .leap > .leap-fly { position: fixed; margin: 0; transform-origin: 50% 50%; filter: drop-shadow(0 2vmin 3vmin rgba(0,0,0,.6)); animation: none; transition: none; pointer-events: none; }

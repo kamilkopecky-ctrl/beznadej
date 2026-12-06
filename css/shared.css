@@ -203,7 +203,7 @@
 .term-log .me { color: #ddd; }
 .term-log .me::before { content: '> '; color: #2cff00; }
 .term-log .ai { margin-bottom: .8em; text-shadow: 0 0 .4cqw rgba(44, 255, 0, .5); }
-.term-log .sys { color: #888; font-style: italic; }
+.term-log .sys { color: #888; }
 .term-log .boot { color: #1fae00; font-style: normal; font-family: Consolas, "Courier New", monospace; font-size: .9em; }
 .term-log .term-art {
   margin: .5em auto .7em; width: fit-content; font-family: Consolas, "Courier New", monospace; font-size: 1.2em; line-height: 1.12;
@@ -245,6 +245,7 @@
 .diary-sheet .page img { width: 100%; max-height: 100%; object-fit: contain; object-position: top; display: block; border-radius: .3cqw; }
 .diary-sheet .page img.banner { max-height: 42%; object-fit: contain; object-position: center; margin: 0 auto .4em; }
 .diary-sheet .page .hl { color: #7a0000; }
+.diary-sheet .page i, .diary-sheet .page em { font-style: normal; color: #5a3a10; }
 .diary-sheet .page .locked { color: #000; }
 .diary-sheet .nav { position: absolute; opacity: .5; cursor: pointer; transition: opacity .2s; }
 .diary-sheet .nav:hover { opacity: 1; }
