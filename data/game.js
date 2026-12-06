@@ -5255,7 +5255,18 @@ window.GAME_DATA = {
           ]
         }
       ],
-      "objects": [],
+      "objects": [
+        {
+          "id": "portal",
+          "kind": "decor",
+          "x": 523,
+          "y": 22,
+          "w": 410,
+          "h": 368,
+          "className": "portal",
+          "hint": "Vír kvantové brány. Uprostřed prstence se vlní světlo jako hladina."
+        }
+      ],
       "exits": [
         {
           "id": "datum",
