@@ -311,3 +311,6 @@ body.no-sparks .obj > .sparks { display: none; }
 .obj.nohit { pointer-events: none; }
 .obj.reveal-shake { animation: rv-shake .09s linear infinite alternate; }
 @keyframes rv-shake { from { translate: -1.5% 0; rotate: -2deg; } to { translate: 1.5% 0; rotate: 2deg; } }
+/* rychlé mávání do stran (hmyz za letu, např. saranče při náletu) */
+.obj > .pw > img.p-flapxf { animation: p-flapxf .075s linear infinite alternate; }
+@keyframes p-flapxf { from { scale: 1 1; } to { scale: .3 .96; } }

@@ -893,7 +893,7 @@
           hd ? h('div', { class: 'row4' },
             UI.field('Střed X %', UI.num(hd, 'x', { min: 0, max: 100 })), UI.field('Střed Y %', UI.num(hd, 'y', { min: 0, max: 100 })),
             UI.field('Šířka %', UI.num(hd, 'rx', { min: 1, max: 60 })), UI.field('Výška %', UI.num(hd, 'ry', { min: 1, max: 60 }))) : null));
-        const ANIMS = [['flap', 'Mávání (křídla)'], ['flapx', 'Mávání do stran (křídla zepředu)'], ['nod', 'Kývání / natočení (hlava)'], ['kick', 'Kopnutí (noha)'], ['wiggle', 'Kmitání sem a tam'], ['dangle', 'Houpání (visící nohy za letu)'], ['pinch', 'Cvakání kusadlem – levé'], ['pinchr', 'Cvakání kusadlem – pravé'], ['scrab', 'Hrabání (nohy na skle)']];
+        const ANIMS = [['flap', 'Mávání (křídla)'], ['flapx', 'Mávání do stran (křídla zepředu)'], ['flapxf', 'Rychlé mávání do stran (hmyz za letu)'], ['nod', 'Kývání / natočení (hlava)'], ['kick', 'Kopnutí (noha)'], ['wiggle', 'Kmitání sem a tam'], ['dangle', 'Houpání (visící nohy za letu)'], ['pinch', 'Cvakání kusadlem – levé'], ['pinchr', 'Cvakání kusadlem – pravé'], ['scrab', 'Hrabání (nohy na skle)']];
         const partsBox = h('div');
         const drawParts = () => {
           partsBox.innerHTML = '';

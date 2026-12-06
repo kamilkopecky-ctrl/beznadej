@@ -124,7 +124,7 @@
       el.classList.add('has-head');
     } else if (head) { head.remove(); el.classList.remove('has-head'); }
     // Pohyblivé díly: samostatné vrstvy (křídla, hlava, noha) nad tělem, každá s vlastním pohybem.
-    // o.parts = [{ image, anim: 'flap'|'flapx'|'nod'|'kick'|'wiggle'|'dangle'|'pinch'|'pinchr'|'scrab', px, py, under }]  (under = díl leží ZA tělem, např. křídla)  (px/py = bod otáčení v % obrázku)
+    // o.parts = [{ image, anim: 'flap'|'flapx'|'flapxf'|'nod'|'kick'|'wiggle'|'dangle'|'pinch'|'pinchr'|'scrab', px, py, under }]  (under = díl leží ZA tělem, např. křídla)  (px/py = bod otáčení v % obrázku)
     const parts = (o.parts || []).filter(p => p && p.image);
     const wraps = el.querySelectorAll(':scope > .pw:not(.eyes-w):not(.fr)');
     wraps.forEach((w, i) => { if (i >= parts.length) w.remove(); });

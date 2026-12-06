@@ -4039,8 +4039,15 @@ window.GAME_DATA = {
             "flyRatio": 0.53875,
             "flyParts": [
               {
+                "image": "sarance_nalet_kridla2.png",
+                "anim": "flapxf",
+                "px": 50,
+                "py": 46,
+                "under": true
+              },
+              {
                 "image": "sarance_nalet_kridla.png",
-                "anim": "flapx",
+                "anim": "flapxf",
                 "px": 50,
                 "py": 46,
                 "under": true
