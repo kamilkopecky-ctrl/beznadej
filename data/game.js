@@ -2272,7 +2272,7 @@ window.GAME_DATA = {
         {
           "id": "mravenec",
           "kind": "decor",
-          "image": "mravenec_komiks.png",
+          "image": "mravenec_komiks_telo.png",
           "x": 110,
           "y": 510,
           "w": 340,
@@ -2283,7 +2283,21 @@ window.GAME_DATA = {
             "mode": "shoo",
             "sound": "hmyz_utok.mp3",
             "say": "hlas_ksa.mp3"
-          }
+          },
+          "parts": [
+            {
+              "image": "mravenec_kusadlo_l.png",
+              "anim": "pinch",
+              "px": 56.7,
+              "py": 39.1
+            },
+            {
+              "image": "mravenec_kusadlo_p.png",
+              "anim": "pinchr",
+              "px": 75.5,
+              "py": 38.7
+            }
+          ]
         }
       ],
       "exits": [
@@ -2592,12 +2606,7 @@ window.GAME_DATA = {
           "w": 400,
           "hoverSound": "vrceni.mp3",
           "hint": "Odporná, hladová, zmutovaná bestie, která žije v poušti... Nezahrával bych si s ní!",
-          "className": "breathe m-twitch ground enemy",
-          "frames": [
-            "bestie_hlava_vys.png",
-            "bestie_hlava_nejvys.png"
-          ],
-          "frameHold": 1.2
+          "className": "ground enemy"
         },
         {
           "id": "zubatec2",
@@ -2608,7 +2617,7 @@ window.GAME_DATA = {
           "w": 220,
           "hoverSound": "vrceni2.mp3",
           "hint": "Bestie vypadá dost hladově!",
-          "className": "breathe m-twitch ground enemy",
+          "className": "ground enemy",
           "flip": true
         },
         {

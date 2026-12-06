@@ -93,7 +93,7 @@ Volba **Stín na zemi** (u obrázku v editoru → „Chování“) dá pod pří
 
 **Nápisy na zdech:** přidej objekt typu Text a v „Styl nápisu“ vyber sprej (rudý, bílý, žlutý, zelený, černý) nebo křídu. Velikost písma se řídí šířkou objektu, doladit ji jde polem „Velikost písma (×)“, náklon polem „Otočení“, sytost „Průhledností“. Zalomení řádku je `<br>`. Font Rubik Wet Paint se načítá z Google Fonts. Ve městě jsou nápisy už přímo v pozadích (banka, knihovna, zastávka, nemocnice, ulička) – na nich je jen neviditelná klikací plocha s hláškou.
 
-**Pohyblivé díly:** u obrázku tvora (karta „🦋 Pohyblivé díly“) přidáš vrstvu – křídla, hlavu nebo nohu – se stejným plátnem jako tělo. Díl se hýbe kolem „kloubu“ (bod v % obrázku): mávání, mávání do stran (křídla zepředu), kývání, kopnutí, kmitání nebo houpání (visící nohy za letu). Tělo musí být bez toho dílu (dokreslené místo pod ním). Zaškrtnutím „díl je ZA tělem“ se díl vykreslí pod tělo (křídla můry). Takhle animovaná je vosa (33 – křídla i 5 nohou), kudlanka (65), kobylka (42) a můra (30).
+**Pohyblivé díly:** u obrázku tvora (karta „🦋 Pohyblivé díly“) přidáš vrstvu – křídla, hlavu nebo nohu – se stejným plátnem jako tělo. Díl se hýbe kolem „kloubu“ (bod v % obrázku): mávání, mávání do stran (křídla zepředu), kývání, kopnutí, kmitání, houpání (visící nohy za letu) nebo cvakání kusadly (levé + pravé cvakají spolu). Tělo musí být bez toho dílu (dokreslené místo pod ním). Zaškrtnutím „díl je ZA tělem“ se díl vykreslí pod tělo (křídla můry). Takhle animovaná je vosa (33 – křídla i 5 nohou), kudlanka (65), kobylka (42) a můra (30).
 
 **Nepřítel:** přepínač „Nepřítel“ (třída `enemy`) – přes tvora stoupají rudé jiskry, aby si ho hráč všiml.
 
@@ -173,3 +173,7 @@ Aktuální konce: 🌅 Feromon, 🌅 Nový začátek, 🔁 Smyčka, 💀 Matka.
 
 Každý konec může mít **doslov** – odstavce, které se přidají jen když platí podmínka (např. robot Alfa přežil / obětoval se,
 hráč zjistil svou identitu). Edituje se v kartě konce → „Doslov podle toho, co hráč zažil“.
+
+**Útok po kliknutí** (karta „⚔️ Útok po kliknutí“): tvor po kliknutí zaútočí přes celou obrazovku – *skok se slizem* (žabí bažiňák), *výpad, který mine* (brouk, vosa, můra), *přiběhnutí a odehnání rukama* (mravenci, stonožky) nebo *hod blátem* (bažiňáci). Lze nastavit zvuk útoku, namluvenou hlášku na konci (hlas_uff, hlas_potvora, hlas_ksa) a barvu skvrn. Hlášky z „Po kliknutí“ se ukážou až po útoku.
+
+**Uložení pozice:** v menu je „Uložit pozici“ a „Načíst uloženou pozici“ – ruční slot vedle automatického ukládání; nová hra ho nemaže.

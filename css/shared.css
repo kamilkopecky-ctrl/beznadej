@@ -147,6 +147,10 @@
 @keyframes p-wiggle { from { rotate: -3deg; } to { rotate: 3deg; } }
 .obj > .pw > img.p-dangle { animation: p-dangle 1.35s ease-in-out infinite alternate; }
 @keyframes p-dangle { 0% { rotate: -5deg; } 100% { rotate: 6deg; } }
+.obj > .pw > img.p-pinch { animation: p-pinch 3s ease-in-out infinite; }
+.obj > .pw > img.p-pinchr { animation: p-pinchr 3s ease-in-out infinite; }
+@keyframes p-pinch { 0%, 8% { rotate: 0deg; } 20% { rotate: 14deg; } 27% { rotate: -2deg; } 31% { rotate: 0deg; } 42% { rotate: 11deg; } 49% { rotate: -2deg; } 53%, 100% { rotate: 0deg; } }
+@keyframes p-pinchr { 0%, 8% { rotate: 0deg; } 20% { rotate: -14deg; } 27% { rotate: 2deg; } 31% { rotate: 0deg; } 42% { rotate: -11deg; } 49% { rotate: 2deg; } 53%, 100% { rotate: 0deg; } }
 @media (prefers-reduced-motion: reduce) { .obj > .pw, .obj > .pw > img.part { animation: none !important; } }
 
 @media (prefers-reduced-motion: reduce) { .obj.kind-light.flicker { animation: none; } }
