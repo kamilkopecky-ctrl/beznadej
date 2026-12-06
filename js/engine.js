@@ -916,16 +916,20 @@
     }
     hideTip(); stopVoice();
     $('ending').className = 'overlay kind-' + (e.kind || 'neutral');
-    $('endingImg').src = e.image ? BZ.paths.image(e.image) : '';
-    $('endingImg').style.display = e.image ? '' : 'none';
     $('endingKind').textContent = ENDING_KINDS[e.kind] || ENDING_KINDS.neutral;
     $('endingTitle').textContent = e.title || '';
     $('endingFound').innerHTML = endingsSummary(id);
     // Titulky: odstavce textu (oddělené prázdným řádkem <br><br>), pak epilog podle toho, co hráč udělal
-    const paras = String(e.text || '').split(/(?:<br\s*\/?>\s*){2,}/i).map(t => t.trim()).filter(Boolean).map(t => ({ t }));
-    (e.epilogue || []).filter(x => x.text && BZ.check(x.when, S)).forEach(x => paras.push({ t: x.text, epi: true }));
+    // Obrázky: e.image = úvodní; e.images = { '2': 'soubor.jpg', … } = od kterého odstavce se mění (číslováno od 1);
+    // epilog může mít vlastní image. Bez obrázku zůstává předchozí.
+    let cur = e.image || '';
+    const imgs = e.images || {};
+    const paras = String(e.text || '').split(/(?:<br\s*\/?>\s*){2,}/i).map(t => t.trim()).filter(Boolean)
+      .map((t, i) => { cur = imgs[i + 1] || cur; return { t, img: cur }; });
+    (e.epilogue || []).filter(x => x.text && BZ.check(x.when, S)).forEach(x => { cur = x.image || cur; paras.push({ t: x.text, epi: true, img: cur }); });
     endVoices = e.voices || {};
-    endSlides = [{ intro: true }].concat(paras, [{ final: true }]);
+    endSlides = [{ intro: true, img: e.image || '' }].concat(paras, [{ final: true, img: cur }]);
+    $('endingBg').innerHTML = ''; endImgCur = null;
     if (e.music) setMusic(e.music, true);
     hideAll(); show('ending');
     endGo(0);
@@ -938,9 +942,7 @@
     const sl = endSlides[endI], ov = $('ending'), cap = $('endingCap');
     ov.classList.toggle('at-final', !!sl.final);
     ov.classList.toggle('at-intro', !!sl.intro);
-    const img = $('endingImg');
-    img.className = 'kb' + (endI % 4);   // každý snímek jiný pohyb kamery
-    void img.offsetWidth;
+    endShowImg(sl.img, endI);
     const html = sl.intro ? '<div class="end-line intro"><span class="k">' + BZ.esc($('endingKind').textContent) + '</span>' + BZ.esc($('endingTitle').textContent) + '</div>'
       : sl.final ? '' : '<div class="end-line' + (sl.epi ? ' epi' : '') + '">' + sl.t + '</div>';
     // titulky: předchozí pomalu zmizí (fade out), nový se objeví (fade in)
@@ -965,7 +967,24 @@
     }
     endT = setTimeout(next, sl.intro ? 4200 : Math.max(5200, 2200 + len * 62));
   }
-  let endAudio = null, endVoices = {}, endTok = 0;
+  let endAudio = null, endVoices = {}, endTok = 0, endImgCur = null;
+  /** Obrázek konce: stejný obrázek jen změní pohyb kamery, jiný se plynule prolne přes předchozí. */
+  function endShowImg(file, k) {
+    const bg = $('endingBg');
+    let img = bg.lastElementChild;
+    if (!file) { bg.innerHTML = ''; endImgCur = null; return; }
+    if (file !== endImgCur || !img) {
+      endImgCur = file;
+      img = document.createElement('img'); img.alt = ''; img.src = BZ.paths.image(file);
+      if (bg.children.length) img.classList.add('xfade');
+      bg.appendChild(img);
+      const olds = [...bg.children].filter(x => x !== img);
+      setTimeout(() => olds.forEach(x => x.remove()), 2000);
+    }
+    img.classList.remove('kb0', 'kb1', 'kb2', 'kb3'); void img.offsetWidth;
+    img.classList.add('kb' + (k % 4));   // každý snímek jiný pohyb kamery
+    if (img.classList.contains('xfade')) requestAnimationFrame(() => requestAnimationFrame(() => img.classList.remove('xfade')));
+  }
   function stopEndVoice() { if (endAudio) { endAudio.pause(); endAudio = null; applyVolume(); } }
   function endNext() { if (!endSlides[endI] || endSlides[endI].final) return; endGo(endI + 1); }
   $('ending').addEventListener('click', ev => { if (ev.target.closest('button')) return; endNext(); });

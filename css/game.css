@@ -234,7 +234,7 @@ body.god::after {
 #ending { background: #000; z-index: 600; overflow: hidden; cursor: pointer; }
 #ending.show { display: block; animation: fadein 2.5s ease; }
 .end-bg { position: absolute; inset: 0; overflow: hidden; }
-.end-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; transition: filter 2s ease; }
+.end-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; transition: filter 2s ease, opacity 1.8s ease; }
 .end-bg img.kb0 { animation: kb0 26s ease-out both; }
 .end-bg img.kb1 { animation: kb1 26s ease-out both; }
 .end-bg img.kb2 { animation: kb2 26s ease-out both; }
@@ -243,6 +243,7 @@ body.god::after {
 @keyframes kb1 { from { transform: scale(1.08) translate(-2.5%, 0); } to { transform: scale(1.2) translate(2.5%, -1.5%); } }
 @keyframes kb2 { from { transform: scale(1.2) translate(2%, -2%); } to { transform: scale(1.08) translate(-2%, 1%); } }
 @keyframes kb3 { from { transform: scale(1.1) translate(0, -2.5%); } to { transform: scale(1.22) translate(-1.5%, 2%); } }
+.end-bg img.xfade { opacity: 0; }
 #ending.at-final .end-bg img { filter: brightness(.35) blur(2px); }
 .end-vignette { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75) 100%), linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.55) 28%, transparent 52%); }
