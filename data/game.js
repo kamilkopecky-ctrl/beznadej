@@ -2769,6 +2769,11 @@ window.GAME_DATA = {
                       "file": "roboton.mp3"
                     },
                     {
+                      "do": "sound",
+                      "file": "zaznam_alfa.mp3",
+                      "duck": true
+                    },
+                    {
                       "do": "message",
                       "text": "<span class=\"hl\">Poslední kabel zapadl na místo. Robotovi se rozsvítily oči a z reproduktoru se ozval ženský hlas – záznam z paměťového jádra:</span><br><i>„Tady Dr. Jana Zvědavá, 14. 3. 2038. Alfo, jestli tohle někdo uslyší… Projekt Roj se vymkl kontrole. Larva ROJ-01 utekla z inkubátoru. Hmyz Roje nesnáší ultrazvuk. A jeho královna, Matka, má žlázu, ze které se dá vyrobit sterilizační feromon. Alfo… chraň každého, kdo přežil.“</i><br>„ROZKAZ PŘIJAT, VELITELI,“ zaskřípal robot. „PŮJDU S VÁMI.“"
                     },
@@ -5171,6 +5176,11 @@ window.GAME_DATA = {
                 {
                   "do": "sound",
                   "file": "dekodovani.mp3"
+                },
+                {
+                  "do": "sound",
+                  "file": "zaznam_navrat.mp3",
+                  "duck": true
                 },
                 {
                   "do": "message",

@@ -333,7 +333,9 @@ window.GAME_ASSETS = {
   "vrceni2.mp3",
   "vypnout.mp3",
   "zaba_plesk.mp3",
-  "zapnout.mp3"
+  "zapnout.mp3",
+  "zaznam_alfa.mp3",
+  "zaznam_navrat.mp3"
  ],
  "music": [
   "Faded Memories.mp3",
