@@ -1694,7 +1694,7 @@ window.GAME_DATA = {
           "attack": {
             "mode": "miss",
             "sound": "mura_vypad.mp3",
-            "say": "hlas_uff.mp3"
+            "say": "hlas_mura.mp3"
           }
         },
         {
@@ -1855,7 +1855,11 @@ window.GAME_DATA = {
           "w": 120,
           "hint": "Další bažiňák – tenhle vypadá jako chodící trs rákosí. Z hlavy mu rostou orobince. Neškodný, jen zvědavý.",
           "className": "breathe ground enemy",
-          "hoverSound": "bazinak_kvak.mp3"
+          "hoverSound": "bazinak_kvak.mp3",
+          "attack": {
+            "mode": "mud",
+            "say": "hlas_potvora.mp3"
+          }
         },
         {
           "id": "dvere",
@@ -2146,8 +2150,8 @@ window.GAME_DATA = {
           "id": "bazinak3",
           "kind": "decor",
           "image": "bahenni_cerv.png",
-          "x": 70,
-          "y": 470,
+          "x": 1235,
+          "y": 445,
           "w": 150,
           "className": "breathe m-twitch ground enemy",
           "hoverSound": "bazinak_kvak.mp3",
@@ -2155,7 +2159,8 @@ window.GAME_DATA = {
           "attack": {
             "mode": "mud",
             "say": "hlas_potvora.mp3"
-          }
+          },
+          "flip": true
         },
         {
           "kind": "decor",
@@ -2171,7 +2176,7 @@ window.GAME_DATA = {
           "attack": {
             "mode": "miss",
             "sound": "kudlanka.mp3",
-            "say": "hlas_uff.mp3"
+            "say": "hlas_strasilka.mp3"
           }
         },
         {
@@ -2379,7 +2384,7 @@ window.GAME_DATA = {
           "attack": {
             "mode": "slap",
             "sound": "kobylka_plesk.mp3",
-            "say": "hlas_uff.mp3"
+            "say": "hlas_fuj.mp3"
           }
         }
       ],

@@ -403,9 +403,9 @@
     '<path d="M62 320 L74 206 C58 192 40 172 26 146 C19 132 33 121 45 131 L68 155 L63 70 C62 56 81 55 82 69 L87 124 L89 38 C89 24 107 24 107 38 L109 120 L116 46 C117 32 135 33 134 47 L132 126 L142 76 C145 62 161 66 158 80 L148 156 C145 180 139 198 136 212 L150 320 Z" fill="url(#hg)" stroke="#000" stroke-width="5" stroke-linejoin="round"/>' +
     '<path d="M92 120 C95 150 96 170 94 190 M112 122 C113 150 112 172 110 192" stroke="#000" stroke-width="2.5" fill="none" opacity=".55"/></svg>';
 
-  function attackSplats(ov, color, n) {
+  function attackSplats(ov, color, n, cls) {
     for (let i = 0; i < n; i++) {
-      const s = document.createElement('div'); s.className = 'leap-splat';
+      const s = document.createElement('div'); s.className = 'leap-splat' + (cls ? ' ' + cls : '');
       const sz = i < 3 ? rnd(11, 20) : rnd(4, 9);   // velikost skvrny ve vmin
       s.style.cssText = '--c:' + color + ';left:' + rnd(8, 92).toFixed(1) + '%;top:' + rnd(6, 72).toFixed(1) + '%;width:' + sz.toFixed(1) + 'vmin;height:' + sz.toFixed(1) + 'vmin;' +
         'animation-delay:' + rnd(0, .2).toFixed(2) + 's;--hold:' + rnd(2.6, 3.6).toFixed(1) + 's';
@@ -453,6 +453,29 @@
       if (done) done();
     };
     return true;
+  }
+
+  /** Ruce, které tvora odhánějí: vyjedou zespodu, zamávají a zajedou. a–b = část animace (0–1), kdy jsou vidět. */
+  function addHands(ov, at, T, a, b) {
+    if (at.hands === false || at.hands === 'none') return;
+    const m = x => a + (x - .3) / (.85 - .3) * (b - a);
+    ['l', 'r'].forEach((side, i) => {
+      const h = document.createElement('div'); h.className = 'leap-hand ' + side;
+      const hi = handImage(at.hands, side);
+      if (hi) { const im = document.createElement('img'); im.src = BZ.paths.image(hi); im.alt = ''; h.appendChild(im); } else h.innerHTML = HAND_SVG;
+      ov.appendChild(h);
+      const sgn = side === 'l' ? 1 : -1;
+      h.animate([
+        { translate: '0 110%', rotate: sgn * -25 + 'deg', offset: 0 },
+        { translate: '0 110%', rotate: sgn * -25 + 'deg', offset: m(.3) },
+        { translate: '0 6%', rotate: sgn * 18 + 'deg', offset: m(.38 + i * .03) },
+        { translate: '0 14%', rotate: sgn * -14 + 'deg', offset: m(.47 + i * .03) },
+        { translate: '0 4%', rotate: sgn * 22 + 'deg', offset: m(.56 + i * .03) },
+        { translate: '0 20%', rotate: sgn * -6 + 'deg', offset: m(.68) },
+        { translate: '0 115%', rotate: sgn * -20 + 'deg', offset: m(.85) },
+        { translate: '0 115%', rotate: sgn * -20 + 'deg', offset: 1 }
+      ], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
+    });
   }
 
   function creatureAttack(o, el, at, done) {
@@ -518,7 +541,7 @@
         { translate: tx * .5 + 'px ' + (ty * .5 - vh * .18) + 'px', transform: 'scale(' + big * .3 + ') rotate(200deg)', offset: .5 },
         { translate: tx + 'px ' + ty + 'px', transform: 'scale(' + big + ') rotate(380deg)' }
       ], { duration: reduce ? 1 : 520, delay: reduce ? 0 : 180, easing: 'cubic-bezier(.45,0,.9,.7)', fill: 'forwards' }).onfinish = () => {
-        lump.remove(); ov.classList.add('hit'); attackSplats(ov, color, 8 + Math.floor(rnd(0, 4)));
+        lump.remove(); ov.classList.add('hit'); attackSplats(ov, color, 8 + Math.floor(rnd(0, 4)), 'mud');
         finish(1100);
       };
       cleanup(5800);
@@ -547,6 +570,7 @@
         finish();
       };
       setTimeout(() => ov.classList.add('hit'), T * .16);
+      addHands(ov, at, T, .12, .62);
       if (at.flyImage) setTimeout(() => {
         const im = f.querySelector(':scope > img:not(.part)'); if (im) im.src = BZ.paths.image(at.flyImage);
         f.querySelectorAll(':scope > .pw').forEach(w => w.style.display = 'none');
@@ -554,14 +578,18 @@
       return true;
     }
     if (at.mode === 'miss') {
-      const km = k * .78;
+      // vyrazí k tobě, chvíli se drží u obličeje (ruce ho odhánějí) a ucukne zpátky
+      const km = k * .78, T = 1700;
       f.animate([
         { translate: '0 0', transform: sc(1), easing: 'cubic-bezier(.4,0,.8,.6)' },
-        { translate: dx * .9 + 'px ' + dy * .9 + 'px', transform: sc(km), offset: .3, easing: 'linear' },
-        { translate: dx * .92 + 'px ' + dy * .92 + 'px', transform: sc(km * 1.03), offset: .45, easing: 'cubic-bezier(.3,0,.2,1)' },
+        { translate: dx * .9 + 'px ' + dy * .9 + 'px', transform: sc(km), offset: .18, easing: 'linear' },
+        { translate: dx * .93 + 'px ' + dy * .9 + 'px', transform: sc(km * 1.03) + ' rotate(3deg)', offset: .3 },
+        { translate: dx * .88 + 'px ' + dy * .93 + 'px', transform: sc(km * .98) + ' rotate(-4deg)', offset: .42 },
+        { translate: dx * .92 + 'px ' + dy * .9 + 'px', transform: sc(km * 1.02) + ' rotate(2deg)', offset: .52, easing: 'cubic-bezier(.3,0,.2,1)' },
         { translate: '0 0', transform: sc(1) }
-      ], { duration: 1000, fill: 'forwards' }).onfinish = () => { ov.remove(); finish(); };
-      setTimeout(() => ov.classList.add('hit'), 300);
+      ], { duration: T, fill: 'forwards' }).onfinish = () => { ov.remove(); finish(); };
+      addHands(ov, at, T, .1, .78);
+      setTimeout(() => ov.classList.add('hit'), T * .18);
       return true;
     }
 
@@ -578,24 +606,7 @@
       run.push({ translate: dx * .6 + 'px ' + dy * .6 + 'px', transform: sc(km * .55) + ' rotate(-3deg)', offset: .7 });
       run.push({ translate: '0 0', transform: sc(1) + ' rotate(0deg)', offset: 1 });
       f.animate(run, { duration: T, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => { ov.remove(); finish(); };
-      // ruce
-      ['l', 'r'].forEach((side, i) => {
-        const h = document.createElement('div'); h.className = 'leap-hand ' + side;
-        const hi = handImage(at.hands, side);
-        if (hi) { const im = document.createElement('img'); im.src = BZ.paths.image(hi); im.alt = ''; h.appendChild(im); } else h.innerHTML = HAND_SVG;
-        ov.appendChild(h);
-        const sgn = side === 'l' ? 1 : -1;
-        h.animate([
-          { translate: '0 110%', rotate: sgn * -25 + 'deg', offset: 0 },
-          { translate: '0 110%', rotate: sgn * -25 + 'deg', offset: .3 },
-          { translate: '0 6%', rotate: sgn * 18 + 'deg', offset: .38 + i * .03 },
-          { translate: '0 14%', rotate: sgn * -14 + 'deg', offset: .47 + i * .03 },
-          { translate: '0 4%', rotate: sgn * 22 + 'deg', offset: .56 + i * .03 },
-          { translate: '0 20%', rotate: sgn * -6 + 'deg', offset: .68 },
-          { translate: '0 115%', rotate: sgn * -20 + 'deg', offset: .85 },
-          { translate: '0 115%', rotate: sgn * -20 + 'deg', offset: 1 }
-        ], { duration: T, easing: 'ease-in-out', fill: 'forwards' });
-      });
+      addHands(ov, at, T, .3, .85);
       setTimeout(() => ov.classList.add('hit'), T * .45);
       return true;
     }

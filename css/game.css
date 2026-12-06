@@ -318,7 +318,7 @@ body.god::after {
 .leap > .leap-fly { position: fixed; margin: 0; transform-origin: 50% 50%; filter: drop-shadow(0 2vmin 3vmin rgba(0,0,0,.6)); animation: none; transition: none; pointer-events: none; }
 .leap > .leap-lump { position: fixed; display: block; border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%;
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 60%, #fff) 0 10%, var(--c) 40%, color-mix(in srgb, var(--c) 60%, #000) 100%);
-  box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+}
 .leap > .leap-hand { position: fixed; bottom: -6vh; width: 40vmin; translate: 0 110%; transform-origin: 50% 100%; filter: drop-shadow(0 0 1.5vmin rgba(0,0,0,.7)); }
 .leap > .leap-hand.l { left: 16%; }
 .leap > .leap-hand.r { right: 16%; }
@@ -333,5 +333,6 @@ body.god::after {
 .leap-splat > b { position: absolute; top: 50%; height: 0; border-radius: 0 0 45% 45% / 0 0 30% 30%;
   background: var(--c);
   animation: leap-run 3.4s cubic-bezier(.5,0,.9,.6) forwards; }
+.leap-splat.mud { filter: drop-shadow(0 .4vmin .6vmin rgba(40,25,10,.3)); }
 @keyframes leap-splat { 0% { opacity: 0; scale: .2; } 5% { opacity: .92; scale: 1.12; } 10% { scale: 1; } 70% { opacity: .88; } 100% { opacity: 0; } }
 @keyframes leap-run { 0% { height: 0; } 100% { height: var(--len); } }
