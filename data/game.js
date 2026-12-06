@@ -7686,7 +7686,8 @@ window.GAME_DATA = {
               "flag": "robotOpraven"
             }
           ],
-          "text": "O pár let později potkáš v laboratoři Dr. Jany Zvědavé nového robota. Jmenuje se Alfa. Když tě uvidí, na vteřinu zaváhá – jako by si na něco vzpomínal."
+          "text": "O pár let později potkáš v laboratoři Dr. Jany Zvědavé nového robota. Jmenuje se Alfa. Když tě uvidí, na vteřinu zaváhá – jako by si na něco vzpomínal.",
+          "image": "konec_novyzacatek_alfa.jpg"
         },
         {
           "when": [
@@ -7708,6 +7709,7 @@ window.GAME_DATA = {
       "images": {
         "1": "konec_novyzacatek_1.jpg",
         "2": "konec_novyzacatek_2.jpg",
+        "3": "konec_novyzacatek_3.jpg",
         "4": "konec_novyzacatek.jpg"
       }
     },
@@ -7724,7 +7726,8 @@ window.GAME_DATA = {
               "flag": "robotObet"
             }
           ],
-          "text": "Občas se ti zdá o robotovi, který se pro tebe obětoval. Do deníku o něm nikdy nenapíšeš. Kdo by ti věřil?"
+          "text": "Občas se ti zdá o robotovi, který se pro tebe obětoval. Do deníku o něm nikdy nenapíšeš. Kdo by ti věřil?",
+          "image": "konec_smycka_sen.jpg"
         }
       ],
       "voices": {
@@ -7733,6 +7736,11 @@ window.GAME_DATA = {
         "1lm57vs": "konec_smycka_1lm57vs.mp3",
         "8s2gjp": "konec_smycka_8s2gjp.mp3",
         "1cctb8": "konec_smycka_1cctb8.mp3"
+      },
+      "images": {
+        "1": "konec_smycka_1.jpg",
+        "2": "konec_smycka.jpg",
+        "3": "konec_smycka_3.jpg"
       }
     },
     "matka": {
@@ -7748,13 +7756,18 @@ window.GAME_DATA = {
               "flag": "robotDoprovod"
             }
           ],
-          "text": "Robot Alfa stál u vchodu do hnízda a volal „VELITELI!“, dokud mu nedošla baterie."
+          "text": "Robot Alfa stál u vchodu do hnízda a volal „VELITELI!“, dokud mu nedošla baterie.",
+          "image": "konec_matka_alfa.jpg"
         }
       ],
       "voices": {
         "f4nko0": "konec_matka_f4nko0.mp3",
         "1666mzl": "konec_matka_1666mzl.mp3",
         "1huaiyg": "konec_matka_1huaiyg.mp3"
+      },
+      "images": {
+        "1": "konec_matka.jpg",
+        "2": "konec_matka_2.jpg"
       }
     }
   }
