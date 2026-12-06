@@ -2094,7 +2094,7 @@ window.GAME_DATA = {
       "name": "Bunkr Sever",
       "image": "34.jpg",
       "music": "Whispering Shadows.mp3",
-      "description": "Za bažinami, napůl zapadlý v rašelině, stojí vstup do dalšího bunkru. Na pancéřových dveřích někdo načmáral: ŽIJEME. U dveří visí interkom s blikající zelenou kontrolkou. Nejsi tu ale sám – u dveří se kroutí bahenní červ s rukama a po hrbu bunkru se plazí obří pakobylka.",
+      "description": "Za bažinami, napůl zapadlý v rašelině, stojí vstup do dalšího bunkru. Na pancéřových dveřích někdo načmáral: ŽIJEME. U dveří visí interkom s blikající zelenou kontrolkou. Nejsi tu ale sám – u dveří se kroutí bahenní červ s rukama a po hrbu bunkru šplhá obří strašilka.",
       "objects": [
         {
           "id": "interkom",
@@ -2159,14 +2159,20 @@ window.GAME_DATA = {
         },
         {
           "kind": "decor",
-          "id": "pakobylka2",
-          "image": "bazinak_pakobylka.png",
-          "x": 200,
-          "y": 150,
-          "w": 230,
-          "className": "breathe m-twitch enemy",
-          "hoverSound": "bazinak_kvak.mp3",
-          "hint": "Po hrbu bunkru se plazí obří pakobylka. Vypadá jako živá větev s nohama."
+          "id": "strasilka2",
+          "image": "strasilka_splhajici.png",
+          "x": 255,
+          "y": 60,
+          "w": 250,
+          "rotate": 16,
+          "className": "breathe enemy",
+          "hoverSound": "kudlanka.mp3",
+          "hint": "Po hrbu bunkru šplhá obří strašilka. Dlouhá jako člověk, tenká jako suchá větev – a tykadly ohmatává mech, jako by hledala cestu dovnitř.",
+          "attack": {
+            "mode": "miss",
+            "sound": "kudlanka.mp3",
+            "say": "hlas_uff.mp3"
+          }
         },
         {
           "kind": "decor",
@@ -2202,8 +2208,8 @@ window.GAME_DATA = {
       ],
       "voice": {
         "file": "room_34.mp3",
-        "hash": "11i6drj",
-        "chars": 271,
+        "hash": "1wx5lcv",
+        "chars": 268,
         "model": "eleven_v4"
       }
     },
