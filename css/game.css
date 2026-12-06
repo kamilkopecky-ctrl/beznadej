@@ -222,6 +222,9 @@ body.god::after {
 .level i { color: #777; font-size: .85em; }
 .level:hover, .level:focus-visible { border-color: var(--accent); transform: translateY(-2px); outline: none; }
 .level.cur { border-color: #ffd84a; }
+.level.end { border-color: #7a5a20; background: #1d1608; }
+.level.end:hover { border-color: #ffcf6a; }
+.level.end b { color: #ffcf6a; }
 
 /* ---------- konce příběhu ---------- */
 .endings-info { margin-top: 14px; font-size: .55em; line-height: 1.5; color: #9a9a9a; letter-spacing: .04em; }

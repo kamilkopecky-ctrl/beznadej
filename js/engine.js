@@ -907,10 +907,10 @@
     return 'NALEZENÉ KONCE ' + all.filter(([id]) => found.includes(id)).length + ' / ' + all.length + '<br>' +
       all.map(([id, e]) => found.includes(id) ? '<span class="' + (id === highlight ? 'now' : '') + '">' + BZ.esc(e.title || id) + '</span>' : '<span class="unk">???</span>').join(' · ');
   }
-  function showEnding(id) {
+  function showEnding(id, preview) {
     const e = (D.endings || {})[id];
     if (!e) { console.warn('Neznámý konec', id); return; }
-    if (!testMode) {
+    if (!testMode && !preview) {
       const f = foundEndings();
       if (!f.includes(id)) { f.push(id); try { localStorage.setItem(ENDINGS_KEY, JSON.stringify(f)); } catch (x) { /* plno */ } }
     }
@@ -1316,7 +1316,7 @@
     godMode = on;
     sessionStorage.setItem('beznadej.god', on ? '1' : '0');
     document.body.classList.toggle('god', on);
-    toast(on ? '⚡ GOD MÓD zapnut – P = všechny předměty, L E V = skok do levelu, G O D = vypnout' : 'GOD MÓD vypnut');
+    toast(on ? '⚡ GOD MÓD zapnut – P = všechny předměty, L E V = skok do levelu a přehrání konců, G O D = vypnout' : 'GOD MÓD vypnut');
   }
   function giveAllItems() {
     Object.keys(D.items).forEach(i => giveItem(i, false));
@@ -1327,6 +1327,14 @@
     const draw = () => {
       const f = q.value.trim().toLowerCase();
       list.innerHTML = '';
+      // god mód: přehrání konců (nepočítají se do nalezených)
+      endingList().filter(([id, e]) => !f || ('konec ' + id + ' ' + (e.title || '')).toLowerCase().includes(f)).forEach(([id, e]) => {
+        const b = document.createElement('button');
+        b.className = 'level end';
+        b.innerHTML = '<img loading="lazy" src="' + BZ.paths.image(e.image || '') + '" alt=""><span><b>🎬 KONEC</b> ' + BZ.esc(e.title || id) + ' <i>' + BZ.esc(ENDING_KINDS[e.kind] || '') + '</i></span>';
+        b.addEventListener('click', () => { hide('levels'); showEnding(id, true); });
+        list.appendChild(b);
+      });
       Object.entries(D.rooms).filter(([id, r]) => !f || ('#' + id + ' ' + (r.name || '')).toLowerCase().includes(f)).forEach(([id, r]) => {
         const b = document.createElement('button');
         b.className = 'level' + (id === S.room ? ' cur' : '');
