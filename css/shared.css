@@ -303,3 +303,8 @@ body.no-sparks .obj > .sparks { display: none; }
 @keyframes pf-suck { 0% { transform: rotate(var(--a)) translateX(var(--r0, 3.2cqw)) scale(1); opacity: 0; } 15% { opacity: 1; }
   100% { transform: rotate(calc(var(--a) + 160deg)) translateX(0) scale(.2); opacity: 0; } }
 @keyframes pf-open { 0% { transform: scale(0, .05); opacity: 0; filter: brightness(4); } 40% { transform: scale(1.1, .08); opacity: 1; } 100% { transform: none; filter: none; } }
+/* článkovaná stonožka (BZ.centipede) */
+.obj.centipede { pointer-events: none; }
+.obj.centipede > .cp { position: absolute; inset: 0; }
+.obj.centipede > .cp > img { position: absolute; pointer-events: auto; cursor: pointer; will-change: transform, left, top; }
+.obj.centipede.shade > .cp > img { filter: brightness(.62) saturate(.75) contrast(1.05); }

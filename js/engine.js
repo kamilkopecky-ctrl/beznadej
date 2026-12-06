@@ -220,6 +220,7 @@
     if (o.pickup && D.meta.itemSparkles !== false) addSparkles(el);
     else if (isInteractive(o)) addSparkles(el, 2, 'hint-sparkle');
     if (kind === 'decor' || kind === 'item') BZ.decorate(el, o);
+    if (/(^|\s)centipede(\s|$)/.test(o.className || '')) BZ.centipede(el, o, BZ.base(D));
     el.addEventListener('mouseenter', () => onHover(o, el));
     el.addEventListener('mouseleave', hideTip);
     el.addEventListener('click', e => onObjClick(o, el, e));

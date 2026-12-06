@@ -311,3 +311,84 @@
 
   window.BZ = B;
 })();
+
+/* Článkovaná stonožka: hlava + řada článků + ocas, plazí se po vlnité dráze přes scénu.
+ * Objekt: { kind:'decor', className:'centipede …', chain:{ y, band, size, speed, segments } } (y/band v px originálu,
+ * size = výška těla v px originálu). Hlava vede, články jedou v její stopě a natáčejí se podle zatáček. */
+(function () {
+  const B = window.BZ;
+  const PARTS = {
+    head: { image: 'stonozka_c_hlava.png', w: 685, h: 443, f: [663.2, 201.6] },
+    seg: { image: 'stonozka_c_clanek.png', w: 570, h: 496, f: [82.7, 158.0], b: [441.2, 132.4] },
+    tail: { image: 'stonozka_c_ocas.png', w: 668, h: 265, f: [10.5, 148.5] },
+  };
+  const UNIT = 150;   // výška těla v px obrázků dílů
+  B.centipede = function (el, o, base) {
+    if (el._cp) { el._cp.stop(); el._cp = null; }
+    const c = Object.assign({ y: 640, band: 45, size: 36, speed: 60, segments: 11, gap: 0.82 }, o.chain || {});
+    const k = c.size / UNIT;
+    el.querySelectorAll(':scope > img, :scope > .cp').forEach(x => x.remove());
+    const box = document.createElement('div'); box.className = 'cp'; el.appendChild(box);
+    const mk = p => { const im = document.createElement('img'); im.src = B.paths.image(p.image); im.alt = ''; im.draggable = false;
+      im.style.width = (p.w * k / base.w * 100) + '%'; im.style.transformOrigin = (p.f[0] / p.w * 100) + '% ' + (p.f[1] / p.h * 100) + '%';
+      box.appendChild(im); return im; };
+    // pořadí vrstev: ocas vespod, hlava navrchu
+    const tail = mk(PARTS.tail), segs = [];
+    for (let i = 0; i < c.segments; i++) segs.unshift(mk(PARTS.seg));
+    const head = mk(PARTS.head);
+    const segLen = Math.hypot(PARTS.seg.b[0] - PARTS.seg.f[0], PARTS.seg.b[1] - PARTS.seg.f[1]) * k;
+    const segAx = Math.atan2(PARTS.seg.b[1] - PARTS.seg.f[1], PARTS.seg.b[0] - PARTS.seg.f[0]);
+    const step = segLen * c.gap, total = step * (c.segments + 1) + 40;
+    // stopa hlavy (krk), nejnovější bod na konci
+    let trail = [], x, y, th, t = 0;
+    const reset = (startX) => { x = startX; y = c.y; th = Math.PI; trail = [];
+      for (let d = total; d >= 0; d -= 4) trail.push([x + d, y]); };
+    reset(base.w * (0.55 + Math.random() * 0.3));
+    const at = d => {   // bod ve vzdálenosti d za krkem (po stopě)
+      let acc = 0;
+      for (let i = trail.length - 1; i > 0; i--) {
+        const p = trail[i], q = trail[i - 1], l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        if (acc + l >= d) { const u = (d - acc) / (l || 1); return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]; }
+        acc += l;
+      }
+      return trail[0];
+    };
+    const put = (im, p, P, ang, bob) => {
+      im.style.left = ((P[0] - p.f[0] * k) / base.w * 100) + '%';
+      im.style.top = ((P[1] - p.f[1] * k) / base.h * 100) + '%';
+      im.style.transform = 'rotate(' + ang + 'rad) translateY(' + bob + '%)';
+    };
+    let last = performance.now(), raf = 0, paused = false;
+    const tick = now => {
+      if (!el.isConnected) return;
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (paused || document.hidden) return;
+      t += dt;
+      // hlava se vlní: směr doleva s pomalým kličkováním, drží se v pruhu kolem c.y
+      const want = Math.PI + 0.28 * Math.sin(t * 0.8) + 0.18 * Math.sin(t * 2.1) + (y - c.y) / c.band * 0.35;
+      th += (want - th) * Math.min(1, dt * 2.5);
+      const sp = c.speed * (1 + 0.15 * Math.sin(t * 3.3));
+      x += Math.cos(th) * sp * dt; y += Math.sin(th) * sp * dt;
+      trail.push([x, y]); if (trail.length > 4000) trail.splice(0, trail.length - 3000);
+      // zbytečně stará stopa pryč
+      let acc = 0, cut = 0;
+      for (let i = trail.length - 1; i > 0; i--) { acc += Math.hypot(trail[i][0] - trail[i - 1][0], trail[i][1] - trail[i - 1][1]); if (acc > total + 60) { cut = i - 1; break; } }
+      if (cut > 0) trail.splice(0, cut);
+      if (x < -total - 80) reset(base.w + 120);   // celá odlezla vlevo – za chvíli vyleze zprava
+      // hlava
+      const n0 = at(0), n1 = at(12);
+      put(head, PARTS.head, n0, Math.atan2(n1[1] - n0[1], n1[0] - n0[0]), 0);
+      // články: přední plocha v d, zadní v d + délka; natočení podle stopy, nožky „šlapou“ (pohupování)
+      segs.forEach((im, i) => {
+        const d = step * i + step * 0.15, P = at(d), Q = at(d + segLen);
+        const ang = Math.atan2(Q[1] - P[1], Q[0] - P[0]) - segAx;
+        put(im, PARTS.seg, P, ang, Math.sin(t * 11 + i * 1.1) * 2.2);
+      });
+      const tp = at(step * c.segments + step * 0.15), tq = at(step * c.segments + step * 0.15 + 20);
+      put(tail, PARTS.tail, tp, Math.atan2(tq[1] - tp[1], tq[0] - tp[0]), 0);
+    };
+    raf = requestAnimationFrame(tick);
+    el._cp = { stop: () => cancelAnimationFrame(raf), pause: v => { paused = v; } };
+  };
+})();

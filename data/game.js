@@ -3568,6 +3568,24 @@ window.GAME_DATA = {
           "x": 78,
           "y": 435,
           "w": 460
+        },
+        {
+          "id": "stonozkaClanky",
+          "kind": "decor",
+          "x": 0,
+          "y": 0,
+          "w": 1456,
+          "h": 816,
+          "className": "centipede shade",
+          "chain": {
+            "y": 690,
+            "band": 40,
+            "size": 30,
+            "speed": 55,
+            "segments": 9
+          },
+          "hint": "Obří stonožka. Desítky nohou šustí po kamení a celé tělo se vlní jako had. Radši jí nepřekážet.",
+          "hoverSound": "stonozka_plazeni.mp3"
         }
       ],
       "exits": [
