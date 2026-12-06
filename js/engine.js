@@ -25,7 +25,7 @@
 
   let started = false;          // hráč už klikl (prohlížeč povolí zvuk)
   let currentMusic = null;
-  let settings = { volume: 0.4, music: true };
+  let settings = { volume: 0.4, music: true, hints: true };
   try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch (e) { }
   let duckAudio = null, hoverAudio = null;
   let diaryIndex = 0;
@@ -218,6 +218,7 @@
     else if (kind === 'light') BZ.buildLight(el, o);
     else if (kind !== 'hotspot' && kind !== 'text' && kind !== 'light') { const im = document.createElement('img'); im.alt = ''; im.draggable = false; el.appendChild(im); }
     if (o.pickup && D.meta.itemSparkles !== false) addSparkles(el);
+    else if (isInteractive(o)) addSparkles(el, 2, 'hint-sparkle');
     if (kind === 'decor' || kind === 'item') BZ.decorate(el, o);
     el.addEventListener('mouseenter', () => onHover(o, el));
     el.addEventListener('mouseleave', hideTip);
@@ -225,14 +226,23 @@
     return el;
   }
 
-  /** Třpytivé hvězdičky u předmětu k sebrání; po každém bliknutí skočí na jiné místo. */
-  function addSparkles(el) {
-    el.classList.add('pickable');
+  /** Dá se s objektem něco dělat (kromě sebrání)? Nepřátelé mají vlastní rudé jiskry, ti hvězdičky nedostanou. */
+  function isInteractive(o) {
+    if (o.kind === 'terminal' || o.kind === 'puzzle') return true;
+    if (/(^|\s)enemy(\s|$)/.test(o.className || '')) return false;
+    return !!(o.onClick && o.onClick.length);
+  }
+
+  /** Třpytivé hvězdičky u předmětu k sebrání (a u míst, kde se dá něco udělat – cls 'hint-sparkle');
+   *  po každém bliknutí skočí na jiné místo. */
+  function addSparkles(el, count, cls) {
+    el.classList.add(cls ? 'interactive' : 'pickable');
     const move = sp => { sp.style.left = (10 + Math.random() * 80) + '%'; sp.style.top = (10 + Math.random() * 80) + '%'; };
-    for (let i = 0; i < 3; i++) {
+    const n = count || 3;
+    for (let i = 0; i < n; i++) {
       const sp = document.createElement('span');
-      sp.className = 'sparkle';
-      sp.style.animationDelay = (i * 0.8 + Math.random() * 0.3).toFixed(2) + 's';
+      sp.className = 'sparkle' + (cls ? ' ' + cls : '');
+      sp.style.animationDelay = (i * (cls ? 1.7 : 0.8) + Math.random() * 0.6).toFixed(2) + 's';
       move(sp);
       sp.addEventListener('animationiteration', () => move(sp));
       el.appendChild(sp);
@@ -1255,6 +1265,13 @@
     S = newState();
     beginGame();
   };
+  // nápověda: hvězdičky u míst, kde se dá něco udělat (lze vypnout v menu)
+  const showHintsState = () => {
+    document.body.classList.toggle('no-hints', settings.hints === false);
+    $('btnHints').innerHTML = 'HVĚZDIČKY U AKTIVNÍCH MÍST<small>' + (settings.hints === false ? 'vypnuto – klikni pro zapnutí' : 'zapnuto – klikni pro vypnutí') + '</small>';
+  };
+  $('btnHints').onclick = () => { settings.hints = settings.hints === false; saveSettings(); showHintsState(); };
+  showHintsState();
   $('btnAbout').onclick = openAbout;
 
   function beginGame() {

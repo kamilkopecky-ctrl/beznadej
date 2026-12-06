@@ -276,4 +276,7 @@
   30%  { transform: translate(-50%, -50%) scale(0) rotate(90deg); opacity: 0; }
   100% { transform: translate(-50%, -50%) scale(0) rotate(90deg); opacity: 0; }
 }
+/* místa, kde se dá něco udělat: méně a pomalejší hvězdičky, bez záře (engine přidá .interactive a .hint-sparkle) */
+.obj .sparkle.hint-sparkle { width: 2cqw; animation-duration: 3.4s; }
+body.no-hints .obj .sparkle.hint-sparkle { display: none; }
 @media (prefers-reduced-motion: reduce) { .obj.pickable > img, .obj .sparkle { animation: none; } }

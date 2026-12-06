@@ -177,3 +177,5 @@ hráč zjistil svou identitu). Edituje se v kartě konce → „Doslov podle toh
 **Útok po kliknutí** (karta „⚔️ Útok po kliknutí“): tvor po kliknutí zaútočí přes celou obrazovku – *skok se slizem* (žabí bažiňák), *výpad, který mine* (brouk, vosa, můra), *přiběhnutí a odehnání rukama* (mravenci, stonožky) nebo *hod blátem* (bažiňáci). Lze nastavit zvuk útoku, namluvenou hlášku na konci (hlas_uff, hlas_potvora, hlas_ksa) a barvu skvrn. Hlášky z „Po kliknutí“ se ukážou až po útoku.
 
 **Uložení pozice:** v menu je „Uložit pozici“ a „Načíst uloženou pozici“ – ruční slot vedle automatického ukládání; nová hra ho nemaže.
+
+**Hvězdičky u aktivních míst:** kolem všeho, s čím se dá něco udělat (aktivní plochy, dveře, páky, terminály, objekty s akcí „Po kliknutí“), blikají třpytivé hvězdičky – stejně jako u věcí k sebrání, jen méně a pomaleji. Nepřátelé je nemají (mají rudé jiskry). Hráč je může vypnout v menu („Hvězdičky u aktivních míst“).
