@@ -237,7 +237,7 @@ window.GAME_DATA = {
       "name": "Banka",
       "image": "04.jpg",
       "music": "end_of_days3.mp3",
-      "description": "Toto bývala banka, symbol slávy a bohatství. Teď jsou z ní jen ruiny. Celá stavba vypadá, že se každou chvíli zřítí k zemi. Na hromadě suti vedle banky sedí něco, co vypadá jako kočka, a nepřátelsky si tě měří. Nedaleko od banky stojí tramvajová zastávka, třeba tam najdeme nějaké odpovědi.",
+      "description": "Toto bývala banka, symbol slávy a bohatství. Teď jsou z ní jen ruiny. Celá stavba vypadá, že se každou chvíli zřítí k zemi. Nedaleko od banky stojí tramvajová zastávka, třeba tam najdeme nějaké odpovědi.",
       "objects": [
         {
           "id": "napisBanka",
@@ -256,16 +256,6 @@ window.GAME_DATA = {
           "w": 338,
           "h": 338,
           "hint": "Polorozpadlá budova banky. Dovnitř bych nechodil, vypadá, že se každou chvíli zřítí k zemi."
-        },
-        {
-          "id": "cat",
-          "kind": "decor",
-          "image": "cat.gif",
-          "x": 1040,
-          "y": 505,
-          "w": 120,
-          "hint": "Na první pohled to vypadá jako kočka, na druhý pohled jde o chlupatou bestii s drápy a nepřátelským pohledem. Nehrál bych si s tím!",
-          "className": "breathe ground enemy"
         }
       ],
       "exits": [
@@ -302,8 +292,8 @@ window.GAME_DATA = {
       ],
       "voice": {
         "file": "room_4.mp3",
-        "hash": "w83m2m",
-        "chars": 290,
+        "hash": "nr2osb",
+        "chars": 203,
         "model": "eleven_v4"
       }
     },
@@ -1176,8 +1166,19 @@ window.GAME_DATA = {
       "name": "Pustina (rozcestí)",
       "image": "21.jpg",
       "music": "endless_night.mp3",
-      "description": "Pustina? Nebo spíš divočina? Nebezpečná, tajemná, smrtící, ale také nabízející mnoho odpovědí.<br> Kterou cestou se vydáš?",
-      "objects": [],
+      "description": "Pustina? Nebo spíš divočina? Nebezpečná, tajemná, smrtící, ale také nabízející mnoho odpovědí. U cesty se krčí něco, co vypadá jako kočka, a nepřátelsky si tě měří.<br> Kterou cestou se vydáš?",
+      "objects": [
+        {
+          "id": "cat",
+          "kind": "decor",
+          "image": "cat.gif",
+          "x": 330,
+          "y": 545,
+          "w": 125,
+          "hint": "Na první pohled to vypadá jako kočka, na druhý pohled jde o chlupatou bestii s drápy a nepřátelským pohledem. Nehrál bych si s tím!",
+          "className": "breathe ground enemy"
+        }
+      ],
       "exits": [
         {
           "id": "e1",
@@ -1216,8 +1217,8 @@ window.GAME_DATA = {
       ],
       "voice": {
         "file": "room_21.mp3",
-        "hash": "1sym29x",
-        "chars": 118,
+        "hash": "1ifozro",
+        "chars": 188,
         "model": "eleven_v4"
       }
     },
