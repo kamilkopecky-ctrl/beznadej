@@ -915,19 +915,45 @@
       if (!f.includes(id)) { f.push(id); try { localStorage.setItem(ENDINGS_KEY, JSON.stringify(f)); } catch (x) { /* plno */ } }
     }
     hideTip(); stopVoice();
-    $('endingImg').src = e.image ? BZ.paths.image(e.image) : '';
-    $('endingImg').parentNode.style.display = e.image ? '' : 'none';
-    $('endingKind').textContent = ENDING_KINDS[e.kind] || ENDING_KINDS.neutral;
     $('ending').className = 'overlay kind-' + (e.kind || 'neutral');
+    $('endingImg').src = e.image ? BZ.paths.image(e.image) : '';
+    $('endingImg').style.display = e.image ? '' : 'none';
+    $('endingKind').textContent = ENDING_KINDS[e.kind] || ENDING_KINDS.neutral;
     $('endingTitle').textContent = e.title || '';
-    const epi = (e.epilogue || []).filter(x => x.text && BZ.check(x.when, S)).map(x => x.text);
-    $('endingText').innerHTML = (e.text || '') + (epi.length ? '<div class="ending-epi">' + epi.join('<br><br>') + '</div>' : '');
     $('endingFound').innerHTML = endingsSummary(id);
+    // Titulky: odstavce textu (oddělené prázdným řádkem <br><br>), pak epilog podle toho, co hráč udělal
+    const paras = String(e.text || '').split(/(?:<br\s*\/?>\s*){2,}/i).map(t => t.trim()).filter(Boolean).map(t => ({ t }));
+    (e.epilogue || []).filter(x => x.text && BZ.check(x.when, S)).forEach(x => paras.push({ t: x.text, epi: true }));
+    endSlides = [{ intro: true }].concat(paras, [{ final: true }]);
     if (e.music) setMusic(e.music, true);
     hideAll(); show('ending');
+    endGo(0);
   }
-  $('endingBack').onclick = () => { hide('ending'); setMusic(R(S.room) && R(S.room).music, true); };
-  $('endingNew').onclick = () => { hide('ending'); restart(); };
+  /* Konec jako film: obrázek se pomalu přibližuje a posouvá (Ken Burns), titulky po odstavcích. */
+  let endSlides = [], endI = 0, endT = null;
+  function endGo(i) {
+    clearTimeout(endT);
+    endI = Math.max(0, Math.min(i, endSlides.length - 1));
+    const sl = endSlides[endI], ov = $('ending'), cap = $('endingCap');
+    ov.classList.toggle('at-final', !!sl.final);
+    ov.classList.toggle('at-intro', !!sl.intro);
+    const img = $('endingImg');
+    img.className = 'kb' + (endI % 4);   // každý snímek jiný pohyb kamery
+    void img.offsetWidth;
+    if (sl.intro) cap.innerHTML = '<div class="end-line intro"><span class="k">' + BZ.esc($('endingKind').textContent) + '</span>' + BZ.esc($('endingTitle').textContent) + '</div>';
+    else if (sl.final) cap.innerHTML = '';
+    else cap.innerHTML = '<div class="end-line' + (sl.epi ? ' epi' : '') + '">' + sl.t + '</div>';
+    $('endingDots').innerHTML = endSlides.map((_, k) => '<i class="' + (k === endI ? 'on' : k < endI ? 'done' : '') + '"></i>').join('');
+    if (sl.final) return;
+    const len = BZ.plainText(sl.t || '').length;
+    endT = setTimeout(() => endGo(endI + 1), sl.intro ? 4200 : Math.max(5200, 2200 + len * 62));
+  }
+  function endNext() { if (!endSlides[endI] || endSlides[endI].final) return; endGo(endI + 1); }
+  $('ending').addEventListener('click', ev => { if (ev.target.closest('button')) return; endNext(); });
+  $('endingSkip').onclick = () => endGo(endSlides.length - 1);
+  $('endingReplay').onclick = () => endGo(0);
+  $('endingBack').onclick = () => { clearTimeout(endT); hide('ending'); setMusic(R(S.room) && R(S.room).music, true); };
+  $('endingNew').onclick = () => { clearTimeout(endT); hide('ending'); restart(); };
   function isOpen(id) { return $(id).classList.contains('show'); }
 
   function showMessage(text, image, width) {
@@ -1327,7 +1353,13 @@
       if (godMode && started && keySeq === 'lev') { keySeq = ''; openLevels(); return; }
       if (godMode && started && e.key.toLowerCase() === 'p' && !document.querySelector('.overlay.show')) { giveAllItems(); return; }
     }
-    if (isOpen('ending')) { if (e.key.toLowerCase() === 'm') $('musicBtn').click(); return; }
+    if (isOpen('ending')) {
+      if (e.key.toLowerCase() === 'm') $('musicBtn').click();
+      else if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); endNext(); }
+      else if (e.key === 'ArrowLeft') endGo(endI - 1);
+      else if (e.key === 'Escape') endGo(endSlides.length - 1);
+      return;
+    }
     if (isOpen('puzzle')) { if (e.key === 'Escape') { hide('puzzle'); puzzleCur = null; } return; }   // na závěrečné obrazovce jen tlačítka
     if (e.key === 'Escape') {
       if (isOpen('levels')) { hide('levels'); return; }
