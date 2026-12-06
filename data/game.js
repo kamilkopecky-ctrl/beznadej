@@ -3418,7 +3418,12 @@ window.GAME_DATA = {
           "w": 600,
           "className": "breathe m-crawl shade ground enemy",
           "hoverSound": "kudlanka.mp3",
-          "hint": "Obří stonožka s krunýřem jako rezavé brnění. Popel ani žár jí zjevně nevadí – stovky nohou šustí po strusce."
+          "hint": "Obří stonožka s krunýřem jako rezavé brnění. Popel ani žár jí zjevně nevadí – stovky nohou šustí po strusce.",
+          "attack": {
+            "mode": "reveal",
+            "image": "stonozka_lavova_koukne.png",
+            "shake": false
+          }
         }
       ],
       "exits": [
@@ -3922,7 +3927,12 @@ window.GAME_DATA = {
           "x": 960,
           "y": 560,
           "w": 380,
-          "hint": "Obří stonožka vylézá zpod palandy. Stovky nohou cvakají o kovovou podlahu. Kostry jí zřejmě nestačily…"
+          "hint": "Obří stonožka vylézá zpod palandy. Stovky nohou cvakají o kovovou podlahu. Kostry jí zřejmě nestačily…",
+          "attack": {
+            "mode": "reveal",
+            "image": "stonozka_koukne.png",
+            "shake": false
+          }
         }
       ],
       "exits": [
