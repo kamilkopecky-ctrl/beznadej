@@ -262,6 +262,7 @@ window.GAME_ASSETS = {
   "stonozka.png",
   "stonozka_cb.png",
   "stonozka_fialova.png",
+  "stonozka_lavova.png",
   "stonozka_oranzova.png",
   "stonozka_teal.png",
   "strasilka.png",

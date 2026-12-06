@@ -3359,7 +3359,7 @@ window.GAME_DATA = {
       "name": "Popelavá pláň",
       "image": "55.jpg",
       "music": "endless_night.mp3",
-      "description": "Popelavá pláň. Skutečné peklo na zemi – jaká je asi šance, že by tu přežil člověk?",
+      "description": "Popelavá pláň. Skutečné peklo na zemi – jaká je asi šance, že by tu přežil člověk? A přece tu něco žije: po popelu se plazí obří stonožka s krunýřem jako rezavé brnění.",
       "objects": [
         {
           "id": "jiskry3",
@@ -3368,6 +3368,21 @@ window.GAME_DATA = {
           "x": 825,
           "y": 232,
           "w": 500
+        },
+        {
+          "id": "stonozkaLava",
+          "kind": "decor",
+          "image": "stonozka_lavova.png",
+          "x": 150,
+          "y": 585,
+          "w": 600,
+          "className": "breathe m-crawl shade ground enemy",
+          "hoverSound": "kudlanka.mp3",
+          "hint": "Obří stonožka s krunýřem jako rezavé brnění. Popel ani žár jí zjevně nevadí – stovky nohou šustí po strusce.",
+          "attack": {
+            "mode": "crawl",
+            "sound": "stonozka_plazeni.mp3"
+          }
         }
       ],
       "exits": [
@@ -3398,8 +3413,8 @@ window.GAME_DATA = {
       ],
       "voice": {
         "file": "room_55.mp3",
-        "hash": "1uerxp5",
-        "chars": 82,
+        "hash": "cqd573",
+        "chars": 168,
         "model": "eleven_v4"
       }
     },
