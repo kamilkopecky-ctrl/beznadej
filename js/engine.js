@@ -1409,7 +1409,7 @@
     godMode = on;
     sessionStorage.setItem('beznadej.god', on ? '1' : '0');
     document.body.classList.toggle('god', on);
-    toast(on ? '⚡ GOD MÓD zapnut – P = všechny předměty, L E V = skok do levelu a přehrání konců, G O D = vypnout' : 'GOD MÓD vypnut');
+    toast(on ? '⚡ GOD MÓD zapnut – P = všechny předměty, L E V = skok do levelu, konce a příšery, G O D = vypnout' : 'GOD MÓD vypnut');
   }
   function giveAllItems() {
     Object.keys(D.items).forEach(i => giveItem(i, false));
@@ -1428,6 +1428,25 @@
         b.addEventListener('click', () => { hide('levels'); showEnding(id, true); });
         list.appendChild(b);
       });
+      // god mód: přehled příšer – klik skočí do místnosti a přehraje jejich útok
+      const MODES = { splat: 'skok na sklo', miss: 'skok vedle', slap: 'facka', crawl: 'odplazení', shoo: 'odhánění', stick: 'přilepení', mud: 'bláto' };
+      Object.entries(D.rooms).forEach(([id, r]) => (r.objects || []).forEach(o => {
+        const at = attackOf(o); if (!at || !ATTACK_DEF[at.mode]) return;
+        const label = '#' + id + ' ' + (r.name || '') + ' ' + o.id;
+        if (f && !('příšera ' + label + ' ' + at.mode + ' ' + (MODES[at.mode] || '')).toLowerCase().includes(f)) return;
+        const b = document.createElement('button');
+        b.className = 'level mon';
+        b.innerHTML = '<img loading="lazy" src="' + BZ.paths.image(o.image || at.flyImage || roomImage(id)) + '" alt=""><span><b>👾 ' + BZ.esc(o.id) + '</b> #' + BZ.esc(id) + ' <i>' + BZ.esc(MODES[at.mode] || at.mode) + '</i></span>';
+        b.addEventListener('click', () => {
+          hide('levels'); hideAll(); goRoom(id, { instant: true });
+          setTimeout(() => {
+            const el = objEl(o.id); if (!el) return toast('Příšera v místnosti není vidět');
+            el.style.display = ''; el.classList.remove('gone');
+            creatureAttack(o, el, at);
+          }, 900);
+        });
+        list.appendChild(b);
+      }));
       Object.entries(D.rooms).filter(([id, r]) => !f || ('#' + id + ' ' + (r.name || '')).toLowerCase().includes(f)).forEach(([id, r]) => {
         const b = document.createElement('button');
         b.className = 'level' + (id === S.room ? ' cur' : '');
