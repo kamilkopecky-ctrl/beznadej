@@ -893,7 +893,7 @@
           hd ? h('div', { class: 'row4' },
             UI.field('Střed X %', UI.num(hd, 'x', { min: 0, max: 100 })), UI.field('Střed Y %', UI.num(hd, 'y', { min: 0, max: 100 })),
             UI.field('Šířka %', UI.num(hd, 'rx', { min: 1, max: 60 })), UI.field('Výška %', UI.num(hd, 'ry', { min: 1, max: 60 }))) : null));
-        const ANIMS = [['flap', 'Mávání (křídla)'], ['flapx', 'Mávání do stran (křídla zepředu)'], ['nod', 'Kývání / natočení (hlava)'], ['kick', 'Kopnutí (noha)'], ['wiggle', 'Kmitání sem a tam'], ['dangle', 'Houpání (visící nohy za letu)'], ['pinch', 'Cvakání kusadlem – levé'], ['pinchr', 'Cvakání kusadlem – pravé']];
+        const ANIMS = [['flap', 'Mávání (křídla)'], ['flapx', 'Mávání do stran (křídla zepředu)'], ['nod', 'Kývání / natočení (hlava)'], ['kick', 'Kopnutí (noha)'], ['wiggle', 'Kmitání sem a tam'], ['dangle', 'Houpání (visící nohy za letu)'], ['pinch', 'Cvakání kusadlem – levé'], ['pinchr', 'Cvakání kusadlem – pravé'], ['scrab', 'Hrabání (nohy na skle)']];
         const partsBox = h('div');
         const drawParts = () => {
           partsBox.innerHTML = '';
@@ -935,11 +935,12 @@
         const drawAttack = () => {
           atBox.innerHTML = '';
           const at = o.attack || {};
-          atBox.append(UI.field('Co udělá', UI.select(at, 'mode', [['splat', 'Skočí na obrazovku a nechá slizké skvrny'], ['miss', 'Výpad, který těsně mine'], ['slap', 'Připlácne se na obrazovku a odletí'], ['crawl', 'Odplazí se dozadu do místnosti a vrátí se'], ['shoo', 'Přiběhne, odeženeš ho rukama'], ['mud', 'Hodí po tobě bláto']],
+          atBox.append(UI.field('Co udělá', UI.select(at, 'mode', [['splat', 'Skočí na obrazovku a nechá slizké skvrny'], ['miss', 'Výpad, který těsně mine'], ['slap', 'Připlácne se na obrazovku a odletí'], ['crawl', 'Odplazí se dozadu do místnosti a vrátí se'], ['shoo', 'Přiběhne, odeženeš ho rukama'], ['mud', 'Hodí po tobě bláto'], ['stick', 'Přilepí se na obrazovku břichem, hrabe nohama a spadne']],
             { empty: '— nic —', onChange: v => { if (v) o.attack = at; else delete o.attack; changed(); drawAttack(); } })));
           if (o.attack) {
             atBox.append(UI.field('Zvuk útoku', UI.soundField(at, 'sound', { empty: '— výchozí —' })));
             atBox.append(UI.field('Hláška na konci', UI.soundField(at, 'say', { empty: '— žádná —' }), 'Namluvený povzdech hrdiny, např. hlas_uff.mp3, hlas_potvora.mp3, hlas_ksa.mp3.'));
+            if (at.mode === 'stick') atBox.append(UI.field('Obrázek zespodu', UI.imageField ? UI.imageField(at, 'flyImage') : UI.text(at, 'flyImage'), 'Tělo tvora zespodu (bez noh). Nohy jsou v datech jako flyParts (díly s animací Hrabání).'));
             if (at.mode === 'slap') atBox.append(UI.field('Obrázek při odletu', UI.imageField ? UI.imageField(at, 'flyImage') : UI.text(at, 'flyImage', { placeholder: 'např. kobylka_letici.png' }), 'Nepovinné – třeba s roztaženými křídly.'));
             if (at.mode === 'splat' || at.mode === 'mud') atBox.append(UI.field('Barva skvrn', h('input', { type: 'color', value: at.color || (at.mode === 'mud' ? '#80592f' : '#9fcf2a'), oninput: ev => { at.color = ev.target.value; changed(); } })));
           }

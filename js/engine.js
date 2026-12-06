@@ -389,6 +389,7 @@
     slap: { sound: '' },
     crawl: { sound: '' },
     shoo: { sound: '' },
+    stick: { sound: '' },
     mud: { sound: 'blato_plesk.mp3', color: '#80592f' },
   };
   function attackOf(o) {
@@ -575,6 +576,40 @@
         const im = f.querySelector(':scope > img:not(.part)'); if (im) im.src = BZ.paths.image(at.flyImage);
         f.querySelectorAll(':scope > .pw').forEach(w => w.style.display = 'none');
       }, T * .44);
+      return true;
+    }
+    if (at.mode === 'stick') {
+      // skočí na tebe břichem napřed (at.flyImage + at.flyParts = spodek s hrabajícíma nohama),
+      // přilepí se na „sklo“, hrabe nohama a pomalu sjíždí; ruce ho shodí a spadne dolů
+      const T = 3600;
+      let g = f;
+      if (at.flyImage) {
+        g = document.createElement('div'); g.className = 'obj leap-fly stick-fly';
+        const im = document.createElement('img'); im.alt = ''; im.src = BZ.paths.image(at.flyImage); g.appendChild(im);
+        BZ.decorate(g, { parts: at.flyParts || [] });
+        const w = r.width, h = w * (at.flyRatio || .64);
+        g.style.cssText = 'left:' + r.left + 'px;top:' + (r.top + r.height - h) + 'px;width:' + w + 'px;height:' + h + 'px;transform:none';
+        ov.appendChild(g); f.remove();
+      }
+      const gr = g.getBoundingClientRect();
+      const kk = Math.min(vw * .95 / gr.width, vh * 1.05 / gr.height);
+      const gx = vw / 2 - (gr.left + gr.width / 2), gy = vh * .48 - (gr.top + gr.height / 2);
+      g.animate([
+        { translate: '0 0', transform: 'scale(1) rotate(0deg)', opacity: 1, easing: 'cubic-bezier(.4,0,.9,.6)' },
+        { translate: gx * .5 + 'px ' + (gy * .5 - vh * .2) + 'px', transform: 'scale(' + kk * .45 + ') rotate(-12deg)', offset: .07 },
+        { translate: gx + 'px ' + gy + 'px', transform: 'scale(' + kk + ') rotate(-3deg)', offset: .13 },
+        { translate: gx + 'px ' + (gy + vh * .015) + 'px', transform: 'scale(' + kk * .98 + ') rotate(-1deg)', offset: .17 },
+        { translate: gx + 'px ' + (gy + vh * .06) + 'px', transform: 'scale(' + kk * .98 + ') rotate(2deg)', offset: .45 },
+        { translate: gx + 'px ' + (gy + vh * .1) + 'px', transform: 'scale(' + kk * .97 + ') rotate(-2deg)', offset: .66, easing: 'cubic-bezier(.5,0,.9,.5)' },
+        { translate: gx + vw * .05 + 'px ' + (gy + vh * 1.3) + 'px', transform: 'scale(' + kk * .9 + ') rotate(28deg)', offset: .86, opacity: 1 },
+        { translate: gx + vw * .05 + 'px ' + (gy + vh * 1.3) + 'px', transform: 'scale(' + kk * .9 + ') rotate(28deg)', opacity: 0 }
+      ], { duration: T, fill: 'forwards' }).onfinish = () => {
+        ov.remove();
+        el.style.visibility = ''; el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 });
+        finish();
+      };
+      setTimeout(() => ov.classList.add('hit'), T * .13);
+      addHands(ov, at, T, .22, .8);
       return true;
     }
     if (at.mode === 'miss') {

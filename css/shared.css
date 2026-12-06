@@ -152,6 +152,8 @@
 .obj > .pw > img.p-wiggle { animation: p-wiggle 1.6s ease-in-out infinite alternate; }
 @keyframes p-wiggle { from { rotate: -3deg; } to { rotate: 3deg; } }
 .obj > .pw > img.p-dangle { animation: p-dangle 1.35s ease-in-out infinite alternate; }
+.obj > .pw > img.p-scrab { animation: p-scrab .17s ease-in-out infinite alternate; }
+@keyframes p-scrab { 0% { rotate: -9deg; } 100% { rotate: 8deg; } }
 @keyframes p-dangle { 0% { rotate: -5deg; } 100% { rotate: 6deg; } }
 .obj > .pw > img.p-pinch { animation: p-pinch 3s ease-in-out infinite; }
 .obj > .pw > img.p-pinchr { animation: p-pinchr 3s ease-in-out infinite; }

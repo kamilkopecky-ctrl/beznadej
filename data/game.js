@@ -2442,6 +2442,71 @@ window.GAME_DATA = {
             "y": 45,
             "rx": 17,
             "ry": 26
+          },
+          "attack": {
+            "mode": "stick",
+            "sound": "brouk_vypad.mp3",
+            "flyImage": "brouk_spodek_telo.png",
+            "flyRatio": 0.64,
+            "flyParts": [
+              {
+                "image": "brouk_spodek_noha_l1.png",
+                "anim": "scrab",
+                "px": 37.3,
+                "py": 32.9,
+                "under": true
+              },
+              {
+                "image": "brouk_spodek_noha_l2.png",
+                "anim": "scrab",
+                "px": 35.7,
+                "py": 46.9,
+                "under": true
+              },
+              {
+                "image": "brouk_spodek_noha_l3.png",
+                "anim": "scrab",
+                "px": 38.3,
+                "py": 60.8,
+                "under": true
+              },
+              {
+                "image": "brouk_spodek_noha_p1.png",
+                "anim": "scrab",
+                "px": 62.7,
+                "py": 32.9,
+                "under": true
+              },
+              {
+                "image": "brouk_spodek_noha_p2.png",
+                "anim": "scrab",
+                "px": 64.3,
+                "py": 46.9,
+                "under": true
+              },
+              {
+                "image": "brouk_spodek_noha_p3.png",
+                "anim": "scrab",
+                "px": 61.7,
+                "py": 60.8,
+                "under": true
+              },
+              {
+                "image": "brouk_spodek_tykadlo_l.png",
+                "anim": "wiggle",
+                "px": 40.8,
+                "py": 8,
+                "under": true
+              },
+              {
+                "image": "brouk_spodek_tykadlo_p.png",
+                "anim": "wiggle",
+                "px": 59.2,
+                "py": 8,
+                "under": true
+              }
+            ],
+            "say": "hlas_slez.mp3"
           }
         }
       ],
@@ -2484,8 +2549,8 @@ window.GAME_DATA = {
           "id": "mravenecZly",
           "kind": "decor",
           "image": "mravenec_zly.png",
-          "x": 40,
-          "y": 520,
+          "x": 1030,
+          "y": 540,
           "w": 380,
           "className": "breathe m-crawl ground enemy",
           "hoverSound": "kudlanka.mp3",
