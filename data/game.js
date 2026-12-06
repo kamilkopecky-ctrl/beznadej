@@ -3514,17 +3514,6 @@ window.GAME_DATA = {
       "description": "Tlakové dveře se se skřípěním otevřely a za nimi se táhne dlouhý koridor. Zářivky blikají jen tu a tam, vzduch je těžký a zatuchlý. Čerstvý závan proudí jen od dveří, které jsi právě otevřel. Na cedulích nad dveřmi čteš: Ubikace, Sklad potravin, Společenská místnost, Technická místnost. Konec chodby se ztrácí ve tmě.",
       "objects": [
         {
-          "kind": "text",
-          "id": "napisSachty",
-          "text": "Zavřete<br>šachty!",
-          "className": "graffiti g-red",
-          "x": 120,
-          "y": 300,
-          "w": 340,
-          "rotate": -8,
-          "hint": "ZAVŘETE ŠACHTY! Rudou barvou, roztřesenou rukou. Nestihli to."
-        },
-        {
           "id": "dvereUbikace",
           "kind": "hotspot",
           "x": 104,
