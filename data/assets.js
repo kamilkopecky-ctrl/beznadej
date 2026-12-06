@@ -339,8 +339,10 @@ window.GAME_ASSETS = {
   "zaznam_navrat.mp3"
  ],
  "music": [
+  "A New Dawn.mp3",
   "Faded Memories.mp3",
   "The Last Bow.mp3",
+  "The Last Light.mp3",
   "Whispering Shadows.mp3",
   "end_of_days.mp3",
   "end_of_days2.mp3",

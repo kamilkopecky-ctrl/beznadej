@@ -7387,7 +7387,7 @@ window.GAME_DATA = {
       "title": "Feromon",
       "kind": "good",
       "image": "konec_feromon.jpg",
-      "music": "Faded Memories.mp3",
+      "music": "A New Dawn.mp3",
       "text": "Z interkomu se ozvalo nevěřícné ticho. Pak dveře bunkru Sever zasyčely a otevřely se. Lidé – živí lidé! – zírali na lahvičku v tvé dlani.<br><br>Jejich vědci feromon během několika týdnů namnožili a vypustili ho větracími komíny do celé krajiny. Roj přestal klást vajíčka. Matky jedna po druhé utichly a obří hmyz začal vymírat.<br><br>Za rok se z bunkrů vynořily první rodiny a na spálené zemi vyrašila tráva. Nebude to snadné. Ale poprvé po letech je to <i>náš</i> svět.<br><br><span class=\"hl\">Konec Roje. Začátek lidí.</span>",
       "epilogue": [
         {
@@ -7420,7 +7420,7 @@ window.GAME_DATA = {
       "title": "Nový začátek",
       "kind": "good",
       "image": "konec_novyzacatek.jpg",
-      "music": "Faded Memories.mp3",
+      "music": "The Last Light.mp3",
       "text": "Svět se rozplynul v záblesku světla. Když jsi otevřel oči, stál jsi v zasedací síni plné lidí. Na obrazovce svítilo: <i>Hlasování o Projektu Roj – 14. 3. 2038</i>.<br><br>Postavil ses a mluvil. O troskách měst, o bunkrech, o kostrách v postelích, o kudlance v koridoru. Smáli se ti – dokud jsi jim neukázal deník, který ještě nikdo nenapsal.<br><br>Projekt Roj byl zamítnut. Umělá inteligence zůstala nástrojem, ne pánem. A rozhodnutí zůstala lidem.<br><br><span class=\"hl\">Rok 2044. Město žije.</span>",
       "epilogue": [
         {
