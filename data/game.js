@@ -7748,7 +7748,7 @@ window.GAME_DATA = {
               "flag": "identita"
             }
           ],
-          "text": "Experiment N-1 se nikdy nekonal. Možná proto se ti občas zdá o kudlankách."
+          "text": "Ta budoucnost už neexistuje. Experiment N-1 se nikdy nekonal a nikdo jiný si nepamatuje, co jsi viděl. Jen ty se občas v noci budíš ze snů o kudlankách."
         }
       ],
       "voices": {
@@ -7757,7 +7757,7 @@ window.GAME_DATA = {
         "1tj6bhh": "konec_novyzacatek_1tj6bhh.mp3",
         "1gyzvpi": "konec_novyzacatek_1gyzvpi.mp3",
         "12dxu6m": "konec_novyzacatek_12dxu6m.mp3",
-        "19jc7t4": "konec_novyzacatek_19jc7t4.mp3"
+        "1sbqj30": "konec_novyzacatek_1sbqj30.mp3"
       },
       "images": {
         "1": "konec_novyzacatek_1.jpg",
