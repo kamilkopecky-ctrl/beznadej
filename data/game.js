@@ -2611,14 +2611,18 @@ window.GAME_DATA = {
         {
           "id": "zubatec2",
           "kind": "decor",
-          "image": "zubata_bestie_1.png",
+          "image": "zubata_bestie_zavrena.png",
           "x": 660,
           "y": 380,
           "w": 220,
           "hoverSound": "vrceni2.mp3",
           "hint": "Bestie vypadá dost hladově!",
           "className": "ground enemy",
-          "flip": true
+          "flip": true,
+          "frames": [
+            "zubata_bestie_1.png"
+          ],
+          "frameHold": 0.9
         },
         {
           "id": "spi1",

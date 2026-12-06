@@ -269,6 +269,7 @@ window.GAME_ASSETS = {
   "zubata_bestie_1.png",
   "zubata_bestie_2.png",
   "zubata_bestie_3.png",
+  "zubata_bestie_zavrena.png",
   "zubata_prisera_spi.png",
   "zubatec1.gif",
   "zubatec1.png",
