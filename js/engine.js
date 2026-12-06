@@ -924,6 +924,7 @@
     // Titulky: odstavce textu (oddělené prázdným řádkem <br><br>), pak epilog podle toho, co hráč udělal
     const paras = String(e.text || '').split(/(?:<br\s*\/?>\s*){2,}/i).map(t => t.trim()).filter(Boolean).map(t => ({ t }));
     (e.epilogue || []).filter(x => x.text && BZ.check(x.when, S)).forEach(x => paras.push({ t: x.text, epi: true }));
+    endVoices = e.voices || {};
     endSlides = [{ intro: true }].concat(paras, [{ final: true }]);
     if (e.music) setMusic(e.music, true);
     hideAll(); show('ending');
@@ -944,16 +945,31 @@
     else if (sl.final) cap.innerHTML = '';
     else cap.innerHTML = '<div class="end-line' + (sl.epi ? ' epi' : '') + '">' + sl.t + '</div>';
     $('endingDots').innerHTML = endSlides.map((_, k) => '<i class="' + (k === endI ? 'on' : k < endI ? 'done' : '') + '"></i>').join('');
+    stopEndVoice();
     if (sl.final) return;
     const len = BZ.plainText(sl.t || '').length;
-    endT = setTimeout(() => endGo(endI + 1), sl.intro ? 4200 : Math.max(5200, 2200 + len * 62));
+    const next = () => endGo(endI + 1);
+    const vf = sl.t && endVoices[BZ.voiceHash(sl.t)];
+    if (vf && started) {
+      // namluvený odstavec: hudba se ztiší, další titulek až po dočtení
+      const a = new Audio(BZ.paths.voice(vf)); endAudio = a;
+      music.volume = settings.volume * 0.35;
+      const my = endI;
+      a.addEventListener('ended', () => { if (endAudio === a && endI === my) { endT = setTimeout(next, 1400); applyVolume(); } });
+      a.addEventListener('error', () => { if (endAudio === a) endT = setTimeout(next, Math.max(5200, 2200 + len * 62)); });
+      setTimeout(() => { if (endAudio === a && endI === my) a.play().catch(() => { endT = setTimeout(next, Math.max(5200, 2200 + len * 62)); }); }, 700);
+      return;
+    }
+    endT = setTimeout(next, sl.intro ? 4200 : Math.max(5200, 2200 + len * 62));
   }
+  let endAudio = null, endVoices = {};
+  function stopEndVoice() { if (endAudio) { endAudio.pause(); endAudio = null; applyVolume(); } }
   function endNext() { if (!endSlides[endI] || endSlides[endI].final) return; endGo(endI + 1); }
   $('ending').addEventListener('click', ev => { if (ev.target.closest('button')) return; endNext(); });
   $('endingSkip').onclick = () => endGo(endSlides.length - 1);
   $('endingReplay').onclick = () => endGo(0);
-  $('endingBack').onclick = () => { clearTimeout(endT); hide('ending'); setMusic(R(S.room) && R(S.room).music, true); };
-  $('endingNew').onclick = () => { clearTimeout(endT); hide('ending'); restart(); };
+  $('endingBack').onclick = () => { clearTimeout(endT); stopEndVoice(); hide('ending'); setMusic(R(S.room) && R(S.room).music, true); };
+  $('endingNew').onclick = () => { clearTimeout(endT); stopEndVoice(); hide('ending'); restart(); };
   function isOpen(id) { return $(id).classList.contains('show'); }
 
   function showMessage(text, image, width) {

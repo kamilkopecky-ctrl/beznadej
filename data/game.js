@@ -7425,7 +7425,16 @@ window.GAME_DATA = {
           ],
           "text": "A ty? Subjekt N-1 z roku 2025. Konečně víš, kdo jsi – a poprvé ti to nevadí."
         }
-      ]
+      ],
+      "voices": {
+        "vrvchs": "konec_feromon_vrvchs.mp3",
+        "1lpybbd": "konec_feromon_1lpybbd.mp3",
+        "1yx4zgo": "konec_feromon_1yx4zgo.mp3",
+        "6zpmw5": "konec_feromon_6zpmw5.mp3",
+        "nvcuza": "konec_feromon_nvcuza.mp3",
+        "gqy3bi": "konec_feromon_gqy3bi.mp3",
+        "3aksyh": "konec_feromon_3aksyh.mp3"
+      }
     },
     "novyzacatek": {
       "title": "Nový začátek",
@@ -7450,7 +7459,15 @@ window.GAME_DATA = {
           ],
           "text": "Experiment N-1 se nikdy nekonal. Možná proto se ti občas zdá o kudlankách."
         }
-      ]
+      ],
+      "voices": {
+        "eog7qb": "konec_novyzacatek_eog7qb.mp3",
+        "9hxdtr": "konec_novyzacatek_9hxdtr.mp3",
+        "1tj6bhh": "konec_novyzacatek_1tj6bhh.mp3",
+        "1gyzvpi": "konec_novyzacatek_1gyzvpi.mp3",
+        "12dxu6m": "konec_novyzacatek_12dxu6m.mp3",
+        "19jc7t4": "konec_novyzacatek_19jc7t4.mp3"
+      }
     },
     "smycka": {
       "title": "Smyčka",
@@ -7467,7 +7484,14 @@ window.GAME_DATA = {
           ],
           "text": "Občas se ti zdá o robotovi, který se pro tebe obětoval. Do deníku o něm nikdy nenapíšeš. Kdo by ti věřil?"
         }
-      ]
+      ],
+      "voices": {
+        "5iu19r": "konec_smycka_5iu19r.mp3",
+        "8l1fbi": "konec_smycka_8l1fbi.mp3",
+        "1lm57vs": "konec_smycka_1lm57vs.mp3",
+        "8s2gjp": "konec_smycka_8s2gjp.mp3",
+        "1cctb8": "konec_smycka_1cctb8.mp3"
+      }
     },
     "matka": {
       "title": "Matka",
@@ -7484,7 +7508,12 @@ window.GAME_DATA = {
           ],
           "text": "Robot Alfa stál u vchodu do hnízda a volal „VELITELI!“, dokud mu nedošla baterie."
         }
-      ]
+      ],
+      "voices": {
+        "f4nko0": "konec_matka_f4nko0.mp3",
+        "1666mzl": "konec_matka_1666mzl.mp3",
+        "1huaiyg": "konec_matka_1huaiyg.mp3"
+      }
     }
   }
 };
