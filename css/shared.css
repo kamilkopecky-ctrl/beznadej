@@ -281,3 +281,25 @@
 .obj .sparkle.hint-sparkle { width: 2cqw; animation-duration: 3.4s; }
 body.no-hints .obj .sparkle.hint-sparkle { display: none; }
 @media (prefers-reduced-motion: reduce) { .obj.pickable > img, .obj .sparkle { animation: none; } }
+
+/* ===== energetický portál (objekt s className 'portal') ===== */
+.obj.portal { overflow: visible; }
+.portal-fx { position: absolute; inset: 0; pointer-events: none; animation: pf-open 2.2s cubic-bezier(.2,.9,.3,1.2) both; }
+.portal-fx > div { position: absolute; border-radius: 50%; }
+.pf-glow { inset: -18%; background: radial-gradient(closest-side, rgba(90,200,255,.55), rgba(40,120,255,.25) 55%, transparent 75%); filter: blur(6px); animation: pf-pulse 2.6s ease-in-out infinite; }
+.pf-swirl { inset: 4%; background: conic-gradient(from 0deg, #0b2a6e, #29c8ff, #e8fbff, #3a6dff, #7a3cff, #0b2a6e, #29c8ff, #e8fbff, #3a6dff, #0b2a6e);
+  -webkit-mask: radial-gradient(closest-side, #000 55%, rgba(0,0,0,.6) 80%, transparent 100%); mask: radial-gradient(closest-side, #000 55%, rgba(0,0,0,.6) 80%, transparent 100%);
+  filter: blur(3px) saturate(1.3); opacity: .9; animation: pf-spin 5s linear infinite; }
+.pf-swirl.b { inset: 14%; opacity: .7; mix-blend-mode: screen; filter: blur(5px) hue-rotate(40deg); animation: pf-spin 3.2s linear infinite reverse; }
+.pf-core { inset: 30%; background: radial-gradient(closest-side, #fff, #bff3ff 35%, rgba(60,170,255,.6) 65%, transparent 100%); filter: blur(4px); animation: pf-pulse 1.7s ease-in-out infinite; }
+.pf-ring { inset: 0; border: .45cqw solid rgba(170,235,255,.9); box-shadow: 0 0 1.2cqw #39c6ff, inset 0 0 1.2cqw #39c6ff, 0 0 3cqw rgba(60,140,255,.6);
+  -webkit-mask: repeating-conic-gradient(#000 0 22deg, transparent 22deg 30deg); mask: repeating-conic-gradient(#000 0 22deg, transparent 22deg 30deg); animation: pf-spin 9s linear infinite; }
+.pf-ring.b { inset: -5%; border-width: .2cqw; opacity: .65; -webkit-mask: repeating-conic-gradient(#000 0 6deg, transparent 6deg 18deg); mask: repeating-conic-gradient(#000 0 6deg, transparent 6deg 18deg); animation: pf-spin 14s linear infinite reverse; }
+.pf-sparks { inset: 0; }
+.pf-sparks > i { position: absolute; left: 50%; top: 50%; width: .5cqw; height: .5cqw; margin: -.25cqw; border-radius: 50%; background: #e9fcff; box-shadow: 0 0 .7cqw #4fd2ff;
+  animation: pf-suck var(--d) ease-in infinite; }
+@keyframes pf-spin { to { transform: rotate(360deg); } }
+@keyframes pf-pulse { 0%,100% { opacity: .75; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes pf-suck { 0% { transform: rotate(var(--a)) translateX(var(--r0, 3.2cqw)) scale(1); opacity: 0; } 15% { opacity: 1; }
+  100% { transform: rotate(calc(var(--a) + 160deg)) translateX(0) scale(.2); opacity: 0; } }
+@keyframes pf-open { 0% { transform: scale(0, .05); opacity: 0; filter: brightness(4); } 40% { transform: scale(1.1, .08); opacity: 1; } 100% { transform: none; filter: none; } }

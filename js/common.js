@@ -99,6 +99,19 @@
   };
   B.decorate = function (el, o) {
     const cls = String(o.className || '');
+    // Energetický portál (className 'portal'): vrstvy víru, prstence a jisker – čistě CSS, bez obrázku
+    let pf = el.querySelector(':scope > .portal-fx');
+    if (!/(^|\s)portal(\s|$)/.test(cls)) { if (pf) pf.remove(); }
+    else if (!pf) {
+      pf = document.createElement('div'); pf.className = 'portal-fx';
+      pf.innerHTML = '<div class="pf-glow"></div><div class="pf-swirl"></div><div class="pf-swirl b"></div><div class="pf-core"></div><div class="pf-ring"></div><div class="pf-ring b"></div><div class="pf-sparks"></div>';
+      const sp = pf.querySelector('.pf-sparks'), R = Math.random;
+      for (let i = 0; i < 22; i++) { const k = document.createElement('i');
+        k.style.setProperty('--a', (R() * 360).toFixed(0) + 'deg'); k.style.setProperty('--d', (1.4 + R() * 1.6).toFixed(2) + 's');
+        k.style.animationDelay = (-R() * 3).toFixed(2) + 's'; sp.appendChild(k); }
+      el.querySelectorAll(':scope > img:not(.part)').forEach(im => { if (!o.image) im.remove(); });
+      el.appendChild(pf);
+    }
     const moving = /\b(breathe|m-[a-z]+)\b/.test(cls) || o.head;
     const imgs = () => el.querySelectorAll(':scope > img:not(.part)');
     let head = el.querySelector(':scope > img.head');

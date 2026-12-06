@@ -5084,7 +5084,7 @@ window.GAME_DATA = {
     },
     "75": {
       "name": "Kvantový sál",
-      "image": "75.jpg",
+      "image": "75_tma.jpg",
       "music": "end_of_days4.mp3",
       "description": "Kvantový sál. Uprostřed stojí prstenec brány obklopený rudě žhnoucími cívkami. Panel hlásí: ENERGIE 0 %.",
       "objects": [
@@ -5115,6 +5115,27 @@ window.GAME_DATA = {
                 {
                   "do": "message",
                   "text": "Brána je mrtvá. Nouzové napájení laboratoře na ni nestačí – potřebuje silný, čistý zdroj energie. Něco jako kvantový článek… Kde se dnes něco takového najde? Snad v nějakém stroji, který kdysi létal."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "portal",
+          "kind": "decor",
+          "x": 598,
+          "y": 70,
+          "w": 260,
+          "h": 320,
+          "hidden": true,
+          "className": "portal",
+          "hint": "Kvantová brána žije! Uprostřed prstence se točí vír modrého světla.",
+          "onClick": [
+            {
+              "actions": [
+                {
+                  "do": "goto",
+                  "room": "77"
                 }
               ]
             }
@@ -6422,6 +6443,14 @@ window.GAME_DATA = {
             {
               "do": "removeItem",
               "item": "clanek"
+            },
+            {
+              "do": "setRoomImage",
+              "image": "75.jpg"
+            },
+            {
+              "do": "showObject",
+              "object": "portal"
             },
             {
               "do": "setFlag",
