@@ -3677,17 +3677,6 @@ window.GAME_DATA = {
       "description": "Ubikace. Řady palandových postelí s potrhanými matracemi, všude pavučiny a prach. Na některých postelích leží kostry – původní obyvatelé bunkru. Usnuli a už se neprobudili. Když se zastavila vzduchotechnika, neměli kam utéct… Dveřím, které jsi otevřel, se už nedočkali. A mezi postelemi se po zemi plazí rudá obří stonožka.",
       "objects": [
         {
-          "kind": "text",
-          "id": "napisDite",
-          "text": "Mami, mám hlad.",
-          "className": "graffiti g-chalk",
-          "x": 480,
-          "y": 230,
-          "w": 480,
-          "rotate": -2,
-          "hint": "Dětské písmo křídou na stěně. Radši se nedívej."
-        },
-        {
           "id": "kostra1",
           "kind": "hotspot",
           "x": 148,
