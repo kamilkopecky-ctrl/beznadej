@@ -2556,9 +2556,69 @@ window.GAME_DATA = {
           "hoverSound": "kudlanka.mp3",
           "hint": "Černý mravenec s rudě žhnoucíma očima hlídkuje před bunkrem. Kusadla má jako dvě kosy.",
           "attack": {
-            "mode": "shoo",
+            "mode": "stick",
             "sound": "hmyz_utok.mp3",
-            "say": "hlas_ksa.mp3"
+            "say": "hlas_ksa.mp3",
+            "flyImage": "mravenec_spodek_telo.png",
+            "flyRatio": 0.6666666666666666,
+            "flyParts": [
+              {
+                "image": "mravenec_spodek_noha_l1.png",
+                "anim": "scrab",
+                "px": 39.1,
+                "py": 46.9,
+                "under": true
+              },
+              {
+                "image": "mravenec_spodek_noha_l2.png",
+                "anim": "scrab",
+                "px": 44.9,
+                "py": 53.2,
+                "under": true
+              },
+              {
+                "image": "mravenec_spodek_noha_l3.png",
+                "anim": "scrab",
+                "px": 44.9,
+                "py": 58.6,
+                "under": true
+              },
+              {
+                "image": "mravenec_spodek_noha_p1.png",
+                "anim": "scrab",
+                "px": 60.9,
+                "py": 46.9,
+                "under": true
+              },
+              {
+                "image": "mravenec_spodek_noha_p2.png",
+                "anim": "scrab",
+                "px": 55.1,
+                "py": 53.2,
+                "under": true
+              },
+              {
+                "image": "mravenec_spodek_noha_p3.png",
+                "anim": "scrab",
+                "px": 55.1,
+                "py": 58.6,
+                "under": true
+              },
+              {
+                "image": "mravenec_spodek_tykadlo_l.png",
+                "anim": "wiggle",
+                "px": 38.4,
+                "py": 6.3,
+                "under": true
+              },
+              {
+                "image": "mravenec_spodek_tykadlo_p.png",
+                "anim": "wiggle",
+                "px": 61.6,
+                "py": 6.3,
+                "under": true
+              }
+            ]
           }
         }
       ],
