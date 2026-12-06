@@ -357,6 +357,7 @@ window.GAME_ASSETS = {
   "hlas_slez.mp3",
   "hlas_strasilka.mp3",
   "hlas_uff.mp3",
+  "hlas_zmizte.mp3",
   "hmyz_utok.mp3",
   "idcard.mp3",
   "klic.mp3",

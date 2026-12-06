@@ -1069,7 +1069,7 @@ window.GAME_DATA = {
           "attack": {
             "mode": "stick",
             "sound": "hmyz_utok.mp3",
-            "say": "hlas_ksa.mp3",
+            "say": "hlas_zmizte.mp3",
             "hands": "cb",
             "flyImage": "mravenci_cb_skok.png",
             "flyRatio": 0.6666666666666666
