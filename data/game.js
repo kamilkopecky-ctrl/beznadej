@@ -6910,7 +6910,7 @@ window.GAME_DATA = {
             ]
           }
         ],
-        "image": "diary_projekt_roj.jpg"
+        "image": "diary_projekt_roj.png"
       },
       {
         "title": "Larva ROJ-01",

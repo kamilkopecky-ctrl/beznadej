@@ -128,6 +128,7 @@ window.GAME_ASSETS = {
   "diary_larva.jpg",
   "diary_matka.jpg",
   "diary_projekt_roj.jpg",
+  "diary_projekt_roj.png",
   "diary_roboguards.jpg",
   "diary_rogue.jpg",
   "diary_roj.jpg",
