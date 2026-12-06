@@ -1382,6 +1382,13 @@
   };
   $('btnHints').onclick = () => { settings.hints = settings.hints === false; saveSettings(); showHintsState(); };
   showHintsState();
+  // rudé jiskry kolem nepřátel (lze vypnout v menu)
+  const showSparksState = () => {
+    document.body.classList.toggle('no-sparks', settings.sparks === false);
+    $('btnSparks').innerHTML = 'RUDÉ JISKRY KOLEM NEPŘÁTEL<small>' + (settings.sparks === false ? 'vypnuto – klikni pro zapnutí' : 'zapnuto – klikni pro vypnutí') + '</small>';
+  };
+  $('btnSparks').onclick = () => { settings.sparks = settings.sparks === false; saveSettings(); showSparksState(); };
+  showSparksState();
   $('btnAbout').onclick = openAbout;
 
   function beginGame() {
